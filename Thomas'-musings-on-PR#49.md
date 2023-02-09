@@ -52,7 +52,7 @@ Another design decision we may want to reconsider is the 1:1 cardinality of the 
  
 ```cddl
 new-Xval-triple = [
-  env: environment-map / ext-environment-record
+  env: ...
   Xvs: measurement-map / [ + measurement-map ]
 ]
 ```
