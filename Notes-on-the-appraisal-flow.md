@@ -57,7 +57,7 @@ The Relying Party application uses the content of the Attestation Result to make
 
 We make no assumptions on the specific shape of the Attestation Result, except for its optional ability to include Endorsed Values associated with the appraised Attester that the Verifier has been able to infer from Evidence and the Appraisal Context.
 
-### Cryptographic verification of Evidence
+### Cryptographic validation of Evidence
 
 If the authenticity of Evidence is secured by a cryptographic signature, the first step in the Evidence Appraisal is to validate that cryptographic signature over the Evidence.
 
