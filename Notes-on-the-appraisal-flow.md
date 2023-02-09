@@ -57,7 +57,7 @@ The Relying Party application uses the content of the Attestation Result to make
 
 We make no assumptions on the specific shape of the Attestation Result, except for its optional ability to include Endorsed Values associated with the appraised Attester that the Verifier has been able to infer from Evidence and the Appraisal Context.
 
-## Cryptographic verification of Evidence
+### Cryptographic verification of Evidence
 
 The first step in the Evidence Appraisal process is to verify the cryptographic signature over Evidence.
 
@@ -75,7 +75,7 @@ Independent of the specific method, the integrity of Evidence cryptographic enve
 > * How key material is associated with the Attesting Environment
 > * How the Attesting Environment is identified in Evidence
 
-## Matching Evidence against Reference Values
+### Matching Evidence against Reference Values
 
 The second step consists in matching Reference Values in the Appraisal Context against Evidence.
 
@@ -98,7 +98,7 @@ Evidence MUST match the identified Reference Values.
 > * How the Target Environment is identified in Evidence
 > * How measurements from Evidence are matched against Reference Values
 
-## Matching Endorsed Values with Evidence
+### Matching Endorsed Values with Evidence
 
 The third step consists in matching Endorsed Values in the Appraisal Context with Evidence.
 
