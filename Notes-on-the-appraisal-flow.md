@@ -61,7 +61,7 @@ We make no assumptions on the specific shape of the Attestation Result, except f
 
 The first step in the Evidence Appraisal process is to verify the cryptographic signature over Evidence.
 
-The exact verification mechanics depends on the specific Evidence format.
+The exact cryptographic verification mechanics depends on the specific Evidence format.
 
 For example:
 In DICE, a suitable certificate chain anchored on a trusted root certificate is searched up -- e.g., based on linking information obtained from the layer 0 certificate -- in the appraisal context.  If found, then usual X.509 certificate validation is performed.
