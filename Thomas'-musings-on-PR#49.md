@@ -48,11 +48,11 @@ new-endval-triple = [
 
 ### Multiple Measurements per Triple
  
-Another design decision we may want to reconsider is the 1:1 cardinality of the `environment-map` -- `measurement-map` relationship.  1:m seems to be an interesting option that we could achieve again in a backwards compatible way by doing:
+Another design decision we may want to reconsider is the 1:1 cardinality of the `environment-map` -- `measurement-map` relationship in both Reference and Endorsed Values triples.  1:m seems to be an interesting option that we could achieve again in a backwards compatible way by doing:
  
 ```cddl
-new-endval-triple = [
+new-Xval-triple = [
   env: environment-map / ext-environment-record
-  evs: measurement-map / [ + measurement-map ]
+  Xvs: measurement-map / [ + measurement-map ]
 ]
 ```
