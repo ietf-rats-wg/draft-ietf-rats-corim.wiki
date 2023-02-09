@@ -59,15 +59,15 @@ We make no assumptions on the specific shape of the Attestation Result, except f
 
 ### Cryptographic verification of Evidence
 
-The first step in the Evidence Appraisal process is to verify the cryptographic signature over Evidence.
+If the authenticity of Evidence is secured by a cryptographic signature, the first step in the Evidence Appraisal is to validate that cryptographic signature over the Evidence.
 
-The exact cryptographic verification mechanics depends on the specific Evidence format.
+The exact cryptographic signature validation mechanics depend on the specific Evidence format.
 
 For example:
-In DICE, a suitable certificate chain anchored on a trusted root certificate is searched up -- e.g., based on linking information obtained from the layer 0 certificate -- in the appraisal context.  If found, then usual X.509 certificate validation is performed.
-In PSA, the verification public key is looked up in the appraisal context using the `euid` claim found in the PSA claims-set.  If found, COSE Sign1 verification is performed accordingly.
+In DICE, a suitable certification path anchored on a trusted root certificate is looked up -- e.g., based on linking information obtained from the DeviceID certificate (see Section 9.2.1 of [DICE Layering Architecture](https://trustedcomputinggroup.org/wp-content/uploads/DICE-Layering-Architecture-r19_pub.pdf))-- in the Appraisal Context.  If found, then usual X.509 certificate validation is performed.
+In PSA, the verification public key is looked up in the appraisal context using the `euid` claim found in the PSA claims-set (see [Section 4.2.1 of I-D.tschofenig-rats-psa-token](https://www.ietf.org/archive/id/draft-tschofenig-rats-psa-token-10.html#name-instance-id).  If found, COSE Sign1 verification is performed accordingly.
 
-Independent of the specific method, the integrity of Evidence cryptographic envelope MUST be successfully verified.
+Independent of the specific method, the cryptographic integrity of Evidence MUST be successfully verified.
 
 > A CoRIM profile MUST describe:
 >
