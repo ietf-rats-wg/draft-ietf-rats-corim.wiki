@@ -24,9 +24,9 @@ the context of endorsed values, allows us to address the ambiguity:
 * Is this endorsed value applicable to the environment *in general*?
 * Or to a specific instance of the environment which has these additional features (i.e., measured values)?
 
-### Composite Environment
+### Composite Environment in Endorsed Value Triples
 
-We could extend the triple subjects to also allow a composite env in a backwards compatible way wrt the TCG spec:
+We could extend the Endorsed Values triple subject to also allow a composite env in a backwards compatible way wrt the TCG spec:
  
 ```cddl
 start = new-endval-triple
