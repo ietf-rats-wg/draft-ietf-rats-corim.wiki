@@ -48,11 +48,4 @@ new-endval-triple = [
 
 ### Multiple Measurements per Triple
  
-Another design decision we may want to reconsider is the 1:1 cardinality of the `environment-map` -- `measurement-map` relationship in both Reference and Endorsed Values triples.  1:m seems to be an interesting option that we could achieve again in a backwards compatible way by doing:
- 
-```cddl
-new-Xval-triple = [
-  env: ...
-  Xvs: measurement-map / [ + measurement-map ]
-]
-```
+We moved to 1:1 in the `environment-map`<->`measurement-map` relationship in both Reference and Endorsed Values triples as an intermediate step towards the abolition of `mkey`.  But the latter didn't happen, so maybe this is a design decision we may want to reconsider.
