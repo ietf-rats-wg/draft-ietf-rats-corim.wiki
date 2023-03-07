@@ -20,7 +20,7 @@ This is the case when either:
 ```cddl
 ; ENV --1:m--> MEAS
 
-[ environment-map, [ + measurement-map ]  ]
+[ environment-map, [ + measurement-map ] ]
 ```
 
 ## Pulling the two together
