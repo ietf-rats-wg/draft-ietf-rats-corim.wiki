@@ -15,13 +15,22 @@ This is the case when:
 This is the case when either:
 
 * Measurements are not layered (e.g., [PSA attester](https://www.ietf.org/archive/id/draft-tschofenig-rats-psa-token-11.html#figure-1)), or
-* Measurements are layered, but there are multiple measurement per layer (e.g., [DiceMultiTcbInfo](https://trustedcomputinggroup.org/wp-content/uploads/TCG_DICE_Attestation_Architecture_r22_02dec2020.pdf#page=30)).
+* Measurements are layered, but there are multiple measurement per layer (*)
 
 ```cddl
 ; ENV --1:m--> MEAS
 
 [ environment-map, [ + measurement-map ] ]
 ```
+
+---
+(*) Note that this is not the case of  [DiceMultiTcbInfo](https://trustedcomputinggroup.org/wp-content/uploads/TCG_DICE_Attestation_Architecture_r22_02dec2020.pdf#page=30) as the `DiceTcbInfo` contains both the "name fields" (i.e., `environment-map`) and the "values fields" (i.e., `measurement-values-map`).  So a more accurate representation is:
+
+```cddl
+[ + (environment-map, measurement-map) ]
+```
+
+---
 
 ## Pulling the two together
 
