@@ -39,6 +39,7 @@
 - `R`: reference values
 - `C_e`: evidence claims-set
 - `C_d`: derived claims-set (e.g., from endorsed values)
+- `sk_V`: verifier signing key
 - `f`: verification failure signal
 
 ### Nodes
