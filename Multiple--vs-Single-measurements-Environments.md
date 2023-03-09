@@ -1,3 +1,6 @@
+In the following, "measurement" is a shorthand for "measurement of a certain type".
+
+
 ## Single-measurement Environment
 
 This is the case when:
