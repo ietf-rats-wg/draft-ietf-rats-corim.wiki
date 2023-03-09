@@ -1,0 +1,40 @@
+```aasvg
+
+                                  P
+                                  |
+                .-----------------+-----------------.
+               |                  |                  |
+     .---------|------------------|------------------|--------.
+     |         v                  v                  v        |
+     |    .---------.        .---------.        .---------.   |
+  e  |    |         |  C_e   |         |  C_e   |         |   |
+--------->|    1    +------->|    2    +------->|    3    +-----.
+     |    |         +--.     |         +--.     |         |   |  |
+     |    '---------'   |    '---------'   |    '---------'   |  |
+     |         ^        |         ^        |         ^        |  |
+     '---------|--------|---------|--------|---------|--------'  |
+               |        | f       |        | f, C_e  |           |
+               |        |         |        |         |           | C_e, C_d
+              E_i       |         R        |        E_v          |
+                        |                  v                     |
+                        |             .---------.                |
+                         '----------->|         |                |
+                                      |    4    |<--------------'
+                         sk_V ------->|         |
+                                      '----+----'
+                                           |
+                                           v
+                                           a
+```
+
+## Legenda
+
+- `e`: evidence
+- `a`: attestation results
+- `P`: appraisal policy for evidence
+- `E_i`: identity endorsement (e.g., verification keys)
+- `E_v`: endorsed values (e.g., certification status, color, etc.)
+- `R`: reference values
+- `C_e`: evidence claims-set
+- `C_d`: derived claims-set (e.g., from endorsed values)
+- `f`: verification failure signal
