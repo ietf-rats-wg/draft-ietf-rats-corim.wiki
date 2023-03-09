@@ -29,6 +29,8 @@
 
 ## Legenda
 
+### Edges
+
 - `e`: evidence
 - `a`: attestation results
 - `P`: appraisal policy for evidence
@@ -38,3 +40,13 @@
 - `C_e`: evidence claims-set
 - `C_d`: derived claims-set (e.g., from endorsed values)
 - `f`: verification failure signal
+
+### Nodes
+
+- `1`: crypto verification 
+- `2`: reference values match
+- `3`: endorsed values "decoration"
+- `4`: attestation results framing and signing
+
+
+
