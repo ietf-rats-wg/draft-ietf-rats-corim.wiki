@@ -66,7 +66,7 @@ Two things worth noting:
 
 ## Full Picture
 
-The composition primitive described above would allow us to model things like:
+The composition primitive described above would allow us to model things like this:
 
 ```mermaid
 flowchart TD
@@ -96,5 +96,4 @@ flowchart TD
     Domain0 --> Domain1
 ```
 
-
-
+in a fairly natural way.
