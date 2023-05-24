@@ -1,1 +1,1 @@
-Discussion of this wiki can be found in issue #95
+Discussion of [this](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Composition-musings) wiki can be found in issue #95
