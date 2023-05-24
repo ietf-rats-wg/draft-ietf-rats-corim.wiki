@@ -1,0 +1,100 @@
+## Composition Primitives Status Quo
+
+A view of the _basic_ relationships that the CoMID information model can currently express:
+
+* A target environment has one or more reference or endorsed values;
+* An attesting environment has one or more attestation verification keys.
+
+```mermaid
+erDiagram
+    TE ||--o{ RV : "reference values"
+    TE ||--o{ EV : "endorsed values"
+    AE ||--o{ VK : "attestation verification keys"
+```
+
+### Gap 1: Attesting - Target Environments Linkage
+
+At the moment, we don't seem to have a way to clearly describe the attester's scope in terms of the composing attesting and target environments, i.e., the fact that a given target environment is associated with one or more target environments:
+
+```mermaid
+erDiagram
+    AE ||--|{ TE : "target environments"
+```
+
+### Gap 2: Domains Don't Allow Recursive Composition
+
+Another gap in the information model is that we can't express composition of attesters in a natural (recursive) way using the domain triple.
+
+## Proposals
+
+### Closing Gap 1
+
+```cddl
+attester = [
+    AE: environment-map
+    TEs: [ + environment-map ]
+]
+```
+
+### Closing Gap 2
+
+We want a domain to represent a logical subset of attesting environments that are part of a system or device. 
+
+For example, separate attesting environments can be grouped into a domain to model a server with multiple independent RTMS (e.g., CPU, GPU, NIC).
+
+We also want the domain composition primitive to be recursive in order to allow a hierarchy to be bottom-up assembled from smaller parts.
+
+Under the assumption that there is only one attesting environment per (simple) attester, we can describe a domain as a collection of attesting environments.  (If the assumption does not hold, we'd have to synthesise another information element to represent the attester in terms of its attesting and target environments.)
+
+```mermaid
+erDiagram
+    domain ||--|{ AE : "attesting environments"
+```
+
+In CDDL it'd look like this:
+
+```cddl
+domain = [
+    AEs: [ + environment-map ]
+    ? name: environment-map
+]
+```
+
+Two things worth noting:
+1. The `name` is optional, in fact in the simplest case (where no further composition is expected) a domain can remain anonymous;
+2. The `name` is given as an `environment-map` that represents the composite attester.  A direct consequence is that the composite attester can be treated as a normal environment that can be used as the subject of new CoMID reference and endorsed values triples in multi-stage appraisals.
+
+## Full Picture
+
+The composition primitive described above would allow us to model things like:
+
+```mermaid
+flowchart TD
+    Domain1["Sub-attesters Domain"]
+    subgraph Attester1["NIC"]
+        AE1["AE"]
+        TEx["TE A"]
+        TEy["TE B"]
+        AE1 --> TEx
+        AE1 --> TEy
+    end
+    subgraph Attester2["GPU"]
+        AE2["AE"]
+        TE2["TE"]
+        AE2 --> TE2
+    end
+    Domain1 --> Attester1
+    Domain1 --> Attester2
+
+    Domain0["Lead-attester Domain"]
+    subgraph Attester0["CPU"]
+        AE0["AE"]
+        TE0["TE"]
+        AE0 --> TE0
+    end
+    Domain0 --> Attester0
+    Domain0 --> Domain1
+```
+
+
+
