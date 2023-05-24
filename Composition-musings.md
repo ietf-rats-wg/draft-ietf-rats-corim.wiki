@@ -27,6 +27,8 @@ Another gap in the information model is that we can't express composition of att
 
 ## Proposals
 
+> **Note** The following assumes that there is only one attesting environment per attester.
+
 ### Closing Gap 1
 
 Providing a way to explicitly tell the verifier which attesting environment and target environments an attester is made of:
@@ -46,7 +48,7 @@ For example, separate attesting environments can be grouped into a domain to mod
 
 We also want the domain composition primitive to be recursive in order to allow a hierarchy to be bottom-up assembled from smaller parts.
 
-Under the assumption that there is only one attesting environment per (simple) attester, we can describe a domain as a collection of attesting environments.  (If the assumption does not hold, we'd have to synthesise another information element to represent the attester in terms of its attesting and target environments.)
+Given the stated assumption (i.e., 1:1 relationship between attesters and attesting environments), we can describe a domain as a collection of attesting environments.
 
 ```mermaid
 erDiagram
