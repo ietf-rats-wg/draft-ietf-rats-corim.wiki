@@ -31,12 +31,12 @@ Another gap in the information model is that we can't express composition of att
 
 ### Closing Gap 1
 
-Providing a way to explicitly tell the verifier which attesting environment and target environments an attester is made of:
+Providing a way to explicitly tell the verifier which attesting environment and target environments an attester is made of using a new "attester triple" that says: AE is an attesting environment for the following TEs target environments.
 
 ```cddl
 attester = {
-    &(AE: 1) => environment-map
-    &(TEs: 2) => [ + environment-map ]
+    AE: environment-map
+    TEs: [ + environment-map ]
 }
 ```
 
