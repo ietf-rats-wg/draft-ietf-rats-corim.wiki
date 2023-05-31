@@ -3,7 +3,7 @@
 A view of the _basic_ relationships that the CoMID information model can currently express:
 
 * A target environment has one or more reference or endorsed values;
-* An attesting environment has one or more attestation verification keys.
+* An attesting environment has one or more attestation verification keys (Henk: cryptographic attestation keys that evidence is signed with).
 
 ```mermaid
 erDiagram
