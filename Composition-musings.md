@@ -75,7 +75,7 @@ The composition primitive described above would allow us to model things like th
 
 ```mermaid
 flowchart TD
-    Domain1["Sub-attesters Domain"]
+    Domain1["sub-Attesters Domain"]
     subgraph Attester1["NIC"]
         AE1["AE"]
         TEx["TE A"]
@@ -91,7 +91,7 @@ flowchart TD
     Domain1 --> Attester1
     Domain1 --> Attester2
 
-    Domain0["Lead-attester Domain"]
+    Domain0["Lead Attester Domain"]
     subgraph Attester0["CPU"]
         AE0["AE"]
         TE0["TE"]
