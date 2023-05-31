@@ -45,7 +45,7 @@ attester = {
 
 We want a domain to represent a logical subset of attesting environments that are part of a system or device. 
 
-For example, separate attesting environments can be grouped into a domain to model a server with multiple independent RTMS (e.g., CPU, GPU, NIC).
+For example, separate attesting environments can be grouped into a domain to model a server with multiple independent RTMs (e.g., CPU, GPU, NIC). (Henk: multiple RTMs, because each component - that is represented by a domain - potentially comes with its own rtm? this goes complex really fast, but maybe an appropriate example.  Domain and Module have to disambiguated, I think)
 
 We also want the domain composition primitive to be recursive in order to allow a hierarchy to be bottom-up assembled from smaller parts.
 
