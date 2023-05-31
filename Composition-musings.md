@@ -24,6 +24,7 @@ erDiagram
 ### Gap 2: Domains Don't Allow Recursive Composition
 
 Another gap in the information model is that we can't express composition of attesters in a natural (recursive) way using the domain triple.
+(Henk: The reason why "bundling a collection of related environments and their measurements" is required is way too under-specified atm, imo.  Is there another reason than the 'system boundaries' of components that are composed?  Also, as always, examples.)
 
 ## Proposals
 
