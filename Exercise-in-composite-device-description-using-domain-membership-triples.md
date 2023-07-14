@@ -49,10 +49,10 @@ The latter form can be used if the domain is not expected to be found in triples
 To model revocation of previously provisioned reference values, the `x-reference-triple-record` is introduced with the following syntax:
 
 ```cddl
-reference-triple-record = [
-  environment-map
-  measurement-map
-  $refval-x-reason
+x-reference-triple-record = [
+    environment-map
+    measurement-map
+    $refval-x-reason
 ]
  
 $refval-x-reason /= obsolete
@@ -423,7 +423,7 @@ At time t<sub>2</sub>, a security vulnerability is discovered in `BL` version "1
 ]
 ```
 
-At the same time an x-reference-value is issued to mark version 1.0.1 as unsuitable:
+At the same time an `x-reference-triple-record` is issued to mark version "1.0.1" as unsuitable:
 
 ```cbor-diag
 [
