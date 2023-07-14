@@ -29,6 +29,8 @@ flowchart TD
 
 ## Filling the Gaps
 
+### Extending the Domain Membership Triple
+
 In order to model recursive composition, the `domain-membership-triple-record` is extended as follows:
 
 ```cddl
@@ -392,40 +394,7 @@ BL gets updated to a new version 1.0.1 using the triple semantics below:
         ]
 ```
 
-### SW Update for GPU
+## Impact to Domain Triples
 
-GPU Component gets updated. A new version 1.2.0 of GPU FW is updated in the system
+Note that as long as the target environments in the domain description are stable, when target measurements are updated the domain remains unchanged.
 
-```
-    / comid.reference-triples / 0 : [
-        [
-            / environment-map / {
-            / comid.class / 0 : {
-                / comid.class-id / 0 :
-                / tagged-uuid-type / 37(
-                    h'98b28b6c34cc40a19117ab5b05911e37'
-                ),
-                / comid.vendor / 1 : "GPU Manufacture X",
-                / comid.model / 2 : "GPU-FW",
-                / comid.layer / 3 : 0
-            }
-            },
-            / measurement-map / {
-            / comid.mval / 1 : {
-                / comid.version / 0 : {
-                    /version / 0: "1.2.0"
-                },
-                / comid.digests / 2 : [ [
-                / hash-alg-id / 1, / sha256 /
-                / hash-value / h'ABCD336af4cb14a879432e53dd6571c7fa9bccafb75f488259262d6ea3a4d91b'
-                ] ]
-            }
-            }
-    ],
-]
-```
-
-## Impact to other triples
-
-* We believe none of the Domain Composition or Domain Dependency triples need an update
-as the Target Environments do not change.
