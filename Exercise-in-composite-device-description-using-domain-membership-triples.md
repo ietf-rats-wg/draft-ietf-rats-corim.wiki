@@ -58,6 +58,9 @@ reference-triple-record = [
 $refval-x-reason /= obsolete
 $refval-x-reason /= insecure
 ; other reasons
+
+obsolete = 0
+insecure = 1
 ```
 
 ## Base Composition
@@ -312,8 +315,6 @@ For simplicity, there are no reference values associated with the lead attester.
 ]
 ```
 
-```
-
 ### Lead Attester Key Material
 
 Similar to the GPU arrangement, the lead attester has its own key-pair certified by the lead attester vendor's CA.
@@ -364,35 +365,94 @@ flowchart TD
     BL --> TimeT2
 ```
 
-BL gets updated to a new version 1.0.1 using the triple semantics below:
+At time t<sub>1</sub>, `BL` gets updated to a new version "1.0.1" using the following reference value triple:
 
-```
-    / comid.reference-triples / 0 : [
-        [
-            / environment-map / {
-            / comid.class / 0 : {
-                / comid.class-id / 0 :
-                / tagged-uuid-type / 37(
-                    h'67b28b6c34cc40a19117ab5b05911e37'
-                ),
-                / comid.vendor / 1 : "FW Manufacture X",
-                / comid.model / 2 : "BL",
-                / comid.layer / 3 : 0
-            }
+```cbor-diag
+[
+    / environment-map / {
+        / comid.class / 0 : {
+            / comid.class-id / 0 : 37(h'57057d658db1403b9e387f9f0fa604cf'),
+            / comid.vendor /   1 : "FW Manufacturer X",
+            / comid.model /    2 : "BL"
+        }
+    },
+
+    / measurement-map / {
+        / comid.mval / 1 : {
+            / comid.version / 0 : {
+                / version / 0: "1.0.1"
             },
-            / measurement-map / {
-            / comid.mval / 1 : {
-                / comid.version / 0 : {
-                    /version / 0: "1.0.1"
-                },
-                / comid.digests / 2 : [ [
-                / hash-alg-id / 1, / sha256 /
-                / hash-value / h'YYZaa336af4cb14a879432e53dd6571c7fa9bccafb75f488259262d6ea3a4d91b'
-                ] ]
-            }
-            }
-        ]
+            / comid.digests / 2 : [
+                [
+                    / hash-alg-id / 1, / sha256 /
+                    / hash-value /  h'a62506de002fc1765adff7efa79402504ae68bdd78c840bcac6fdbbfdef0cb82'
+                ]
+            ]
+        }
+    },
+]
 ```
+
+At time t<sub>2</sub>, a security vulnerability is discovered in `BL` version "1.0.1".  The vulnerability does not affect version "1.0.0".
+
+`BL` is patched to a new version "1.0.2" which is communicated using the following reference value triple:
+
+```cbor-diag
+[
+    / environment-map / {
+        / comid.class / 0 : {
+            / comid.class-id / 0 : 37(h'57057d658db1403b9e387f9f0fa604cf'),
+            / comid.vendor /   1 : "FW Manufacturer X",
+            / comid.model /    2 : "BL"
+        }
+    },
+
+    / measurement-map / {
+        / comid.mval / 1 : {
+            / comid.version / 0 : {
+                / version / 0: "1.0.2"
+            },
+            / comid.digests / 2 : [
+                [
+                    / hash-alg-id / 1, / sha256 /
+                    / hash-value /  h'4d311aace8a34760011d2a7625c9c02f48707a06403f62f27cdf891651e3d79d'
+                ]
+            ]
+        }
+    },
+]
+```
+
+At the same time an x-reference-value is issued to mark version 1.0.1 as unsuitable:
+
+```cbor-diag
+[
+    / environment-map / {
+        / comid.class / 0 : {
+            / comid.class-id / 0 : 37(h'57057d658db1403b9e387f9f0fa604cf'),
+            / comid.vendor /   1 : "FW Manufacturer X",
+            / comid.model /    2 : "BL"
+        }
+    },
+
+    / measurement-map / {
+        / comid.mval / 1 : {
+            / comid.version / 0 : {
+                / version / 0: "1.0.1"
+            },
+            / comid.digests / 2 : [
+                [
+                    / hash-alg-id / 1, / sha256 /
+                    / hash-value /  h'a62506de002fc1765adff7efa79402504ae68bdd78c840bcac6fdbbfdef0cb82'
+                ]
+            ]
+        }
+    },
+    1 / insecure / 
+]
+```
+
+At this point the verifier accepts both `BL` "1.0.0" and "1.0.2", but not "1.0.1".
 
 ## Impact to Domain Triples
 
