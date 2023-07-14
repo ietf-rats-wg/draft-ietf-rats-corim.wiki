@@ -454,7 +454,7 @@ At the same time an `x-reference-triple-record` is issued to mark version "1.0.1
 
 At this point the verifier accepts both `BL` "1.0.0" and "1.0.2", but not "1.0.1".
 
-## Impact to Domain Triples
+## Impact on Domain Triples
 
 Note that as long as the target environments in the domain description are stable, when target measurements are updated the domain remains unchanged.
 
