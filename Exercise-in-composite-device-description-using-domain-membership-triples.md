@@ -130,7 +130,7 @@ Their reference values are initially configured with the following reference-val
 
 The PSA sub-attester is modelled using a domain membership triple.
 The _name_ of the domain is given as an environment with `class-id` set to the _PSA Implementation ID_ of the sub-attester.
-Naming the domain using the environment form allows recursive composition.
+Naming the domain using the environment syntax allows recursive composition.
 The domain elements are the target environments associated with the FW components (i.e., `BL` and `TF-M`).
 
 ```cbor-diag
@@ -166,7 +166,7 @@ The domain elements are the target environments associated with the FW component
 
 ### PSA RoT Verification Key Material
 
-Each raw public key (RPK) associated to a PSA device is individually provisioned in to the verifier.
+Each raw public key (RPK) associated to a PSA device is individually provisioned in the verifier.
 For each RPK, we use an attestation key triple.
 The subject is an environment with its own `instance-id`, and `class-id` equal to the PSA domain's `class-id`.
 Note that the linkage between the PSA domain and each PSA instance is implicit in the environment's hierarchical naming scheme.
@@ -284,6 +284,8 @@ The lead attester aggregates the two sub-attesters (PSA and GPU) via their domai
 
 For simplicity, there are no reference values associated with the lead attester.
 
+The domain membership triple for the lead attester is as under
+
 ```cbor-diag
 [
     / environment-map / {
@@ -340,7 +342,8 @@ The subject is the lead attester domain name environment.
 
 ## Update Flow
 
-_TODO set the context_
+The example below models a scenario of boot-loader software update lifecycle. The concepts demonstrated below
+are generic and are applicable to updates to any other reference/endorsed values.
 
 ### SW Update for PSA RoT
 
