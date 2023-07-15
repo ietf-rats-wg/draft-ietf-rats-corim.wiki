@@ -342,7 +342,7 @@ The subject is the lead attester domain name environment.
 
 ## Update Flow
 
-The example below models a scenario of boot-loader software update lifecycle. The concepts demonstrated below
+The example below models a software update lifecycle of boot-loader software component of PSA RoT. The concepts demonstrated below
 are generic and are applicable to updates to any other reference/endorsed values.
 
 ### SW Update for PSA RoT
