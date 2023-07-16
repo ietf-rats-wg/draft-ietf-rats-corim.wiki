@@ -11,7 +11,7 @@ flowchart TD
     Domain1["PSA sub-attester"]
     subgraph Attester1[" "]
         TEx["BL"]
-        TEy["TF M"]
+        TEy["TF-M"]
     end
     Domain2["GPU sub-attester"]
     subgraph Attester2[" "]
@@ -65,11 +65,68 @@ insecure = 1
 
 ## Base Composition
 
-### PSA RoT Initial Reference Values
-
 The PSA sub-attester has two firmware components: boot-loader and secure partition manager.
 Each component is assigned a unique identifier that is guaranteed to remain stable for the lifetime of the component -- i.e., it will not change across FW updates, security related events, etc.
-Their reference values are initially configured with the following reference-value triples:
+
+
+### PSA RoT Domain Composition
+
+The PSA sub-attester is modelled using a domain membership triple.
+The _name_ of the domain is given as an environment with `class-id` set to the _PSA Implementation ID_ of the sub-attester.
+Naming the domain using the environment syntax allows recursive composition.
+The domain elements are the target environments associated with the FW components (i.e., `BL` and `TF-M`).
+
+```mermaid
+graph TD
+  PSA["class-id=acme-implementation-id-000000001\nmodel=PSA RoT 1.0"]
+  BL["class-id=57057D65-...\nmodel=BL"]
+  TF-M["class-id=993A383A-...\nmodel=TF-M"]
+  subgraph PSA-name["PSA sub-attester"]
+    PSA
+  end
+  subgraph PSA-targets[" "]
+    BL
+    TF-M
+  end
+
+  PSA-name --> PSA-targets
+```
+
+```cbor-diag
+[
+    / environment-map / {
+        / comid.class / 0 : {
+            / comid.class-id / 0 : / tagged-impl-id-type / 600(
+                h'61636d652d696d706c656d656e746174696f6e2d69642d303030303030303031'
+            ),
+            / comid.vendor / 1 : "ACME Ltd.",
+            / comid.model /  2 : "PSA RoT 1.0"
+        }
+    },
+
+    [
+        / environment-map / {
+            / comid.class / 0 : {
+                / comid.class-id / 0 : 37(h'57057d658db1403b9e387f9f0fa604cf'),
+                / comid.vendor /   1 : "FW Manufacturer X",
+                / comid.model /    2 : "BL"
+            }
+        },
+        / environment-map / {
+            / comid.class / 0 : {
+                / comid.class-id / 0 : 37(h'993a383a41134c999c333a13414a546d'),
+                / comid.vendor /   1 : "FW Manufacturer X",
+                / comid.model /    2 : "TF-M"
+            }
+        }
+    ]
+]
+```
+
+
+### PSA RoT Initial Reference Values
+
+The initial set of reference values is configured with the following reference-value triples:
 
 * boot-loader (`BL`), version 1.0.0:
 
@@ -126,42 +183,27 @@ Their reference values are initially configured with the following reference-val
 ]
 ```
 
-### PSA RoT Domain Composition
+Visually:
 
-The PSA sub-attester is modelled using a domain membership triple.
-The _name_ of the domain is given as an environment with `class-id` set to the _PSA Implementation ID_ of the sub-attester.
-Naming the domain using the environment syntax allows recursive composition.
-The domain elements are the target environments associated with the FW components (i.e., `BL` and `TF-M`).
+```mermaid
+graph TD
+  PSA["class-id=acme-implementation-id-000000001\nmodel=PSA RoT 1.0"]
+  BL["class-id=57057D65-...\nmodel=BL"]
+  TF-M["class-id=993A383A-...\nmodel=TF-M"]
+  subgraph PSA-name["PSA sub-attester"]
+    PSA
+  end
+  subgraph PSA-targets[" "]
+    BL
+    TF-M
+  end
 
-```cbor-diag
-[
-    / environment-map / {
-        / comid.class / 0 : {
-            / comid.class-id / 0 : / tagged-impl-id-type / 600(
-                h'61636d652d696d706c656d656e746174696f6e2d69642d303030303030303031'
-            ),
-            / comid.vendor / 1 : "ACME Ltd.",
-            / comid.model /  2 : "PSA RoT 1.0"
-        }
-    },
+  BL_M1["version=1.0.0\ndigest=44aa336a..."]
+  TF-M_M1["version=1.0.0\ndigest=9c49c3f7..."]
 
-    [
-        / environment-map / {
-            / comid.class / 0 : {
-                / comid.class-id / 0 : 37(h'57057d658db1403b9e387f9f0fa604cf'),
-                / comid.vendor /   1 : "FW Manufacturer X",
-                / comid.model /    2 : "BL"
-            }
-        },
-        / environment-map / {
-            / comid.class / 0 : {
-                / comid.class-id / 0 : 37(h'993a383a41134c999c333a13414a546d'),
-                / comid.vendor /   1 : "FW Manufacturer X",
-                / comid.model /    2 : "TF-M"
-            }
-        }
-    ]
-]
+  PSA-name --- PSA-targets
+  BL --> BL_M1
+  TF-M --> TF-M_M1
 ```
 
 ### PSA RoT Verification Key Material
@@ -194,6 +236,29 @@ Note that the linkage between the PSA domain and each PSA instance is implicit i
 [
     / ... another RPK /
 ]
+```
+
+Visually:
+
+```mermaid
+graph TD
+  PSA["class-id=acme-implementation-id-000000001\nmodel=PSA RoT 1.0"]
+  BL["class-id=57057D65-...\nmodel=BL"]
+  TF-M["class-id=993A383A-...\nmodel=TF-M"]
+  subgraph PSA-name["PSA sub-attester"]
+    PSA
+  end
+  subgraph PSA-targets[" "]
+    BL
+    TF-M
+  end
+
+  PSA-name --> PSA-targets
+
+  PSA-inst["class-id=acme-implementation-id-000000001\ninstance-id=EUID(014ca3e4...)"]
+  PSA-inst_K1["MFkwEwYHKoZI..."]
+  PSA-name -.- PSA-inst
+  PSA-inst --> PSA-inst_K1
 ```
 
 ### GPU Attester Initial Reference Values
