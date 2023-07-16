@@ -33,7 +33,7 @@ flowchart TD
 
 ### Extending the Domain Membership Triple
 
-In order to model recursive composition, the `domain-membership-triple-record` is extended as follows:
+In order to model recursive composition, the `domain-membership-triple-record` is extended to allow the domain name to be expressed as an environment.
 
 ```cddl
 domain-membership-triple-record = [
@@ -42,9 +42,9 @@ domain-membership-triple-record = [
 ]
 ```
 
-A domain describes an attester as the collection of its target environments.
+Semantically, a domain describes the target environments that constitute a given attester.
 The domain has a _name_ which is either an environment or a plain identifier.
-The latter form can be used if the domain is not expected to be found in triples.
+The environment form should be used unless the domain (attester) is not expected to be found in triples.
 
 ### X-Triples
 
