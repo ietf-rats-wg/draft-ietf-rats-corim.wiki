@@ -437,27 +437,6 @@ The ideas below are applicable to reference values updates to any other componen
 
 ### PSA RoT Firmware Update
 
-```mermaid
-flowchart TD
-   BL["BL"]
-    subgraph TimeT2["t2"]
-        AE4["1.0.0"]
-        AE5["1.0.1"]
-        style AE5 fill:#bbf,stroke:#f77,stroke-width:2px,color:#fff,stroke-dasharray: 5 5
-        AE6["1.1.0"]
-    end
-    subgraph TimeT1["t1"]
-        AE2["1.0.0"]
-        AE3["1.0.1"]
-    end
-    subgraph TimeT0["t0"]
-        AE1["1.0.0"]
-    end
-    BL --> TimeT0
-    BL --> TimeT1
-    BL --> TimeT2
-```
-
 At time t<sub>1</sub>, `BL` gets updated to a new version "1.0.1" using the following reference value triple:
 
 ```cbor-diag
@@ -546,6 +525,29 @@ Simultaneously, an `x-reference-triple-record` is issued to mark version "1.0.1"
 ```
 
 At this point the verifier accepts both `BL` "1.0.0" and "1.0.2", but not "1.0.1".
+
+The complete update story is illustrated below:
+
+```mermaid
+flowchart TD
+   BL["BL"]
+    subgraph TimeT2["t2"]
+        AE4["1.0.0"]
+        AE5["1.0.1"]
+        style AE5 fill:#bbf,stroke:#f77,stroke-width:2px,color:#fff,stroke-dasharray: 5 5
+        AE6["1.1.0"]
+    end
+    subgraph TimeT1["t1"]
+        AE2["1.0.0"]
+        AE3["1.0.1"]
+    end
+    subgraph TimeT0["t0"]
+        AE1["1.0.0"]
+    end
+    BL --> TimeT0
+    BL --> TimeT1
+    BL --> TimeT2
+```
 
 ### Limitations
 
