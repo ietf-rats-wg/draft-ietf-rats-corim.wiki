@@ -546,6 +546,13 @@ At the same time an `x-reference-triple-record` is issued to mark version "1.0.1
 
 At this point the verifier accepts both `BL` "1.0.0" and "1.0.2", but not "1.0.1".
 
+### Limitations
+
+It is not possible to limit the acceptable combinations: all possible cross-products are acceptable.
+
+Suppose `TF-M` goes through a similar update cycle as `BL`.
+Using the semantics above it is not possible to express things like: `BL` "1.0.0" is acceptable only with `TF-M` "1.0.0" and not with `TF-M` "1.0.1".
+
 ## Impact on Domain Triples
 
 Note that as long as the target environments in the domain description are stable, when target measurements are updated the domain remains unchanged.
