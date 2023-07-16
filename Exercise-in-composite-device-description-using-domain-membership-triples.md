@@ -44,7 +44,7 @@ domain-membership-triple-record = [
 
 Semantically, a domain describes the target environments that constitute a given attester.
 The domain has a _name_ which is either an environment or a plain identifier.
-The environment form should be used unless the domain (attester) is not expected to be found in triples.
+The environment form should be used unless the domain (attester) is never expected to be found in CoMID triples.
 
 ### X-Triples
 
@@ -68,7 +68,8 @@ insecure = 1
 ## Base Composition
 
 The PSA sub-attester has two firmware components: boot-loader and secure partition manager.
-Each component is assigned a unique identifier that is guaranteed to remain stable for the lifetime of the component -- i.e., it will not change across FW updates, security related events, etc.
+The GPU sub-attester has one firmware component.
+Each component is assigned a unique identifier that is guaranteed to remain stable for the lifetime of the component -- i.e., it will not change across firmware updates, security related events, etc.
 
 
 ### PSA RoT Domain Composition
