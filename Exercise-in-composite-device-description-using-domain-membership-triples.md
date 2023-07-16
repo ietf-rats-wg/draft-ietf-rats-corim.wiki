@@ -6,6 +6,8 @@ Each sub-attester produces signed evidence about itself that the lead attester c
 
 We model a firmware life-cycle management scenario for one of the sub-attesters, comprising firmware update and a security incident.
 
+The arrangement in terms of composition and target environments is as follows:
+
 ```mermaid
 flowchart TD
     Domain1["PSA sub-attester"]
