@@ -126,7 +126,6 @@ graph TD
 ]
 ```
 
-
 ### PSA RoT Initial Reference Values
 
 The initial set of reference values is configured with the following reference-value triples:
@@ -246,6 +245,23 @@ Visually:
 ```mermaid
 graph TD
   PSA["class-id=acme-implementation-id-000000001\nmodel=PSA RoT 1.0"]
+  subgraph PSA-name["PSA sub-attester"]
+    PSA
+  end
+
+  PSA-inst["class-id=acme-implementation-id-000000001\ninstance-id=EUID(014ca3e4...)"]
+  PSA-inst_K1["pkey=MFkwEwYHKoZI..."]
+  PSA-name -.- PSA-inst
+  PSA-inst --> PSA-inst_K1
+```
+
+### PSA Attester Complete View
+
+Putting all the pieces together, this is what we have:
+
+```mermaid
+graph TD
+  PSA["class-id=acme-implementation-id-000000001\nmodel=PSA RoT 1.0"]
   BL["class-id=57057D65-...\nmodel=BL"]
   TF-M["class-id=993A383A-...\nmodel=TF-M"]
   subgraph PSA-name["PSA sub-attester"]
@@ -256,10 +272,15 @@ graph TD
     TF-M
   end
 
-  PSA-name --> PSA-targets
+  BL_M1["version=1.0.0\ndigest=44aa336a..."]
+  TF-M_M1["version=1.0.0\ndigest=9c49c3f7..."]
+
+  PSA-name --- PSA-targets
+  BL --> BL_M1
+  TF-M --> TF-M_M1
 
   PSA-inst["class-id=acme-implementation-id-000000001\ninstance-id=EUID(014ca3e4...)"]
-  PSA-inst_K1["MFkwEwYHKoZI..."]
+  PSA-inst_K1["pkey=MFkwEwYHKoZI..."]
   PSA-name -.- PSA-inst
   PSA-inst --> PSA-inst_K1
 ```
