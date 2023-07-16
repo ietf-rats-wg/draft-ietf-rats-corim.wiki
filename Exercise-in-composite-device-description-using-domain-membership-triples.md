@@ -431,10 +431,11 @@ The subject is the lead attester domain name environment.
 
 ## Update Flow
 
-The example below models a software update lifecycle of boot-loader software component of PSA RoT. The concepts demonstrated below
-are generic and are applicable to updates to any other reference/endorsed values.
+The example below models the lifecycle of the boot-loader firmware component of the PSA RoT.
 
-### SW Update for PSA RoT
+The ideas below are applicable to reference values updates to any other component.
+
+### PSA RoT Firmware Update
 
 ```mermaid
 flowchart TD
@@ -487,7 +488,7 @@ At time t<sub>1</sub>, `BL` gets updated to a new version "1.0.1" using the foll
 
 At time t<sub>2</sub>, a security vulnerability is discovered in `BL` version "1.0.1".  The vulnerability does not affect version "1.0.0".
 
-`BL` is patched to a new version "1.0.2" which is communicated using the following reference value triple:
+`BL` is patched to a new version "1.0.2" using the following reference value triple:
 
 ```cbor-diag
 [
@@ -515,7 +516,7 @@ At time t<sub>2</sub>, a security vulnerability is discovered in `BL` version "1
 ]
 ```
 
-At the same time an `x-reference-triple-record` is issued to mark version "1.0.1" as unsuitable:
+Simultaneously, an `x-reference-triple-record` is issued to mark version "1.0.1" as unsuitable with reason code "insecure":
 
 ```cbor-diag
 [
