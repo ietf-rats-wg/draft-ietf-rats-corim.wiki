@@ -70,7 +70,7 @@ insecure = 1
 The PSA sub-attester has two firmware components: boot-loader and secure partition manager.
 The GPU sub-attester has one firmware component.
 Each component is assigned a unique identifier that is guaranteed to remain stable for the lifetime of the component -- i.e., it will not change across firmware updates, security related events, etc.
-
+As long as the target environments in the domain description don't change, when target measurements are updated the overarching domain remains fixed.
 
 ### PSA RoT Domain Composition
 
@@ -555,8 +555,4 @@ It is not possible to limit the acceptable combinations: all possible cross-prod
 
 Suppose `TF-M` goes through a similar update cycle as `BL`.
 Using the semantics above it is not possible to express things like: `BL` "1.0.0" is acceptable only with `TF-M` "1.0.0" and not with `TF-M` "1.0.1".
-
-## Impact on Domain Triples
-
-Note that as long as the target environments in the domain description are stable, when target measurements are updated the domain remains unchanged.
 
