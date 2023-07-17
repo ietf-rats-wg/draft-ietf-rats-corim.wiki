@@ -465,6 +465,8 @@ At time t<sub>1</sub>, `BL` gets updated to a new version "1.0.1" using the foll
 ]
 ```
 
+(Note that the above makes the measurement map the grouping boundary bundling version and digest together inextricably.)
+
 At time t<sub>2</sub>, a security vulnerability is discovered in `BL` version "1.0.1".  The vulnerability does not affect version "1.0.0".
 
 `BL` is patched to a new version "1.0.2" using the following reference value triple:
