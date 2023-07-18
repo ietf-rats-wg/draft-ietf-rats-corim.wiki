@@ -81,13 +81,71 @@ b. Define a Stateful Environment for `TF-M` component
 2. Then we introduce the concept of a `Stateful Domain` as under
 
 ```cbor-diag
-
 stateful-domain-record = [
 ; associates a stateful domain name to a series of stateful environments
 subject: $domain-name/environment-map ; stateful domain name
 object: [stateful-environment-record] ; a list of Stateful Environments associated to the stateful domain
 
 ]
-
 ```
 
+For the PSA sub-attester the example CDDL for the `stateful-domain-record` will be as under 
+
+```cbor-diag
+[
+    / environment-map / {
+        / comid.class / 0 : {
+            / comid.class-id / 0 : 37(h'4304ada1ea71408dbafb27b4310f1181'),
+            / comid.vendor / 1 : "Capi Attestatori SpA",
+            / comid.model /  2 : "Lead Attester 1.0"
+        }
+    },
+    [
+        [
+            / environment-map / {
+                / comid.class / 0 : {
+                    / comid.class-id / 0 : 37(h'57057d658db1403b9e387f9f0fa604cf'),
+                    / comid.vendor /   1 : "FW Manufacturer X",
+                    / comid.model /    2 : "BL"
+                }
+            },
+
+            / measurement-map / {
+                / comid.mval / 1 : {
+                    / comid.version / 0 : {
+                        / version / 0: "1.0.0"
+                    },
+                    / comid.digests / 2 : [
+                        [
+                            / hash-alg-id / 1, / sha256 /
+                            / hash-value /  h'44aa336af4cb14a879432e53dd6571c7fa9bccafb75f488259262d6ea3a4d91b'
+                        ]
+                    ]
+                }
+            },
+        ],
+        [
+            / environment-map / {
+                / comid.class / 0 : {
+                    / comid.class-id / 0 : 37(h'993a383a41134c999c333a13414a546d'),
+                    / comid.vendor /   1 : "FW Manufacturer X",
+                    / comid.model /    2 : "TF-M"
+                }
+            },
+            / measurement-map / {
+                / comid.mval / 1 : {
+                    / comid.version / 0 : {
+                        /version / 0: "1.0.0"
+                    },
+                    / comid.digests / 2 : [
+                        [
+                            / hash-alg-id / 1, / sha256 /
+                            / hash-value /  h'9c49c3f7b15f62db77deb9a5fa5a21e516edb15bb7b2214654695a59ac492d9e'
+                        ]
+                    ]
+                }
+            }
+        ]
+    ]
+]
+```
