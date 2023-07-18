@@ -78,10 +78,12 @@ b. Define a Stateful Environment for `TF-M` component
 ]
 ```
 
-2. Then we introduce the concept of a `**Stateful Domain**` as under
+2. Then we introduce the concept of a `Stateful Domain` as under
 
 ```cbor-diag
 {
+subject: $domain-name/environment-map ; stateful domain name
+object: [stateful-environment-record] ; a list of Stateful Environments associated to the stateful domain
 
 }
 
