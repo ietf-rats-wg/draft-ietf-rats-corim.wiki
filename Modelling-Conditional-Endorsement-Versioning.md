@@ -54,6 +54,7 @@ a. Stateful Environment for `boot-loader (BL)` component
 Visually
 
 ```mermaid
+flowchart TD
   subgraph Attester1["Stateful Environment- BL"]
         TEx["BL"]
         TEy["comid.version-1.0.0 \ncomid.digests=(44aa336a4...)"]
