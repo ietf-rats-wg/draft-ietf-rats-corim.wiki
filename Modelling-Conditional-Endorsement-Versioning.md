@@ -108,6 +108,11 @@ $stateful-domain-type-choice /= text
 $stateful-domain-type-choice /= environment-map
 $stateful-domain-type-choice /= stateful-environment-record
 ```
+* Note, the `stateful domain name` can also be a `stateful-environment-record` to enable composition of richer grouping where a lead 
+stateful domain can comprise of multiple stateful domain records. This enables it to be a subject of a Conditional Endorsed Triple
+
+* Here in this example below, `environment-map` is used to identify a `stateful-domain` and is then associated to 
+`PSA Endorsement Triple (see below)
 
 ```cbor-diag
 stateful-domain-record = [
