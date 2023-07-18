@@ -80,11 +80,17 @@ b. Define a Stateful Environment for `TF-M` component
 ```
 
 2. Then we introduce the concept of a `Stateful Domain` as under
+``` cbor-diag
+$stateful-domain-type-choice /= uint
+$stateful-domain-type-choice /= text
+$stateful-domain-type-choice /= environment-map
+$stateful-domain-type-choice /= stateful-environment-record
+```
 
 ```cbor-diag
 stateful-domain-record = [
 ; associates a stateful domain name to a series of stateful environments
-subject: $domain-name/environment-map ; stateful domain name
+subject: $stateful-domain-type-choice ; stateful domain name
 object: [stateful-environment-record] ; a list of Stateful Environments associated to the stateful domain
 
 ]
