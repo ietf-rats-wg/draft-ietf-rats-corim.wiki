@@ -4,6 +4,8 @@
 It is a requirement that the reader is familiar with the Device Composition and Versioning, based on CoRIM schema.
 Otherwise, please read the document locate [here](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Composite-device-description-using-domain-membership-triples)
 
+## Introduction
+
 There are use cases where a set of Endorsements are applicable based on a matching Reference Values, belonging to a set of Environments.
 
 Few examples are listed here:
