@@ -88,6 +88,17 @@ b. Define a Stateful Environment for `TF-M` component
     }
 ]
 ```
+Visually
+
+```mermaid
+flowchart TD
+
+  subgraph Attester1["Stateful Environment- TF-M"]
+        TEx["TF-M"]
+        TEy["comid.version-1.0.0 \ncomid.digests=(9c49c3f7b1...)"]
+        TEx -.- TEy
+    end
+```
 
 2. Then we introduce the concept of a `Stateful Domain` as under
 ``` cbor-diag
