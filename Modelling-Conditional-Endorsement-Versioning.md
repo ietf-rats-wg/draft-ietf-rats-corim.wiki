@@ -260,6 +260,7 @@ flowchart TD
 ```
 
 ### Endorsement update to PSA sub-attester
+
 The Security Certificate for the same `Stateful Domain` can be updated using the Endorsed Triple semantics specifying 
 the `Stateful Domain` as the subject and new revision of the certificate in the object
 
@@ -289,4 +290,21 @@ Example CDDL as below
         }
     },
 ],
+```
+
+Visually
+
+```mermaid
+flowchart TD
+  PSA["class-id=defcadfer4...\n model=Sub Attester Stateful Domain"]
+  BL_M1["name =Tester-X PSA security certificate\nserial-number=12345678456\nversion=1.0.1"]
+
+  subgraph PSA-name["PSA Stateful Domain"]
+    PSA
+  end
+  subgraph PSA-target1["PSA-Certification"]
+    BL_M1
+  end
+
+  PSA-name --- PSA-target1
 ```
