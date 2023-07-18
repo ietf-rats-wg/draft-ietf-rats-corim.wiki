@@ -181,3 +181,31 @@ For the PSA sub-attester the example CDDL for the `stateful-domain-record` will 
 ### Endorsement update to PSA sub-attester
 The Security Certificate for the same `Stateful Domain` can be updated using the Endorsed Triple semantics specifying 
 the `Stateful Domain` as the subject and new revision of the certificate in the object
+
+Example CDDL as below
+
+```cbor-diag
+[
+    / environment-map / {
+        / comid.class / 0 : {
+            / comid.class-id / 0 : 37(h'defcadfer408dbafb27b4310f1181'),
+            / comid.vendor / 1 : "PSA sub attester",
+            / comid.model /  2 : "Sub Attester Stateful Domain"
+        }
+    },
+
+    / measurement-map / {
+        / comid.mval / 1 : {
+            / comid.name / 11 : {
+                / name / 0: "Tester-X PSA security certificate"  ; certificate version 
+            },
+            / comid.serial-number / 8 : {
+                / serial-number / 0: "12345678456"  ; certificate number 
+            },
+            / comid.version / 0 : {
+                / version / 0: "1.0.1"  ; certificate version 
+            },
+        }
+    },
+],
+```
