@@ -21,7 +21,7 @@ For modelling such requirement, we use the concept of `Stateful Environment` as 
 
 Endorser want to provision a Security Certificate that belongs to PSA sub-attester
 
-1. Define a Stateful Environment for each component of PSA sub-attester as under
+#### Define a Stateful Environment for each component of PSA sub-attester as under
 
 a. Stateful Environment for `boot-loader (BL)` component
 
@@ -100,7 +100,8 @@ flowchart TD
     end
 ```
 
-2. Then we introduce the concept of a `Stateful Domain` as under
+#### Define Stateful Domain
+
 ``` cbor-diag
 $stateful-domain-type-choice /= uint
 $stateful-domain-type-choice /= text
