@@ -25,6 +25,7 @@ Endorser want to provision a Security Certificate that belongs to PSA sub-attest
 
 a. Stateful Environment for `boot-loader (BL)` component
 
+
 ```cbor-diag
 [
     / environment-map / {
@@ -50,7 +51,15 @@ a. Stateful Environment for `boot-loader (BL)` component
     },
 ],
 ```
+Visually
 
+```mermaid
+  subgraph Attester1["Stateful Environment- BL"]
+        TEx["BL"]
+        TEy["comid.version-1.0.0 \ncomid.digests=(44aa336a4...)"]
+        TEx -.- TEy
+    end
+```
 
 b. Define a Stateful Environment for `TF-M` component
 
