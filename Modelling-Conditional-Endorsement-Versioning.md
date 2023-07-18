@@ -20,8 +20,70 @@ For modelling such requirement, we use the concept of `Stateful Environment` as 
 
 Endorser want to provision a Security Certificate that belongs to PSA sub-attester
 
-1. To define a `Triple` for this statement, first we introduce the concept of a `Stateful Domain` as under
+1. Define a Stateful Environment for each component of PSA sub-attester as under
+
+a. Stateful Environment for `boot-loader (BL)` component
+
+```cbor-diag
+[
+    / environment-map / {
+        / comid.class / 0 : {
+            / comid.class-id / 0 : 37(h'57057d658db1403b9e387f9f0fa604cf'),
+            / comid.vendor /   1 : "FW Manufacturer X",
+            / comid.model /    2 : "BL"
+        }
+    },
+
+    / measurement-map / {
+        / comid.mval / 1 : {
+            / comid.version / 0 : {
+                / version / 0: "1.0.0"
+            },
+            / comid.digests / 2 : [
+                [
+                    / hash-alg-id / 1, / sha256 /
+                    / hash-value /  h'44aa336af4cb14a879432e53dd6571c7fa9bccafb75f488259262d6ea3a4d91b'
+                ]
+            ]
+        }
+    },
+],
+```
 
 
+b. Define a Stateful Environment for `TF-M` component
 
+```cbor-diag
+[
+    / environment-map / {
+        / comid.class / 0 : {
+            / comid.class-id / 0 : 37(h'993a383a41134c999c333a13414a546d'),
+            / comid.vendor /   1 : "FW Manufacturer X",
+            / comid.model /    2 : "TF-M"
+        }
+    },
+    / measurement-map / {
+        / comid.mval / 1 : {
+            / comid.version / 0 : {
+                /version / 0: "1.0.0"
+            },
+            / comid.digests / 2 : [
+                [
+                    / hash-alg-id / 1, / sha256 /
+                    / hash-value /  h'9c49c3f7b15f62db77deb9a5fa5a21e516edb15bb7b2214654695a59ac492d9e'
+                ]
+            ]
+        }
+    }
+]
+```
+
+2. Then we introduce the concept of a `**Stateful Domain**` as under
+
+```cbor-diag
+{
+
+}
+
+```
 
