@@ -95,9 +95,9 @@ For the PSA sub-attester the example CDDL for the `stateful-domain-record` will 
 [
     / environment-map / {
         / comid.class / 0 : {
-            / comid.class-id / 0 : 37(h'4304ada1ea71408dbafb27b4310f1181'),
-            / comid.vendor / 1 : "Capi Attestatori SpA",
-            / comid.model /  2 : "Lead Attester 1.0"
+            / comid.class-id / 0 : 37(h'defcadfer408dbafb27b4310f1181'),
+            / comid.vendor / 1 : "PSA sub attester",
+            / comid.model /  2 : "Sub Attester Stateful Domain"
         }
     },
     [
