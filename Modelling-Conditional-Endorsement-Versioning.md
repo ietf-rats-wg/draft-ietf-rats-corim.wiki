@@ -16,7 +16,7 @@ Few examples are listed here:
 
 For modelling such requirement, we use the concept of `Stateful Environment` as documented in CoRIM Draft.
 
-### Example 1: Endorsement addition to PSA sub-attester
+### Endorsement addition to PSA sub-attester
 
 Endorser want to provision a Security Certificate that belongs to PSA sub-attester
 
@@ -177,3 +177,7 @@ For the PSA sub-attester the example CDDL for the `stateful-domain-record` will 
     },
 ],
 ```
+
+### Endorsement update to PSA sub-attester
+The Security Certificate for the same `Stateful Domain` can be updated using the Endorsed Triple semantics specifying 
+the `Stateful Domain` as the subject and new revision of the certificate in the object
