@@ -179,6 +179,36 @@ For the PSA sub-attester the example CDDL for the `stateful-domain-record` will 
 ]
 ```
 
+Visually
+
+```mermaid
+flowchart TD
+PSA["class-id=defcadfer408d\n model=PSA RoT 1.0"]
+  BL["class-id=57057D65-...\nmodel=BL"]
+  BL_M1["version=1.0.0\ndigest=44aa336a..."]
+  TF-M["class-id=993A383A-...\nmodel=TF-M"]
+  TF-M_M1["version=1.0.0\ndigest=9c49c3f7..."]
+  subgraph PSA-name["PSA Stateful Domain"]
+    PSA
+  end
+  subgraph PSA-target1["BL"]
+    BL
+    BL_M1
+    BL -.- BL_M1
+  end
+
+  subgraph PSA-target2["TF-M"]
+    TF-M
+    TF-M_M1
+     TF-M -.- TF-M_M1
+  end
+ 
+
+
+  PSA-name --- PSA-target1
+  PSA-name --- PSA-target2
+```
+
 3. Security Certification for PSA sub-attester can be modelled as below:
 
 ```cbor-diag
