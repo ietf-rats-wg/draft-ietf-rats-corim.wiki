@@ -209,7 +209,7 @@ PSA["class-id=defcadfer408d\n model=PSA RoT 1.0"]
   PSA-name --- PSA-target2
 ```
 
-3. Security Certification for PSA sub-attester can be modelled as below:
+####  Security Certification PSA sub-attester:
 
 ```cbor-diag
 [
