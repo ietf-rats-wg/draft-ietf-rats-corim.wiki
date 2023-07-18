@@ -188,7 +188,7 @@ Visually
 
 ```mermaid
 flowchart TD
-PSA["class-id=defcadfer408d\n model=PSA RoT 1.0"]
+PSA["class-id=defcadfer408d\n model=Sub Attester Stateful Domain"]
   BL["class-id=57057D65-...\nmodel=BL"]
   BL_M1["version=1.0.0\ndigest=44aa336a..."]
   TF-M["class-id=993A383A-...\nmodel=TF-M"]
@@ -240,6 +240,23 @@ PSA["class-id=defcadfer408d\n model=PSA RoT 1.0"]
         }
     },
 ],
+```
+
+Visually
+
+```mermaid
+flowchart TD
+  PSA["class-id=defcadfer4...\n model=Sub Attester Stateful Domain"]
+  BL_M1["name =Tester-X PSA security certificate\nserial-number=4567893241"]
+
+  subgraph PSA-name["PSA Stateful Domain"]
+    PSA
+  end
+  subgraph PSA-target1["PSA-Certification"]
+    BL_M1
+  end
+
+  PSA-name --- PSA-target1
 ```
 
 ### Endorsement update to PSA sub-attester
