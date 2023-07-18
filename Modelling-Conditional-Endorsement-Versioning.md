@@ -10,9 +10,10 @@ There are use cases where Endorsements are applicable based on a matching Refere
 
 Few examples are listed here:
 
-* A given Security Certificate is applicable to a device which is running a set of specific Reference Values. The Verifier only uses the Certification Data upon receiving Evidence from Attester that has the matching Reference Values.
+* A given Security Certificate is applicable to a attester/sub-attester which has SW components executing a 
+specific revision of measurements. The Verifier only uses the Certification Data upon receiving Evidence from Attester that has the matching Reference Values.
 
-* A given Test Data pertains only to a set of specific Target Environments (with a specific version of Reference Values)
+* A given Test Data pertains only to a set of specific Target Environments (with a specific version measurements)
 
 For modelling such requirement, we use the concept of `Stateful Environment` as documented in CoRIM Draft.
 
