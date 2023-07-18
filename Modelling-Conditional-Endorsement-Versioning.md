@@ -15,7 +15,8 @@ specific revision of measurements. The Verifier only uses the Certification Data
 
 * A given Test Data pertains only to a set of specific Target Environments (with a specific version measurements)
 
-For modelling such requirement, we use the concept of `Stateful Environment` as documented in CoRIM Draft.
+For modelling such requirement, we use the concept of `Stateful Environment` as documented in 
+[CoRIM Draft](https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#name-conditional-endorsement-ser)
 
 ### Endorsement addition to PSA sub-attester
 
@@ -112,7 +113,7 @@ $stateful-domain-type-choice /= stateful-environment-record
 stateful domain can comprise of multiple stateful domain records. This enables it to be a subject of a Conditional Endorsed Triple
 
 * Here in this example below, `environment-map` is used to identify a `stateful-domain` and is then associated to 
-`PSA Endorsement Triple (see below)
+`PSA Endorsement Triple` (see below)
 
 ```cbor-diag
 stateful-domain-record = [
