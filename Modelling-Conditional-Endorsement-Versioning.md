@@ -2,18 +2,18 @@
 
 ## Assumptions
 It is a requirement that the reader is familiar with the Device Composition and Versioning, based on CoRIM schema.
-Otherwise, please read the document locate [here](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Composite-device-description-using-domain-membership-triples)
+Otherwise, please read the document located [here](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Composite-device-description-using-domain-membership-triples)
 
 ## Introduction
 
-There are use cases where Endorsements are applicable based on a matching Reference Values, belonging to a set of Environments.
+There are use cases where Endorsements are applicable based on matching Reference Values, belonging to a set of Environments.
 
 Few examples are listed here:
 
-* A given Security Certificate is applicable to a attester/sub-attester which has SW components executing a 
+* A given Security Certificate is for an Attester or a Sub-attester which has a set of software components executing a 
 specific revision of measurements. The Verifier only uses the Certification Data upon receiving Evidence from Attester that has the matching Reference Values.
 
-* A given Test Data pertains only to a set of specific Target Environments (with a specific version measurements)
+* A given Test Data pertains only to a set of specific Target Environments running a specific revision of measurements.
 
 For modelling such requirement, we use the concept of `Stateful Environment` as documented in 
 [CoRIM Draft](https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#name-conditional-endorsement-ser)
