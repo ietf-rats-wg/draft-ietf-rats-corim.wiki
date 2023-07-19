@@ -2,7 +2,7 @@
 
 We model a composite device with a lead attester and two sub-attesters.
 
-Each sub-attester produces signed evidence about itself that the lead attester collects, wraps and counter-signes.
+Each sub-attester produces signed evidence about itself that the lead attester collects, wraps and counter-signs.
 
 We model a firmware life-cycle management scenario for one of the sub-attesters, comprising firmware update and a security incident.
 
