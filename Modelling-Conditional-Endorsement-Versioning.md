@@ -10,8 +10,9 @@ There are use cases where Endorsements are applicable based on matching Referenc
 
 Few examples are listed here:
 
-* A given Security Certificate is for an Attester or a Sub-attester which has a set of software components executing a 
-specific revision of measurements. The Verifier only uses the Certification Data upon receiving Evidence from Attester that has the matching Reference Values.
+* A given Security Certificate is for an Attester or a Sub-attester which has a set of software components running a specific
+version of measurements. The Verifier only uses the Certification Data upon receiving Evidence from Attester with these measurements
+when they match the Reference Values in the Verifier.
 
 * A given Test Data pertains only to a set of specific Target Environments running a specific revision of measurements.
 
