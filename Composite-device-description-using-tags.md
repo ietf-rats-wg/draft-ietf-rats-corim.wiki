@@ -50,10 +50,25 @@ graph TD
     Verifier -...-> BMCy
 ```
 
+The Verifier communicates directly with each attestation environment. For the DICE/SPDM environments measurements taken by each DICE AE are inserted into a certificate and passed to the SPDM AE. The SPDM AE signs its own measurements as it passes them to the verifier, it also provides a command which lets the Verifier collect the certificates containing the DICE measurements. These certificates are verified, and provide evidence, as part of cryptographically verifying the SPDM measurements. The protocols used within DICE/SPDM thus provide cryptographic verification that the measurements reported by each AE correctly reflect the state of the TEs being measured.
 
-...
+Because the verifier can cryptographically verify the accuracy of each measurement, there is no need for a lead attester to re-sign measurements.
+
+For the purposes of this description, I assume that all evidence has been cryptographically verified as accurate, and that the trust anchors used to do this are accepted by the verifier. The next steps are for the verifier to confirm that the measurements provided describe an acceptable state for the system.
+
+# Describing the acceptable system states
 
 
-In DICE there is an attestation environment for each level, which creates one or more measurements for the target environment below it. The level 0 AE measures the level 1 TE.
 
-The measurements for each TE are encoded as DICE TcbInfo objects, each of which can be converted into an environment-map plus a measurement-map. Where a TE has multiple measurements, these are normally not in the same environment-map.
+
+## Composition of a DICE/SPDM TE
+
+_In DICE there is an attestation environment for each level, which creates one or more measurements for the target environment below it. The level 0 AE measures the level 1 TE._
+
+_The measurements for each TE are encoded as DICE TcbInfo objects, each of which can be converted into an environment-map plus a measurement-map. Where a TE has multiple measurements, these are normally not in the same environment-map._
+
+## Composition of many independent TEs
+
+## Multiple instances of the same device
+
+# Update Flow
