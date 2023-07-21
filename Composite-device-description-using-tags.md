@@ -30,11 +30,11 @@ graph TD
     TE2x ==> TE2y
     TE2y ==> TE2z
 
-    subgraph Generic["Generic Attester"]
+    subgraph Generic["Generic Attester #3"]
         TE2["TE"]
     end
 
-    subgraph BMC["Board Attester"]
+    subgraph BMC["Board Attester #4"]
         BMCx["L0 TE"]
         BMCy["L1 TE"]
     end
@@ -61,41 +61,41 @@ For the purposes of this description, I assume that all evidence has been crypto
 In a DICE/SPDM system, each DICE layer will report one or more measurements. These measurements are converted from their native format to a format similar to the examples below, each of which is suitable for matching against CoMID reference values.
 
 ```cbor-diag
+  [
+    / environment-map / {
+      / comid.class / 0 : {
+        / comid.class-id / 0 : / 2.16.1.2.3.4 / 111(h'6001020304'),
+        / comid.vendor / 1 : "example.com",
+        / comid.layer / 3 : 0
+      }
+    },
+    / measurement-map / {
+      / comid.mval / 1 : {
+        / comid.digests / 2 : [
           [
-            / environment-map / {
-              / comid.class / 0 : {
-                / comid.class-id / 0 : / 2.16.1.2.3.4 / 111(h'6001020304'),
-                / comid.vendor / 1 : "example.com",
-                / comid.layer / 3 : 0
-              }
-            },
-            / measurement-map / {
-              / comid.mval / 1 : {
-                / comid.digests / 2 : [
-                  [
-                    / sha-384 / 7,
-                    h'15E77D6F133252F1DB7044901313884F2977D2109B33C79F33E079BFC78865255C0FB733C240FDDA544B8215D7B8F815'
-                  ]
-                ]
-              }
-            }
-          ],
+            / sha-384 / 7,
+            h'15E77D6F133252F1DB7044901313884F2977D2109B33C79F33E079BFC78865255C0FB733C240FDDA544B8215D7B8F815'
+          ]
+        ]
+      }
+    }
+  ],
 ```
 
 ```cbor-diag
-          [
-            / environment-map / {
-              / comid.class / 0 : {
-                / comid.class-id / 0 : / 2.16.1.2.3.5 / 111(h'6001020305'),
-                / comid.vendor / 1 : "example.com"
-              }
-            },
-            / measurement-map / {
-              / comid.mval / 1 : {
-                / comid.raw-value / 4 : h'0000000000000000',
-              }
-            }
-          ],
+  [
+    / environment-map / {
+      / comid.class / 0 : {
+        / comid.class-id / 0 : / 2.16.1.2.3.5 / 111(h'6001020305'),
+        / comid.vendor / 1 : "example.com"
+      }
+    },
+    / measurement-map / {
+      / comid.mval / 1 : {
+        / comid.raw-value / 4 : h'0000000000000000',
+      }
+    }
+  ],
 ```
 
 When a DICE layer produces multiple measurements they will normally have different contain a different encoding in their `environment-map`. A DICE measurement can have multiple values in its `measurement-map` but this will normally only happen when the values are related, for example a version string, svn and hash each referring to the same object.
@@ -111,40 +111,51 @@ A SPDM attester which does not use indirect mode can also make use of this more 
 The more generic format uses additional codepoints in the `measurement-values-map` to distinguish different measurements from each other, even when they have the same syntax. In the example below, the collected evidence contains three raw values and two hashes.
 
 ```cbor-diag
+  [
+    / environment-map / {
+      / comid.class / 0 : {
+        / comid.class-id / 0 : / 2.16.1.2.3.10 / 111(h'600102030A'),
+        / comid.vendor / 1 : "example.com"
+      }
+    },
+    / measurement-map / {
+      / comid.mval / 1 : {
+        / comid.digests / 2 : [
           [
-            / environment-map / {
-              / comid.class / 0 : {
-                / comid.class-id / 0 : / 2.16.1.2.3.10 / 111(h'600102030A'),
-                / comid.vendor / 1 : "example.com"
-              }
-            },
-            / measurement-map / {
-              / comid.mval / 1 : {
-                / comid.digests / 2 : [
-                  [
-                    / sha-384 / 7,
-                    h'15E77D6F133252F1DB7044901313884F2977D2109B33C79F33E079BFC78865255C0FB733C240FDDA544B8215D7B8F815'
-                  ],
-                ]
-                / comid.raw-value / 4 : h'0000000000000000',
-                / vendor specific #1 / -1 : [
-                  [
-                    / sha-384 / 7,
-                    h'F33E079BFC78865255C0FB733C240FDDA544B8215D7B8F81215E77D6F133252F1DB7044901313884F2977D2109B33C79'
-                  ]
-                ],
-                / vendor specific #7 / -7 : h'030405060708090A'
-                / vendor specific #42 / -42 : h'030405060708090A'
-              }
-            }
+            / sha-384 / 7,
+            h'15E77D6F133252F1DB7044901313884F2977D2109B33C79F33E079BFC78865255C0FB733C240FDDA544B8215D7B8F815'
           ],
+        ],
+        / comid.raw-value / 4 : h'0000000000000000',
+        / vendor specific #1 / -1 : [
+          [
+            / sha-384 / 7,
+            h'F33E079BFC78865255C0FB733C240FDDA544B8215D7B8F81215E77D6F133252F1DB7044901313884F2977D2109B33C79'
+          ]
+        ],
+        / vendor specific #7 / -7 : h'030405060708090A',
+        / vendor specific #42 / -42 : h'030405060708090A'
+      }
+    }
+  ],
 ```
 The negative codepoints within `measurement-values-map` must be interpreted within the namespace defined by `environment-map`. Unlike positive codepoints, the syntax of the `measurement-values-map` entry cannot be inferred from its codepoint. Negative codepoint -A may have completely different syntax and meaning depending on the `environment-map` it is associated with.
 
 # Describing the acceptable system states
 
+The CoRIM format gives endorsers flexibility in writing CoRIM files which describe acceptable, or expected, system states.
 
+An endorser could create a single CoRIM describing the entire expected system state. This CoRIM would contain the expected states of all measurements within the system. This would be a reasonable thing to do if the desired behavior is to check that the new system state is unchanged from a previously recorded state. This file could be created automatically when the system is created, and verified when necessary going forward.
 
+Using a single file to describe the expected state is difficult to manage when the expected state is more flexible.
+
+For example, the relying parties idea of the expected system state may include semantics similar to these:
+* TE #1 and #2 must be running the manufacturer's firmware, version 1.0 or 1.1, but there is no requirement that they are running the same firmware
+ * During an upgrade, the two TEs may briefly run different firmware
+* TE #4 may run any firmware approved by the manufacturer, providing that it has not been revoked
+* TE #3 must run an approved bootloader supplied by entity A, plus approved main firmware from entity B, providing that neither has been revoked
+
+The discussions below allow a CoRIM author to express all the policies described above, plus more.
 
 ## Composition of a DICE/SPDM TE
 
