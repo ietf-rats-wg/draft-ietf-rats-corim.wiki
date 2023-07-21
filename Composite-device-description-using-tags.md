@@ -4,7 +4,7 @@ The example system being modelled has two levels, at the lower level there are f
 
 There are two instances of a sub-component which is implemented using DICE. This component contains three levels, two Target Environments are measured by DICE and one by SPDM.
 
-There is one instance of a simple component which provides all its measurements using a single (unspecified) protocol.
+There is one instance of a simple component which provides all its measurements using an unspecified protocol. CoRIM supports any protocol which can report accurate measurements in the correct format.
 
 Finally, there is a Board Management Controller component which has measured the state of the board. Among its measurements are measurements indicating how Attestation Environments map to slots on the motherboard.
 
@@ -30,7 +30,7 @@ graph TD
     TE2x ==> TE2y
     TE2y ==> TE2z
 
-    subgraph Simple["Simple Attester"]
+    subgraph Generic["Generic Attester"]
         TE2["TE"]
     end
 
@@ -55,6 +55,91 @@ The Verifier communicates directly with each attestation environment. For the DI
 Because the verifier can cryptographically verify the accuracy of each measurement, there is no need for a lead attester to re-sign measurements.
 
 For the purposes of this description, I assume that all evidence has been cryptographically verified as accurate, and that the trust anchors used to do this are accepted by the verifier. The next steps are for the verifier to confirm that the measurements provided describe an acceptable state for the system.
+
+## Format of DICE/SPDM results
+
+In a DICE/SPDM system, each DICE layer will report one or more measurements. These measurements are converted from their native format to a format similar to the examples below, each of which is suitable for matching against CoMID reference values.
+
+```cbor-diag
+          [
+            / environment-map / {
+              / comid.class / 0 : {
+                / comid.class-id / 0 : / 2.16.1.2.3.4 / 111(h'6001020304'),
+                / comid.vendor / 1 : "example.com",
+                / comid.layer / 3 : 0
+              }
+            },
+            / measurement-map / {
+              / comid.mval / 1 : {
+                / comid.digests / 2 : [
+                  [
+                    / sha-384 / 7,
+                    h'15E77D6F133252F1DB7044901313884F2977D2109B33C79F33E079BFC78865255C0FB733C240FDDA544B8215D7B8F815'
+                  ]
+                ]
+              }
+            }
+          ],
+```
+
+```cbor-diag
+          [
+            / environment-map / {
+              / comid.class / 0 : {
+                / comid.class-id / 0 : / 2.16.1.2.3.5 / 111(h'6001020305'),
+                / comid.vendor / 1 : "example.com"
+              }
+            },
+            / measurement-map / {
+              / comid.mval / 1 : {
+                / comid.raw-value / 4 : h'0000000000000000',
+              }
+            }
+          ],
+```
+
+When a DICE layer produces multiple measurements they will normally have different contain a different encoding in their `environment-map`. A DICE measurement can have multiple values in its `measurement-map` but this will normally only happen when the values are related, for example a version string, svn and hash each referring to the same object.
+
+A SPDM attester using the indirect mode of _DICE Evidence Binding_ reports measurements in a similar format to DICE measurements.
+
+## Generic evidence formats
+
+A generic attestor has more flexibility in how it delivers measurements. CoMID is compatible with any evidence collection protocol, providing that the evidence can be transformed into a format which can be loaded into the Accepted Claims Map.
+
+A SPDM attester which does not use indirect mode can also make use of this more generic format.
+
+The more generic format uses additional codepoints in the `measurement-values-map` to distinguish different measurements from each other, even when they have the same syntax. In the example below, the collected evidence contains three raw values and two hashes.
+
+```cbor-diag
+          [
+            / environment-map / {
+              / comid.class / 0 : {
+                / comid.class-id / 0 : / 2.16.1.2.3.10 / 111(h'600102030A'),
+                / comid.vendor / 1 : "example.com"
+              }
+            },
+            / measurement-map / {
+              / comid.mval / 1 : {
+                / comid.digests / 2 : [
+                  [
+                    / sha-384 / 7,
+                    h'15E77D6F133252F1DB7044901313884F2977D2109B33C79F33E079BFC78865255C0FB733C240FDDA544B8215D7B8F815'
+                  ],
+                ]
+                / comid.raw-value / 4 : h'0000000000000000',
+                / vendor specific #1 / -1 : [
+                  [
+                    / sha-384 / 7,
+                    h'F33E079BFC78865255C0FB733C240FDDA544B8215D7B8F81215E77D6F133252F1DB7044901313884F2977D2109B33C79'
+                  ]
+                ],
+                / vendor specific #7 / -7 : h'030405060708090A'
+                / vendor specific #42 / -42 : h'030405060708090A'
+              }
+            }
+          ],
+```
+The negative codepoints within `measurement-values-map` must be interpreted within the namespace defined by `environment-map`. Unlike positive codepoints, the syntax of the `measurement-values-map` entry cannot be inferred from its codepoint. Negative codepoint -A may have completely different syntax and meaning depending on the `environment-map` it is associated with.
 
 # Describing the acceptable system states
 
