@@ -102,6 +102,8 @@ When a DICE layer produces multiple measurements they will normally have differe
 
 A SPDM attester using the indirect mode of _DICE Evidence Binding_ reports measurements in a similar format to DICE measurements.
 
+Note that in these cases, the value of the `environment-map` is chosen by the AE, which also fills in the `measurement-map` with measurements of the TE.
+
 ## Generic evidence formats
 
 A generic attestor has more flexibility in how it delivers measurements. CoMID is compatible with any evidence collection protocol, providing that the evidence can be transformed into a format which can be loaded into the Accepted Claims Map.
@@ -159,9 +161,22 @@ The discussions below allow a CoRIM author to express all the policies described
 
 ## Composition of a DICE/SPDM TE
 
-_In DICE there is an attestation environment for each level, which creates one or more measurements for the target environment below it. The level 0 AE measures the level 1 TE._
+A DICE/SPDM attester reports two or more different sets of attestation results:
+* Each DICE layer reports one or more DICE TcbInfo measurements. These are converted into an environment-map and measurement-map
+* The SPDM layer reports a measurement manifest to provide the environment-map for one or more SPDM measurements
+* In most cases each DICE or SPDM measurement will appear in a different environment-map
+ * When there are different measurements of the same object, for example a hash and a SVN, they can be combined into one environment-map
+
+A common composition is that different layers of a DICE/SPDM desired state are in multiple CoRIM files. In the example above, there might be one file holding DICE L0 and L1 reference values and another holding the SPDM reference values. These CoRIM files could be signed by different endorsers, each authorized by a different root key.
+
+In the *Tags* model, the lower level CoMID tag matches against its measurements of DICE L0/L1. If these measurements match then the CoMID adds an endorsement. The higher level CoMID matches against SPDM measurements. It also matches against the endorsement added by the lower level tag, but only if it was signed by an authority trusted by the higher level tag.
+
+_TODO: Talk about the versioning possibilities_
+
 
 _The measurements for each TE are encoded as DICE TcbInfo objects, each of which can be converted into an environment-map plus a measurement-map. Where a TE has multiple measurements, these are normally not in the same environment-map._
+
+_TODO: Add keys triples. Device Identity Triple is intended to match against a key provided by device (eg DeviceID key). Attestation Keys triple is a key to be used for something else, eg identifying which SSH key to use_
 
 ## Composition of many independent TEs
 
