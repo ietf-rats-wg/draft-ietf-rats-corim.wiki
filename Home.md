@@ -7,3 +7,4 @@
 * [Verification schematics](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/verification-schematic)
 * [Composite device modelling using (extended) `domain-membership-triples`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Composite-device-description-using-domain-membership-triples)
 * [Composite device modelling using tags](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Composite-device-description-using-tags)
+* [Modelling Conditional Endorsements Versioning]()
