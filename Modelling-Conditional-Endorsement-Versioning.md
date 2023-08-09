@@ -113,14 +113,14 @@ $stateful-domain-type-choice /= stateful-environment-record
 * Note, the `stateful domain name` can also be a `stateful-environment-record` to enable composition of richer grouping where a lead 
 stateful domain can comprise of multiple stateful domain records. This enables it to be a subject of a Conditional Endorsed Triple
 
-* Here in this example below, `environment-map` is used to identify a `stateful-domain` and is then associated to 
+* Here in this example below, `stateful-environment-record` is used to identify a `stateful-domain` and is then associated to 
 `PSA Endorsement Triple` (see below)
 
 ```cbor-diag
 stateful-domain-record = [
 ; associates a stateful domain name to a series of stateful environments
 subject: $stateful-domain-type-choice ; stateful domain name
-object: [stateful-environment-record] ; a list of Stateful Environments associated to the stateful domain
+object: [stateful-environment-record] ; a list of stateful environments associated to the stateful domain
 
 ]
 ```
@@ -129,13 +129,25 @@ For the PSA sub-attester the example CDDL for the `stateful-domain-record` will 
 
 ```cbor-diag
 [
-    / environment-map / {
-        / comid.class / 0 : {
-            / comid.class-id / 0 : 37(h'defcadfer408dbafb27b4310f1181'),
-            / comid.vendor / 1 : "PSA sub attester",
-            / comid.model /  2 : "Sub Attester Stateful Domain"
-        }
-    },
+    [
+     / environment-map / {
+            / comid.class / 0 : {
+                / comid.class-id / 0 : / tagged-impl-id-type / 600(
+                    h'61636d652d696d706c656d656e746174696f6e2d69642d303030303030303031'
+                ),
+                / comid.vendor / 1 : "ACME Ltd.",
+                / comid.model /  2 : "PSA RoT 1.0"
+            }
+        },
+
+     / measurement-map / {
+            / comid.mval / 1 : {
+                / comid.version / 0 : {
+                    / version / 0: "1.0.0"
+                },
+            }
+        },
+    ],
     [
         [
             / environment-map / {
@@ -190,7 +202,7 @@ Visually
 
 ```mermaid
 flowchart TD
-PSA["class-id=defcadfer408d\n model=Sub Attester Stateful Domain"]
+PSA["class-id=600(61636d652...)\n model= "ACME Ltd.""]
   BL["class-id=57057D65-...\nmodel=BL"]
   BL_M1["version=1.0.0\ndigest=44aa336a..."]
   TF-M["class-id=993A383A-...\nmodel=TF-M"]
