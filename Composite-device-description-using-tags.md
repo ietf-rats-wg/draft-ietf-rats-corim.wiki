@@ -143,6 +143,26 @@ The more generic format uses additional codepoints in the `measurement-values-ma
 ```
 The negative codepoints within `measurement-values-map` must be interpreted within the namespace defined by `environment-map`. Unlike positive codepoints, the syntax of the `measurement-values-map` entry cannot be inferred from its codepoint. Negative codepoint -A may have completely different syntax and meaning depending on the `environment-map` it is associated with.
 
+# CoRIM lifecycle
+
+Endorsers create CoRIMs containing conditional endorsements which describe acceptable system states (or states of part of the system). A signature over the CoRIM indicates which Endorser is claiming that this is an acceptable system state.
+
+Each Relying Party configures its Verifier with authority keys used by Endorsers which it trusts. The path for distributing keys from Endorser to Verifier is not secure, but the signature over the CoRIM provides integrity protection if an attacker tries to add an invalid CoRIM into the Verifier.
+
+If, after issuing a CoRIM, the Endorser discovers that the state described by part of the CoRIM is no longer acceptable then it must revoke the CoRIM.
+
+If the CoRIM has an not-after field in the signature then it will automatically expire at that time. The Endorser can choose not to issue a replacement CoRIM with a later not-after time. If CoRIMs are large then this is a lot of data to re-download on every signature check.
+
+If the CoRIM signature has a long expiration time then an attacker may be able to replay old versions of the CoRIM until the not-after time.
+
+## Revoking a CoRIM tag
+
+CoRIM Revocation Lists (CRLs) can be used to mitigate this. If a CoRIM includes a pointer to a CRL then the CRL must be fetched and checked before tags in the CoRIM are accepted. The Verifier must only accept a CRL if it is correctly signed, and the signature chain for the CRL has the same authority key as the signature chain for the CoRIM which points to it. If no valid CRL is found then the entire CoRIM file must be ignored.
+
+If the tag-id field for a tag is present in the CRL then the tag is not valid and must be ignored by the Verifier. The Endorser adds entries to the CRL to revoke tags within CoRIMs it has previously signed.
+
+TODO: Do we want a way to revoke entire CoRIMs
+
 # Describing the acceptable system states
 
 The CoRIM format gives endorsers flexibility in writing CoRIM files which describe acceptable, or expected, system states.
@@ -181,5 +201,7 @@ _TODO: Add keys triples. Device Identity Triple is intended to match against a k
 ## Composition of many independent TEs
 
 ## Multiple instances of the same device
+
+
 
 # Update Flow
