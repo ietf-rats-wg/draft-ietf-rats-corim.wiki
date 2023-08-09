@@ -283,6 +283,7 @@ PSA["class-id=600(61636d652...)\n model= "ACME Ltd.""]
   subgraph PSA-name["PSA Stateful Domain"]
     PSA
     PSA-VER
+    PSA -.- PSA-VER
   end
   subgraph PSA-target1["PSA-Certification"]
     BL_M1
