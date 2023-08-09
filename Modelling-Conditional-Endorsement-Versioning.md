@@ -138,7 +138,7 @@ revision of PSA `implementation-id` as the stateful environment which comprises 
                     h'61636d652d696d706c656d656e746174696f6e2d69642d303030303030303031'
                 ),
                 / comid.vendor / 1 : "ACME Ltd.",
-                / comid.model /  2 : "PSA RoT 1.0"
+                / comid.model /  2 : "PSA RoT"
             }
         },
 
@@ -204,7 +204,7 @@ Visually
 
 ```mermaid
 flowchart TD
-PSA["class-id=600(61636d652...)\n model= PSA RoT 1.0"]
+PSA["class-id=600(61636d652...)\n model= PSA RoT"]
   PSA-VER["version=1.0.0"]
   BL["class-id=57057D65-...\nmodel=BL"]
   BL_M1["version=1.0.0\ndigest=44aa336a..."]
@@ -244,7 +244,7 @@ PSA["class-id=600(61636d652...)\n model= PSA RoT 1.0"]
                     h'61636d652d696d706c656d656e746174696f6e2d69642d303030303030303031'
                 ),
                 / comid.vendor / 1 : "ACME Ltd.",
-                / comid.model /  2 : "PSA RoT 1.0"
+                / comid.model /  2 : "PSA RoT"
             }
         },
 
@@ -276,7 +276,7 @@ Visually
 
 ```mermaid
 flowchart TD
-PSA["class-id=600(61636d652...)\n model= PSA RoT 1.0"]
+PSA["class-id=600(61636d652...)\n model= PSA RoT"]
   PSA-VER["version=1.0.0"]
   BL_M1["name =Tester-X PSA security certificate\nserial-number=4567893241\nversion=1.0.0"]
 
@@ -308,7 +308,7 @@ Example CDDL as below
                     h'61636d652d696d706c656d656e746174696f6e2d69642d303030303030303031'
                 ),
                 / comid.vendor / 1 : "ACME Ltd.",
-                / comid.model /  2 : "PSA RoT 1.0"
+                / comid.model /  2 : "PSA RoT"
             }
         },
 
@@ -341,7 +341,7 @@ Visually
 
 ```mermaid
 flowchart TD
-PSA["class-id=600(61636d652...)\n model= PSA RoT 1.0"]
+PSA["class-id=600(61636d652...)\n model= PSA RoT"]
   PSA-VER["version=1.0.0"]
   BL_M1["name =Tester-X PSA security certificate\nserial-number=12345678456\nversion=1.0.1"]
 
