@@ -276,11 +276,13 @@ Visually
 
 ```mermaid
 flowchart TD
-  PSA["class-id=defcadfer4...\n model=Sub Attester Stateful Domain"]
+PSA["class-id=600(61636d652...)\n model= "ACME Ltd.""]
+  PSA-VER["version=1.0.0"]
   BL_M1["name =Tester-X PSA security certificate\nserial-number=4567893241\nversion=1.0.0"]
 
   subgraph PSA-name["PSA Stateful Domain"]
     PSA
+    PSA-VER
   end
   subgraph PSA-target1["PSA-Certification"]
     BL_M1
