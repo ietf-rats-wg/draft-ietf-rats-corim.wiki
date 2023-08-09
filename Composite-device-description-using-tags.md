@@ -179,6 +179,81 @@ For example, the relying parties idea of the expected system state may include s
 
 The discussions below allow a CoRIM author to express all the policies described above, plus more.
 
+## Multiple acceptable states for the same device
+
+A device may have multiple acceptable system states, for example the Endorser policy may be that the 1.0 firmware and the 1.1 firmware both provide acceptable security. CoRIM must provide a way for the Endorser to represent this policy.
+
+The Endorser should public one CoMID tag for each acceptable state (or partial state). The Verifier behavior is the same whether these tags are in the same CoRIM file, each is in its own CoRIM file, or some combination of these. Because the Verifier processes each tag separately it will not mix up measurements for different states.
+
+For example, the following triples (part of a CoMID tag) indicate that if the L0 firmware and L1 firmware measurements have specific hashes then the version number for that firmware is the value in the endorsement.
+
+```comid
+  / comid.triples / 4 : {
+    / comid.reference-triples / 0 : [
+      [
+        / environment-map / {
+          / comid.class / 0 : {
+            / ** DICE L0 Firmware ** /
+            / comid.class-id / 0 : / 2.16.1.2.3.4 / 111(h'6001020304'),
+            / comid.vendor / 1 : "example.com",
+            / comid.layer / 3 : 0
+          }
+        },
+        / measurement-map / {
+          / comid.mval / 1 : {
+            / comid.digests / 2 : [
+              [
+                / sha-384 / 7,
+                h'15E77D6F133252F1DB7044901313884F2977D2109B33C79F33E079BFC78865255C0FB733C240FDDA544B8215D7B8F815'
+              ]
+            ]
+          }
+        }
+      ],
+      [
+        / environment-map / {
+          / comid.class / 0 : {
+            / ** DICE L1 Firmware ** /
+            / comid.class-id / 0 : / 2.16.1.2.3.5 / 111(h'6001020305'),
+            / comid.vendor / 1 : "example.com",
+            / comid.layer / 3 : 1
+          }
+        },
+        / measurement-map / {
+          / comid.mval / 1 : {
+            / comid.digests / 2 : [
+              [
+                / sha-384 / 7,
+                h'2977D2109B33C79F33E079BFC78865255C0FB733C240FDDA544B8215D7B8F81515E77D6F133252F1DB7044901313884F'
+              ]
+            ]
+          }
+        }
+      ],
+    ],
+    / comid.endorsed-triples / 1 : [
+      [
+        / environment-map / {
+          / comid.class / 0 : {
+            / ** DICE L1 Firmware ** /
+            / comid.class-id / 0 : / 2.16.1.2.3.5 / 111(h'6001020305'),
+            / comid.vendor / 1 : "example.com",
+            / comid.layer / 3 : 1
+          }
+        },
+        / measurement-map / {
+          / comid.mval / 1 : {
+            / comid.ver / 0 : {
+              / version / 0 : "1.0",
+              / version-scheme / 1 : / alphanumeric / 3
+            }
+          }
+        }
+      ]
+    ],
+  }
+```
+
 ## Composition of a DICE/SPDM TE
 
 A DICE/SPDM attester reports two or more different sets of attestation results:
@@ -199,6 +274,8 @@ _The measurements for each TE are encoded as DICE TcbInfo objects, each of which
 _TODO: Add keys triples. Device Identity Triple is intended to match against a key provided by device (eg DeviceID key). Attestation Keys triple is a key to be used for something else, eg identifying which SSH key to use_
 
 ## Composition of many independent TEs
+
+## Identifying the connection between TEs and slots
 
 ## Multiple instances of the same device
 
