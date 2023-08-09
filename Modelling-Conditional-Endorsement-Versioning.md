@@ -204,7 +204,7 @@ Visually
 
 ```mermaid
 flowchart TD
-PSA["class-id=600(61636d652...)\n model= "ACME Ltd.""]
+PSA["class-id=600(61636d652...)\n model= PSA RoT 1.0"]
   PSA-VER["version=1.0.0"]
   BL["class-id=57057D65-...\nmodel=BL"]
   BL_M1["version=1.0.0\ndigest=44aa336a..."]
@@ -276,7 +276,7 @@ Visually
 
 ```mermaid
 flowchart TD
-PSA["class-id=600(61636d652...)\n model= "ACME Ltd.""]
+PSA["class-id=600(61636d652...)\n model= PSA RoT 1.0"]
   PSA-VER["version=1.0.0"]
   BL_M1["name =Tester-X PSA security certificate\nserial-number=4567893241\nversion=1.0.0"]
 
@@ -301,13 +301,25 @@ Example CDDL as below
 
 ```cbor-diag
 [
-    / environment-map / {
-        / comid.class / 0 : {
-            / comid.class-id / 0 : 37(h'defcadfer408dbafb27b4310f1181'),
-            / comid.vendor / 1 : "PSA sub attester",
-            / comid.model /  2 : "Sub Attester Stateful Domain"
-        }
-    },
+   [
+     / environment-map / {
+            / comid.class / 0 : {
+                / comid.class-id / 0 : / tagged-impl-id-type / 600(
+                    h'61636d652d696d706c656d656e746174696f6e2d69642d303030303030303031'
+                ),
+                / comid.vendor / 1 : "ACME Ltd.",
+                / comid.model /  2 : "PSA RoT 1.0"
+            }
+        },
+
+     / measurement-map / {
+            / comid.mval / 1 : {
+                / comid.version / 0 : {
+                    / version / 0: "1.0.0"
+                },
+            }
+        },
+    ],
 
     / measurement-map / {
         / comid.mval / 1 : {
@@ -329,7 +341,7 @@ Visually
 
 ```mermaid
 flowchart TD
-PSA["class-id=defcadfer4...\n model=Sub Attester Stateful Domain"]
+PSA["class-id=600(61636d652...)\n model= PSA RoT 1.0"]
   PSA-VER["version=1.0.0"]
   BL_M1["name =Tester-X PSA security certificate\nserial-number=12345678456\nversion=1.0.1"]
 
