@@ -111,10 +111,10 @@ $stateful-domain-type-choice /= environment-map
 $stateful-domain-type-choice /= stateful-environment-record
 ```
 * Note, the `stateful domain name` can also be a `stateful-environment-record` to enable composition of richer grouping where a lead 
-stateful domain can comprise of multiple stateful domain records. This enables it to be a subject of a Conditional Endorsed Triple
+stateful domain can comprise of multiple stateful domain records. A stateful-domain can also be updated.
 
-* Here in this example below, `stateful-environment-record` is used to identify a `stateful-domain` and is then associated to 
-`PSA Endorsement Triple` (see below)
+* A stateful domain composition triple is defined with a `stateful-domain` set to `stateful-environment-record` as a subject
+and is composed of multiple stateful evironments
 
 ```cbor-diag
 stateful-domain-record = [
@@ -125,7 +125,9 @@ object: [stateful-environment-record] ; a list of stateful environments associat
 ]
 ```
 
-For the PSA sub-attester the example CDDL for the `stateful-domain-record` will be as under 
+For the PSA sub-attester the example CDDL for the `stateful-domain-record` which is identified with a specific
+revision of PSA `implementation-id` as the stateful environment which comprises a set of specific revisions of
+"BL" and "TF-M" components, as given below.
 
 ```cbor-diag
 [
@@ -203,12 +205,15 @@ Visually
 ```mermaid
 flowchart TD
 PSA["class-id=600(61636d652...)\n model= "ACME Ltd.""]
+  PSA-VER["version=1.0.0"]
   BL["class-id=57057D65-...\nmodel=BL"]
   BL_M1["version=1.0.0\ndigest=44aa336a..."]
   TF-M["class-id=993A383A-...\nmodel=TF-M"]
   TF-M_M1["version=1.0.0\ndigest=9c49c3f7..."]
   subgraph PSA-name["PSA Stateful Domain"]
     PSA
+    PSA-VER
+    PSA -.- PSA-VER
   end
   subgraph PSA-target1["BL"]
     BL
@@ -232,14 +237,25 @@ PSA["class-id=600(61636d652...)\n model= "ACME Ltd.""]
 
 ```cbor-diag
 [
-    / environment-map / {
-        / comid.class / 0 : {
-            / comid.class-id / 0 : 37(h'defcadfer408dbafb27b4310f1181'),
-            / comid.vendor / 1 : "PSA sub attester",
-            / comid.model /  2 : "Sub Attester Stateful Domain"
-        }
-    },
+   [
+     / environment-map / {
+            / comid.class / 0 : {
+                / comid.class-id / 0 : / tagged-impl-id-type / 600(
+                    h'61636d652d696d706c656d656e746174696f6e2d69642d303030303030303031'
+                ),
+                / comid.vendor / 1 : "ACME Ltd.",
+                / comid.model /  2 : "PSA RoT 1.0"
+            }
+        },
 
+     / measurement-map / {
+            / comid.mval / 1 : {
+                / comid.version / 0 : {
+                    / version / 0: "1.0.0"
+                },
+            }
+        },
+    ],
     / measurement-map / {
         / comid.mval / 1 : {
             / comid.name / 11 : {
@@ -310,11 +326,14 @@ Visually
 
 ```mermaid
 flowchart TD
-  PSA["class-id=defcadfer4...\n model=Sub Attester Stateful Domain"]
+PSA["class-id=defcadfer4...\n model=Sub Attester Stateful Domain"]
+  PSA-VER["version=1.0.0"]
   BL_M1["name =Tester-X PSA security certificate\nserial-number=12345678456\nversion=1.0.1"]
 
   subgraph PSA-name["PSA Stateful Domain"]
     PSA
+    PSA-VER
+    PSA -.- PSA-VER
   end
   subgraph PSA-target1["PSA-Certification"]
     BL_M1
