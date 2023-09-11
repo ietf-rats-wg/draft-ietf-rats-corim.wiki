@@ -433,7 +433,7 @@ The subject is the lead attester domain name environment.
 
 The example below models the lifecycle of the boot-loader firmware component of the PSA RoT.
 
-The ideas below are applicable to reference values updates to any other component.
+The ideas below are applicable to reference values updates of any other component.
 
 ### PSA RoT Firmware Update
 
