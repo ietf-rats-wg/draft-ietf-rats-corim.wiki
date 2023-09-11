@@ -13,8 +13,8 @@ Before associating the Certification Data to the Attester, the Verifier must mak
 
 * A given Test Data pertains only to a set of specific Target Environments running a specific revision of measurements.
 
-For modelling such requirement, we use the concept of `Stateful Environment` as documented in 
-[CoRIM Draft](https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#name-conditional-endorsement-ser)
+For modelling such requirement, we use the concept of "Stateful Environment" documented in the
+[CoRIM draft](https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#name-conditional-endorsement-ser)
 
 ### Endorsement addition to PSA sub-attester
 
