@@ -1,8 +1,6 @@
 # Conditional Endorsements
 
-## Assumptions
-It is a requirement that the reader is familiar with the Device Composition and Versioning, based on CoRIM schema.
-Otherwise, please read the document located [here](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Composite-device-description-using-domain-membership-triples)
+This proposal builds on top of the "Composite device description using domain membership triples" design described [here](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Composite-device-description-using-domain-membership-triples).
 
 ## Introduction
 
