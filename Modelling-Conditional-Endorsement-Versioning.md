@@ -4,9 +4,9 @@ This proposal builds on top of the "Composite device description using domain me
 
 ## Introduction
 
-There are use cases where Endorsements are applicable based on matching Reference Values, belonging to a set of Environments.
+There are cases where Endorsed Values are applicable to an Environment only if the Evidence matches certain Reference Values.
 
-Few examples are listed here:
+For example:
 
 * A given Security Certificate is for an Attester or a Sub-attester which has a set of software components running a specific
 version of measurements. The Verifier only uses the Certification Data upon receiving Evidence from Attester with these measurements
