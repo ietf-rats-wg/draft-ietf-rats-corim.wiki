@@ -8,8 +8,8 @@ There are cases where Endorsed Values are applicable to an Environment only if E
 
 For example:
 
-* A given Certification has been granted to an Attester (or sub-Attester) that runs a specific version of a certain software component.
-Before associating the Certification Data to the Attester, the Verifier must make sure that the relevant claims in Evidence match the expected "certified" measurements.
+* A given security certification has been granted to an Attester (or sub-Attester) that runs a specific version of a certain software component.
+Before associating the certification data to the Attester, the Verifier must make sure that the relevant claims in Evidence match the expected "certified" measurements.
 
 * A given Test Data pertains only to a set of specific Target Environments running a specific revision of measurements.
 
