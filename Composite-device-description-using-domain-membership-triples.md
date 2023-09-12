@@ -81,7 +81,7 @@ The domain elements are the target environments associated with the FW component
 
 ```mermaid
 graph TD
-  PSA["class-id=acme-implementation-id-000000001\nmodel=PSA RoT 1.0"]
+  PSA["class-id=acme-implementation-id-000000001\nmodel=PSA RoT X"]
   BL["class-id=57057D65-...\nmodel=BL"]
   TF-M["class-id=993A383A-...\nmodel=TF-M"]
   subgraph PSA-name["PSA sub-attester"]
@@ -103,7 +103,7 @@ graph TD
                 h'61636d652d696d706c656d656e746174696f6e2d69642d303030303030303031'
             ),
             / comid.vendor / 1 : "ACME Ltd.",
-            / comid.model /  2 : "PSA RoT 1.0"
+            / comid.model /  2 : "PSA RoT X"
         }
     },
 
@@ -189,7 +189,7 @@ Visually:
 
 ```mermaid
 graph TD
-  PSA["class-id=acme-implementation-id-000000001\nmodel=PSA RoT 1.0"]
+  PSA["class-id=acme-implementation-id-000000001\nmodel=PSA RoT X"]
   BL["class-id=57057D65-...\nmodel=BL"]
   TF-M["class-id=993A383A-...\nmodel=TF-M"]
   subgraph PSA-name["PSA sub-attester"]
@@ -223,7 +223,7 @@ Note that the linkage between the PSA domain and each PSA instance is implicit i
                 h'61636d652d696d706c656d656e746174696f6e2d69642d303030303030303031'
             ),
             / comid.vendor / 1 : "ACME Ltd.",
-            / comid.model /  2 : "PSA RoT 1.0"
+            / comid.model /  2 : "PSA RoT X"
         },
         / comid.instance / 1 : / tagged-ueid-type / 550(
             h'014ca3e4f50bf248c39787020d68ffd05c88767751bf2645ca923f57a98becd296'
@@ -244,7 +244,7 @@ Visually:
 
 ```mermaid
 graph TD
-  PSA["class-id=acme-implementation-id-000000001\nmodel=PSA RoT 1.0"]
+  PSA["class-id=acme-implementation-id-000000001\nmodel=PSA RoT X"]
   subgraph PSA-name["PSA sub-attester"]
     PSA
   end
@@ -261,7 +261,7 @@ Putting all the pieces together, this is what we have:
 
 ```mermaid
 graph TD
-  PSA["class-id=acme-implementation-id-000000001\nmodel=PSA RoT 1.0"]
+  PSA["class-id=acme-implementation-id-000000001\nmodel=PSA RoT X"]
   BL["class-id=57057D65-...\nmodel=BL"]
   TF-M["class-id=993A383A-...\nmodel=TF-M"]
   subgraph PSA-name["PSA sub-attester"]
@@ -392,7 +392,7 @@ The domain membership triple for the lead attester is as under
                     h'61636d652d696d706c656d656e746174696f6e2d69642d303030303030303031'
                 ),
                 / comid.vendor / 1 : "ACME Ltd.",
-                / comid.model /  2 : "PSA RoT 1.0"
+                / comid.model /  2 : "PSA RoT X"
             }
         },
         / GPU / {
