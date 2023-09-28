@@ -9,3 +9,4 @@
 * [Composite device modelling using tags](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Composite-device-description-using-tags)
 * [Layered conditional endorsements modelling](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Layered-Conditional-Endorsements)
 * [Verifier Examples with Verifier Staging](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Appraisal-using-a-Singleton-Verifier)
+* [Multi Environment Conditional Endorsement Triples](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Multi-Environment-Conditional-Endorsement-Triples)
