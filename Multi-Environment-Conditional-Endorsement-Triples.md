@@ -18,12 +18,14 @@ To model these use cases we reuse the CoRIM's ["Stateful Environment"](https://i
 
 The semantics of the new triple is as follows:
 
-_"IF Evidence matches all Stateful Environments [+SE], THEN environment E has endorsed value V"_
+_"IF Evidence matches all $Stateful-Environments, THEN $ENV has endorsed value $V"_
 
 ```cddl
 multi-env-conditional-endorsement-triple-record = [
-  cond: [ + stateful-environment-record ] ; all target environment along with their expected state that need to match
-  sub: environment-map                    ; the target environment to which the endorsed value applies
+  cond: [ + stateful-environment-record ] ; all target environments along with
+                                          ; their expected state that need to match
+  sub: environment-map                    ; the environment to which the endorsed value
+                                          ; applies
   obj: measurement-values-map             ; the endorsed value
 ]
 ```
