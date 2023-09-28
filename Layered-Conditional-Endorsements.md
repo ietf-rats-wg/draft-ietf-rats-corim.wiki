@@ -1,6 +1,6 @@
 # (Layered) Conditional Endorsements
 
-This proposal builds on top of the "Composite device description using domain membership triples" design described [here](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Composite-device-description-using-domain-membership-triples).
+This proposal builds on top of the ["Composite device description using domain membership triples"](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Composite-device-description-using-domain-membership-triples).
 
 ## Introduction
 
