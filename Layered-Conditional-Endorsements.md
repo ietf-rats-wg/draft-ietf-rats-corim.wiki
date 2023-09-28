@@ -1,4 +1,4 @@
-# Conditional Endorsements
+# (Layered) Conditional Endorsements
 
 This proposal builds on top of the "Composite device description using domain membership triples" design described [here](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Composite-device-description-using-domain-membership-triples).
 
@@ -6,15 +6,12 @@ This proposal builds on top of the "Composite device description using domain me
 
 There are cases where Endorsed Values are applicable to an Environment only if Evidence matches certain Reference Values.
 
-For example:
+One example is that of a security certification granted to an Attester (or sub-Attester) running a combination of certain software component(s) at a specific version.
+In this case, the Verifier must make sure that the current "accepted state" matches the expected, "certified" measurements before letting the certificate data into the accepted state.
 
-* A given security certification has been granted to an Attester (or sub-Attester) that runs a specific version of a certain software component.
-Before associating the certification data to the Attester, the Verifier must make sure that the relevant claims in Evidence match the expected "certified" measurements.
+Another example is that of high-level controls or benchmarks that can be cleared by a complex, composite Attester only if a given combination of Target Environments are running a specific software revision and configuration.
 
-* A given Test Data pertains only to a set of specific Target Environments running a specific revision of measurements.
-
-To model such requirement we use the concept of "Stateful Environment" documented in the
-[CoRIM draft](https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#name-conditional-endorsement-ser)
+To model these use cases we reuse CoRIM's ["Stateful Environment"](https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#name-conditional-endorsement-ser) primitive.
 
 ### Endorsement addition to PSA sub-attester
 
