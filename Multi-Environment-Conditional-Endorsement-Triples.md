@@ -1,0 +1,31 @@
+# Multi-Environment Conditional Endorsements
+
+## Introduction
+
+There are cases where Endorsed Values can be associated to a Target Environment only when Evidence matches certain Reference Values associated with that Environment.
+
+CoRIM currently covers this case using the ["conditional endorsement"](https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#section-3.1.4.10) triple.
+
+There are cases though where Reference Value matching needs to span multiple Environments in order for a given Endorsed Value to be associated with a certain Target Environment.
+
+One example is that of a security certification only granted to an Attester (or sub-Attester) that runs a combination of certain software component(s) at a specific version.  The Verifier must make sure that the current "accepted state" matches *all* the "certified" Environments before allowing the certificate data into the accepted state for the Attester.
+
+Another example is that of high-level controls (or benchmarks) that are satisfied by a complex, composite Attester only if a given combination of Target Environments are running a specific software revision and configuration.
+
+To model these use cases we reuse the CoRIM's ["Stateful Environment"](https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#name-conditional-endorsement-ser) primitive to build an extended conditional endorsements triple.
+
+## Multi-Environment Conditional Endorsements Triple
+
+The semantics of the new triple is as follows:
+
+_"IF Evidence matches all Stateful Environments [+SE], THEN environment E has endorsed value V"_
+
+```cddl
+multi-env-conditional-endorsement-triple-record = [
+  cond: [ + stateful-environment-record ] ; all target environment along with their expected state that need to match
+  sub: environment-map                    ; the target environment to which the endorsed value applies
+  obj: measurement-values-map             ; the endorsed value
+]
+```
+
+If more than one triple match for the same endorsed value, do not accept the endorsed value.
