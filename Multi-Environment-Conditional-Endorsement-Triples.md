@@ -31,3 +31,30 @@ multi-env-conditional-endorsement-triple-record = [
 *All* the entries in `$cond` MUST match.
 
 (Note that in order to give the expected result, the condition must describe the expected context _completely_.)
+
+
+# Examples
+
+The arrangement in terms of composition and target environments is as follows:
+
+```mermaid
+flowchart TD
+    Domain1["PSA sub-attester"]
+    subgraph Attester1[" "]
+        TEx["BL"]
+        TEy["TF-M"]
+    end
+    Domain2["GPU sub-attester"]
+    subgraph Attester2[" "]
+        TE2["GPU FW"]
+    end
+    Domain1 --> Attester1
+    Domain2 --> Attester2
+    Domain0["Lead Attester"]
+    subgraph DomainComp[" "]
+        Domain1
+        Domain2
+    end
+    Domain0 --> DomainComp
+```
+
