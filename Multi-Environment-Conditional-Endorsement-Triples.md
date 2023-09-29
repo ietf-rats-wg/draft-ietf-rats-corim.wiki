@@ -30,10 +30,6 @@ multi-env-conditional-endorsement-triple-record = [
 ]
 ```
 
-*All* the entries in `$cond` MUST match.  (Corollary: to give the expected result, the condition should describe completely the expected environments.)
+*All* the entries in `$cond` MUST match.
 
-### Limitations
-
-* **No tie-breaking:** If more than one MEC Endorsements triple matches for the same {`$env`, `$val`}, `$val` SHOULD NOT be accepted (unless the Verifier has some OOB knowledge).
-
-
+(Note that in order to give the expected result, the condition must describe the expected context _completely_.)
