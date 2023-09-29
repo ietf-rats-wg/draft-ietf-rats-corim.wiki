@@ -2,9 +2,7 @@
 
 ## Introduction
 
-There are cases where Endorsed Values can be associated to a Target Environment only when Evidence matches certain Reference Values associated with that Environment.
-
-CoRIM currently covers this case using the ["conditional endorsement"](https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#section-3.1.4.10) triple.
+There are cases where Endorsed Values can be associated to a Target Environment only when Evidence matches certain Reference Values associated with that Environment.  CoRIM currently covers this case using the ["conditional endorsement"](https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#section-3.1.4.10) triple.
 
 There are cases though where Reference Value matching needs to span multiple Environments in order for a given Endorsed Value to be associated with a certain Target Environment.
 
