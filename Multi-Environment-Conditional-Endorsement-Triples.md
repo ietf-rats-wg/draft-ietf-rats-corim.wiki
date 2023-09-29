@@ -20,11 +20,11 @@ _"IF accepted state matches `$cond`, THEN `$env` has endorsed value `$val`"_
 
 ```cddl
 multi-env-conditional-endorsement-triple-record = [
-  cond: [ + stateful-environment-record ] ; all target environments along with
-                                          ; their expected state that need to match
   env: environment-map                    ; the environment to which the endorsed value
                                           ; applies
   val: measurement-values-map             ; the endorsed value
+  cond: [ + stateful-environment-record ] ; all target environments along with
+                                          ; their expected state that need to match
 ]
 ```
 
@@ -34,6 +34,7 @@ multi-env-conditional-endorsement-triple-record = [
 
 * In order to give the expected result, the condition must describe the expected context _completely_.
 * The MEC Endorsement triple generalises (and subsumes) the Conditional Endorsement triple.
+* The conditional triple could be seen as a generalised triple of the form `[ subj, obj, ? cond ]`
 
 # Examples
 
