@@ -12,22 +12,28 @@ One example is that of a security certification only granted to an Attester (or 
 
 Another example is that of high-level controls (or benchmarks) that are satisfied by a complex, composite Attester only if a given combination of Target Environments are running a specific software revision and configuration.
 
-To model these use cases we reuse the CoRIM's ["Stateful Environment"](https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#name-conditional-endorsement-ser) primitive to build an extended conditional endorsements triple.
+To model these use cases we propose a new "multi-environment" conditional endorsements triple that reuses the CoRIM's ["Stateful Environment"](https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#name-conditional-endorsement-ser) to model the conditional matching.
 
-## Multi-Environment Conditional Endorsements Triple
+## Multi-Environment Conditional (MEC) Endorsements Triple 
 
 The semantics of the new triple is as follows:
 
-_"IF Evidence matches all $Stateful-Environments, THEN $ENV has endorsed value $V"_
+_"IF accepted state matches `$cond`, THEN `$env` has endorsed value `$val`"_
 
 ```cddl
 multi-env-conditional-endorsement-triple-record = [
   cond: [ + stateful-environment-record ] ; all target environments along with
                                           ; their expected state that need to match
-  sub: environment-map                    ; the environment to which the endorsed value
+  env: environment-map                    ; the environment to which the endorsed value
                                           ; applies
-  obj: measurement-values-map             ; the endorsed value
+  val: measurement-values-map             ; the endorsed value
 ]
 ```
 
-If more than one triple match for the same endorsed value, do not accept the endorsed value.
+*All* the entries in `$cond` MUST match.  (Corollary: to give the expected result, the condition should describe completely the expected environments.)
+
+### Limitations
+
+* **No tie-breaking:** If more than one MEC Endorsements triple matches for the same {`$env`, `$val`}, `$val` SHOULD NOT be accepted (unless the Verifier has some OOB knowledge).
+
+
