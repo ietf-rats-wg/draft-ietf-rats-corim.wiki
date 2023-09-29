@@ -35,7 +35,7 @@ multi-env-conditional-endorsement-triple-record = [
 
 # Examples
 
-The arrangement in terms of composition and target environments is as follows:
+The example reuses the composite device arrangement from [Composite device modelling using (extended) `domain-membership-triples`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Composite-device-description-using-domain-membership-triples):
 
 ```mermaid
 flowchart TD
@@ -57,4 +57,47 @@ flowchart TD
     end
     Domain0 --> DomainComp
 ```
+
+We want to show how MEC endorsement triples can be used to define a device-level property (_"device is green"_) starting from properties that can be asserted at verification time for the two sub-attesters based on their current state.
+
+
+## PSA property "green"
+
+
+The following uses a MEC endorsement triple to associate the "_green_" property to the PSA sub-attester:
+
+```
+[
+    / condition / [
+        / environment-map / {
+            / comid.class / 0 : {
+                / comid.class-id / 0 : 37(h'57057d658db1403b9e387f9f0fa604cf'),
+                / comid.vendor /   1 : "FW Manufacturer X",
+                / comid.model /    2 : "BL"
+            }
+        },
+        / environment-map / {
+            / comid.class / 0 : {
+                / comid.class-id / 0 : 37(h'993a383a41134c999c333a13414a546d'),
+                / comid.vendor /   1 : "FW Manufacturer X",
+                / comid.model /    2 : "TF-M"
+            }
+        }
+    ]
+
+
+    / environment-map / {
+        / comid.class / 0 : {
+            / comid.class-id / 0 : / tagged-impl-id-type / 600(
+                h'61636d652d696d706c656d656e746174696f6e2d69642d303030303030303031'
+            ),
+            / comid.vendor / 1 : "ACME Ltd.",
+            / comid.model /  2 : "PSA RoT X"
+        }
+    },
+
+]
+```
+
+
 
