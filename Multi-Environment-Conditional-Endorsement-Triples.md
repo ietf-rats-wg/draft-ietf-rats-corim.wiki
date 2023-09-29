@@ -180,7 +180,7 @@ The following uses a MEC endorsement triple conditional on a specific state of t
 
 ## Modelling "Composite device feels good if..."
 
-This builds on the previous MEC endorsements to scale up a level and associate the "_good_" property to the whole device:
+This builds on the previous MEC endorsements to scale up a level and associate the "_good_" property to the whole device conditional on the sub-attester both being "_green_":
 
 ```
 [
