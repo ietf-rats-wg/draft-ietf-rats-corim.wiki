@@ -191,7 +191,7 @@ The discussions below allow a CoRIM author to express all the policies described
 
 A device may have multiple acceptable system states, for example the Endorser policy may be that the 1.0 firmware and the 1.1 firmware both provide acceptable security. CoRIM must provide a way for the Endorser to represent this policy.
 
-The Endorser should public one CoMID tag for each acceptable state (or partial state). The Verifier behavior is the same whether these tags are in the same CoRIM file, each is in its own CoRIM file, or some combination of these. Because the Verifier processes each tag separately it will not mix up measurements for different states.
+The Endorser should publish one CoMID tag for each acceptable state (or partial state). The Verifier behavior is the same whether these tags are in the same CoRIM file, each is in its own CoRIM file, or some combination of these. Because the Verifier processes each tag separately it will not mix up measurements for different states.
 
 For example, the following triples (part of a CoMID tag) indicate that if the L0 firmware and L1 firmware measurements have specific hashes then the version number for that firmware is the value in the endorsement.
 
@@ -257,29 +257,58 @@ For example, the following triples (part of a CoMID tag) indicate that if the L0
             }
           }
         }
+      ],
+      [
+        / environment-map / {
+          / comid.class / 0 : {
+            / ** Firmware acceptable ** /
+            / comid.class-id / 0 : / 2.16.1.2.3.6 / 111(h'6001020306'),
+            / comid.vendor / 1 : "example.com",
+            / comid.layer / 3 : 1
+          }
+        },
+        / measurement-map / {
+          / comid.mval / 1 : {
+            / comid.raw-value / 4 : / "OK" / h'4F4B'
+          }
+        }
       ]
     ],
   }
 ```
 
+If there are multiple acceptable versions of L0/L1 firmware then instead of, or in addition to the version tag above, each should add an identical Endorsement, that is one with the same value `environment-map` and `measurement-map. This endorsement can be matched by higher level CoMID tags. In the example above the measurement with class-id 2.16.1.2.3.6 can be used for this function.
+
 ## Composition of a DICE/SPDM TE
 
 A DICE/SPDM attester reports two or more different sets of attestation results:
-* Each DICE layer reports one or more DICE TcbInfo measurements. These are converted into an environment-map and measurement-map
+* Each DICE layer reports one or more DICE TcbInfo extensions. Each measurement within these is converted into an environment-map and measurement-map
+ * The DICE measurements can also be in DICE MultiTcbInfo extensions
 * The SPDM layer reports a measurement manifest to provide the environment-map for one or more SPDM measurements
 * In most cases each DICE or SPDM measurement will appear in a different environment-map
  * When there are different measurements of the same object, for example a hash and a SVN, they can be combined into one environment-map
 
+The DICE conversion rules do not provide a way to set the codepoint which DICE claims are associated with. This means that if there are multiple DICE measurements (for example because there are multiple TcbInfo extensions in the certificate chain) containing a measurement of the same type, then each must have a different environment-map.
+
 A common composition is that different layers of a DICE/SPDM desired state are in multiple CoRIM files. In the example above, there might be one file holding DICE L0 and L1 reference values and another holding the SPDM reference values. These CoRIM files could be signed by different endorsers, each authorized by a different root key.
 
-In the *Tags* model, the lower level CoMID tag matches against its measurements of DICE L0/L1. If these measurements match then the CoMID adds an endorsement. The higher level CoMID matches against SPDM measurements. It also matches against the endorsement added by the lower level tag, but only if it was signed by an authority trusted by the higher level tag.
+In the *Tags* model, the lower level CoMID tag matches against measurements of DICE L0/L1. If these measurements match then the CoMID adds a Conditional Endorsement (the linking endorsement). The higher level CoMID matches against SPDM measurements (in L2). It also matches against the linking endorsement added by the lower level tag.
 
-_TODO: Talk about the versioning possibilities_
+In the *Tags* model, the Verifier considers all Reference Value Triples and Endorsed Value Triples within a CoMID tag as a *group*. If all Reference Values in the group match the Accepted Claims Set then all Endorsed Value Triples in the group are added to the Accepted Claims Set.
+
+## Multiple Authorities
+
+The Verifier Operator configures the Verifier with CoRIM files which may match the ... 
+
+, who is often also a relying party, will 
+
+Complex, general purpose Verifiers will 
+
+If the user has loaded CoMID files from different authorities into a Verifier, then the higher level CoMID file must use the authorized-by field in the linking Reference Value to ensure that it only matches against a linking endorsement issued by the correct L0/L1 authority.
 
 
-_The measurements for each TE are encoded as DICE TcbInfo objects, each of which can be converted into an environment-map plus a measurement-map. Where a TE has multiple measurements, these are normally not in the same environment-map._
+When the CoMID files describing an acceptable system state are provided by multiple 
 
-_TODO: Add keys triples. Device Identity Triple is intended to match against a key provided by device (eg DeviceID key). Attestation Keys triple is a key to be used for something else, eg identifying which SSH key to use_
 
 ## Composition of many independent TEs
 
@@ -287,4 +316,5 @@ _TODO: Add keys triples. Device Identity Triple is intended to match against a k
 
 ## Multiple instances of the same device
 
+_TODO: Add keys triples. Device Identity Triple is intended to match against a key provided by device (eg DeviceID key). Attestation Keys triple is a key to be used for something else, eg identifying which SSH key to use_
 
