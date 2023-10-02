@@ -30,9 +30,13 @@ multi-env-conditional-endorsement-triple-record = [
 
 *All* the entries in `$cond` MUST match.
 
-The order in which MEC Endorsement triples are evaluated is important: different sorting may produce different end-results in the computed ACS.  The set of applicable MEC Endorsement triple must be topologically sorted based on the criterion:
+The order in which MEC Endorsement triples are evaluated is important: different sorting may produce different end-results in the computed ACS.
 
-$A<B$
+Therefore, the set of applicable MEC Endorsement triple `MUST` be topologically sorted based on the criterion:
+
+$T_{i}.env \subseteq T_{j}.val \implies T_{i} \lt T_{j}$
+
+i.e., a MEC Endorsement triple is evaluated before another if its subject (the target environment to which the endorsement is to be conditionally assigned) is found in any of the stateful environments of the second triple. 
 
 *Notes:*
 
