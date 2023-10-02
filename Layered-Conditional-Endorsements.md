@@ -222,7 +222,7 @@ PSA["class-id=600(61636d652...)\n model= PSA RoT"]
   PSA-name --- PSA-target2
 ```
 
-####  Security Certification PSA sub-attester:
+####  Modelling PSA is green
 
 ```cbor-diag
 [
@@ -245,18 +245,8 @@ PSA["class-id=600(61636d652...)\n model= PSA RoT"]
             }
         },
     ],
-    / measurement-map / {
-        / comid.mval / 1 : {
-            / comid.name / 11 : {
-                / name / 0: "Tester-X PSA security certificate"  ; certificate version 
-            },
-            / comid.serial-number / 8 : {
-                / serial-number / 0: "4567893241"  ; certificate number 
-            },
-            / comid.version / 0 : {
-                / version / 0: "1.0.0"  ; certificate version 
-            },
-        }
+   / measurement-values-map / {
+        / color / -10000: "green"
     },
 ],
 ```
