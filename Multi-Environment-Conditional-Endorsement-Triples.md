@@ -30,6 +30,10 @@ multi-env-conditional-endorsement-triple-record = [
 
 *All* the entries in `$cond` MUST match.
 
+The order in which MEC Endorsement triples are evaluated is important: different sorting may produce different end-results in the computed ACS.  The set of applicable MEC Endorsement triple must be topologically sorted based on the criterion:
+
+$A<B$
+
 *Notes:*
 
 * In order to give the expected result, the condition must describe the expected context _completely_.
