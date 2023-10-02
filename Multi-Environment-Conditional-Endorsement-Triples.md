@@ -34,9 +34,9 @@ The order in which MEC Endorsement triples are evaluated is important: different
 
 Therefore, the set of applicable MEC Endorsement triple `MUST` be topologically sorted based on the criterion:
 
-$T_{i}(env) \subseteq T_{j}(val) \implies T_{i} \lt T_{j}$
+$T_{i}(env, val) \subseteq T_{j}(cond) \implies T_{i} \lt T_{j}$
 
-i.e., a MEC Endorsement triple is evaluated before another if its subject (the target environment to which the endorsement is to be conditionally assigned) is found in any of the stateful environments of the second triple. 
+i.e., a MEC Endorsement triple is evaluated before another if its target environment and endorsement pair is found in any of the stateful environments of the second triple. 
 
 *Notes:*
 
