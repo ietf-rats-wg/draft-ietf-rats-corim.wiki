@@ -335,3 +335,44 @@ PSA["class-id=600(61636d652...)\n model= PSA RoT"]
 
   PSA-name --- PSA-target1
 ```
+#### Stateful Environment Record for GPU
+
+
+a. Stateful Environment for `GPU-FW component
+
+
+```cbor-diag
+[
+    / environment-map / {
+        / comid.class / 0 : {
+            / comid.class-id / 0 : 37(h'67057d658db1403b9e387f9f0fa604cf'),
+            / comid.vendor /   1 : "GPU Manufacturer X",
+            / comid.model /    2 : "GPU-FW"
+        }
+    },
+
+    / measurement-map / {
+        / comid.mval / 1 : {
+            / comid.version / 0 : {
+                / version / 0: "1.0.0"
+            },
+            / comid.digests / 2 : [
+                [
+                    / hash-alg-id / 1, / sha256 /
+                    / hash-value /  h'34b03909f183581749721835ea2473e9377647da3cf7c7169b9b78e77ec260a2'
+                ]
+            ]
+        }
+    },
+],
+```
+Visually
+
+```mermaid
+flowchart TD
+  subgraph Attester1["Stateful Environment- GPU-FW"]
+        TEx["GPU-FW"]
+        TEy["comid.version-1.0.0 \ncomid.digests=(44aa336a4...)"]
+        TEx -.- TEy
+    end
+```
