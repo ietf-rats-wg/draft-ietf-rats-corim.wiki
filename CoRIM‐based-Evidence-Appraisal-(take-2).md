@@ -102,10 +102,10 @@ flowchart TD
 
     e --> v1
     Ei --> v1
-    v1 -- evidence claims-set</br>accepted claims-set={} --> v2
+    v1 -- "evidence claims-set</br>accepted claims-set={}" --> v2
     P --> stages
-    v2 -- evidence claims-set</br>accepted claims-set={evidence claims-set} --> v3
-    v3 -- accepted claims-set={evidence claims-set, endorsed claims-set} --> v4
+    v2 -- "accepted claims-set={evidence claims-set}" --> v3
+    v3 -- "accepted claims-set={evidence claims-set, endorsed claims-set}" --> v4
     skV --> v4
     v4 --> a
     R --> v2
