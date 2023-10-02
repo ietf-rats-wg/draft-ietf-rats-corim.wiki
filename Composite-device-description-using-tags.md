@@ -261,7 +261,7 @@ For example, the following triples (part of a CoMID tag) indicate that if the L0
       [
         / environment-map / {
           / comid.class / 0 : {
-            / ** Firmware acceptable ** /
+            / ** L1 Firmware acceptable ** /
             / comid.class-id / 0 : / 2.16.1.2.3.6 / 111(h'6001020306'),
             / comid.vendor / 1 : "example.com",
             / comid.layer / 3 : 1
@@ -307,6 +307,68 @@ This is the desired behavior in a general purpose Verifier which is part of an o
 Unless the Endorser is confident that all CoRIM files come from the same authority, a higher level CoMID file which is matching against an Endorsement should use the authorized-by field in the linking Reference Value to ensure that it only matches against an Endorsement issued by the correct lower layer authority.
 
 If the authorized-by field is missing then the Verifier will not be able to detect an authority which adds an Endorsement outside its area of expertise.
+
+For example, this is a higher level CoMID tag which matches the lower level tag shown above.
+
+```comid
+  / comid.triples / 4 : {
+    / comid.reference-triples / 0 : [
+      [
+        / environment-map / {
+          / comid.class / 0 : {
+            / ** SPDM Firmware ** /
+            / comid.class-id / 0 : / 2.16.1.2.4.1 / 111(h'6001020401'),
+            / comid.vendor / 1 : "example2.com",
+            / comid.layer / 3 : 2
+          }
+        },
+        / measurement-map / {
+          / comid.mval / 1 : {
+            / comid.digests / 2 : [
+              [
+                / sha-384 / 7,
+                h'4901313884F2977D2109B33C79F33E079BFC78865255C0B704FB733C240FDDA544B8215D7B8F81515E77D6F133252F1D'
+              ]
+            ]
+          },
+          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-key-here / ]
+        }
+      ],
+      [
+        / environment-map / {
+          / comid.class / 0 : {
+            / ** L1 Firmware acceptable ** /
+            / comid.class-id / 0 : / 2.16.1.2.3.6 / 111(h'6001020306'),
+            / comid.vendor / 1 : "example.com",
+            / comid.layer / 3 : 1
+          }
+        },
+        / measurement-map / {
+          / comid.mval / 1 : {
+            / comid.raw-value / 4 : / "OK" / h'4F4B'
+          }
+        }
+      ]
+    ],
+    / comid.endorsed-triples / 1 : [
+      [
+        / environment-map / {
+          / comid.class / 0 : {
+            / ** SPDM Firmware acceptable ** /
+            / comid.class-id / 0 : / 2.16.1.2.4.2 / 111(h'6001020402'),
+            / comid.vendor / 1 : "example2.com",
+            / comid.layer / 3 : 2
+          }
+        },
+        / measurement-map / {
+          / comid.mval / 1 : {
+            / comid.raw-value / 4 : / "OK" / h'4F4B'
+          }
+        }
+      ]
+    ],
+  }
+```
 
 ## Composition of many independent TEs
 
