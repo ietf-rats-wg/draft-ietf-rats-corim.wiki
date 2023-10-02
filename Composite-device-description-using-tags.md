@@ -155,6 +155,14 @@ If the CoRIM has an not-after field in the signature then it will automatically 
 
 If the CoRIM signature has a long expiration time then an attacker may be able to replay old versions of the CoRIM until the not-after time.
 
+## Update Flow
+
+After a firmware update a new CoRIM must be signed and published describing the new acceptable state. The new CoRIM will contain reference measurements matching the new firmware, for example it will contain hashes of the firmware.
+
+If the old firmware is no longer acceptable, for example because it contains a security vulnerability, then its CoRIM is revoked to prevent verifiers from accepting it.
+
+If it is acceptable for a device to be running the old firmware or the new firmware then both CoRIMs remain valid. If both are loaded into a Verifier then they are entirely separate. The Verifier process them individually, and will accept Conditional Endorsements provided in either. If .
+
 ## Revoking a CoRIM tag
 
 CoRIM Revocation Lists (CRLs) can be used to mitigate this. If a CoRIM includes a pointer to a CRL then the CRL must be fetched and checked before tags in the CoRIM are accepted. The Verifier must only accept a CRL if it is correctly signed, and the signature chain for the CRL has the same authority key as the signature chain for the CoRIM which points to it. If no valid CRL is found then the entire CoRIM file must be ignored.
@@ -280,5 +288,3 @@ _TODO: Add keys triples. Device Identity Triple is intended to match against a k
 ## Multiple instances of the same device
 
 
-
-# Update Flow
