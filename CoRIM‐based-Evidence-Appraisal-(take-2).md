@@ -54,8 +54,6 @@ flowchart TD
     ARAssemblyAndSign --> a
 ```
 
-<!--
-
 --------------------------------------------------------------------------------
 
 Usual RATS arch pic, with an explicit distinction between _trust anchors_ and _endorsed values_ added.
