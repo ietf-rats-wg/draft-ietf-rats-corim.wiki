@@ -99,23 +99,18 @@ flowchart TD
 #### Define Stateful Domain
 
 ``` cbor-diag
-$stateful-domain-type-choice /= uint
-$stateful-domain-type-choice /= text
 $stateful-domain-type-choice /= environment-map
 $stateful-domain-type-choice /= stateful-environment-record
 ```
-* Note, the `stateful domain name` can also be a `stateful-environment-record` to enable composition of richer grouping where a lead 
-stateful domain can comprise of multiple stateful domain records. A stateful-domain can also be updated.
 
 * A stateful domain composition triple is defined with a `stateful-domain` set to `stateful-environment-record` as a subject
 and is composed of multiple stateful evironments
 
 ```cbor-diag
-stateful-domain-record = [
+stateful-domain-triple-record = [
 ; associates a stateful domain name to a series of stateful environments
-subject: $stateful-domain-type-choice ; stateful domain name
+subject: $stateful-environment-record ; the stateful environment record identifying the name of the stateful environment 
 object: [stateful-environment-record] ; a list of stateful environments associated to the stateful domain
-
 ]
 ```
 
