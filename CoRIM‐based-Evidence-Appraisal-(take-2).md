@@ -1,6 +1,6 @@
 # CoRIM-based Evidence Appraisal (take 2)
 
-Usual RATS arch pic, with an explicit distinction between "trust anchors" and "endorsed values" added.
+Usual RATS arch pic, with an explicit distinction between _trust anchors_ and _endorsed values_ added.
 
 The reason for separating the concepts is that they play fundamentally different roles in the appraisal process.
 
