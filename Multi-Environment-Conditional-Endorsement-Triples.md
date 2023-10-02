@@ -33,7 +33,7 @@ multi-env-conditional-endorsement-triple-record = [
 *Notes:*
 
 * In order to give the expected result, the condition must describe the expected context _completely_.
-* The MEC Endorsement triple generalises (and subsumes) the Conditional Endorsement triple.
+* The MEC Endorsement triple generalises the Conditional Endorsement triple.
 * The conditional triple could be seen as a generalised triple of the form `[ subj, obj, ? cond ]`
 
 # Examples
