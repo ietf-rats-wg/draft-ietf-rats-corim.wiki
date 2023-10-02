@@ -1,5 +1,9 @@
 # CoRIM-based Evidence Appraisal (take 2)
 
+Usual RATS arch pic, with an explicit distinction between "trust anchors" and "endorsed values" added.
+
+The reason for separating the concepts is that they play fundamentally different roles in the appraisal process.
+
 ```mermaid
 flowchart TD
     R((reference</br>values))
@@ -46,7 +50,7 @@ flowchart TD
 
 ## A Closer Look to the Appraisal Process
 
-The picture below provides a closer look in to the appraisal process, describing what a typical verification flow could look like.  The flow is broken down into four separate stages:
+The picture below provides a closer look in to the appraisal process, describing what the CoRIM-based verification flow looks like.  The flow is broken down into four separate stages:
 
 * [Crypto verification](#crypto-verification)
 * [Reference values match](#reference-values-match)
