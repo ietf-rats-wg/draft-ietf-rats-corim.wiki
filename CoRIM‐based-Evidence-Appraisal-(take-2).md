@@ -2,9 +2,9 @@
 
 ```mermaid
 flowchart TD
-    R[(reference</br>values)]
-    Ev[(endorsed</br>values)]
-    Ei[(trust</br>anchors)]
+    R((reference</br>values))
+    Ev((endorsed</br>values))
+    Ei((trust</br>anchors))
     P((appraisal policy</br>for evidence))
     VO([verifier</br>owner])
     RFP([reference</br>value</br>provider])
@@ -64,13 +64,13 @@ flowchart TD
     v2[refval</br>match]
     v3[endorsed values</br>decoration]
     v4[AR assembly</br>and signing]
-    Ei[(trust</br>anchors)]
+    Ei((trust</br>anchors))
     e((Evidence))
-    P[(appraisal policy</br>for evidence)]
+    P((appraisal policy</br>for evidence))
     skV>verifier signing key]
     a((Attestation</br>Result))
-    R[(reference</br>values)]
-    Ev[(endorsed</br>values)]
+    R((reference</br>values))
+    Ev((endorsed</br>values))
 
     subgraph " "
     Ev
@@ -127,7 +127,7 @@ flowchart TD
 ```mermaid
 flowchart TD
     v1[crypto</br>verification]
-    Ei[(trust</br>anchors)]
+    Ei((trust</br>anchors))
     e((Evidence))
     P((appraisal policy</br>for evidence))
     Ecs((evidence</br>claims-set))
@@ -157,8 +157,8 @@ flowchart TD
 ```mermaid
 flowchart TD
     v2[refval</br>match]
-    P[(appraisal policy</br>for evidence)]
-    R[(reference</br>values)]
+    P((appraisal policy</br>for evidence))
+    R((reference</br>values))
     Ecs1((evidence</br>claims-set))
     Ecs2((evidence</br>claims-set))
     FAIL((("failure")))
@@ -188,8 +188,8 @@ flowchart TD
 ```mermaid
 flowchart TD
     v3[endorsed values</br>decoration]
-    P[(appraisal policy</br>for evidence)]
-    Ev[(endorsed</br>values)]
+    P((appraisal policy</br>for evidence))
+    Ev((endorsed</br>values))
     Ecs1((evidence</br>claims-set))
     Ecs2((evidence</br>claims-set))
     Dcs((derived</br>claims-set))
@@ -220,7 +220,7 @@ flowchart TD
 ```mermaid
 flowchart TD
     v4[AR assembly</br>and signing]
-    P[(appraisal policy</br>for evidence)]
+    P((appraisal policy</br>for evidence))
     skV>verifier signing key]
     a((Attestation</br>Result))
     Ecs((evidence</br>claims-set))
