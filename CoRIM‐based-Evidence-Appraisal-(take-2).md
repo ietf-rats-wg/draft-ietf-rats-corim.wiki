@@ -9,6 +9,7 @@ flowchart TD
     a((Attestation</br>Result))
     cs((claims-set))
     acs((accepted</br>claims-set))
+    acs_plusplus((accepted</br>claims-set))
 
     subgraph CryptoVfy
     Identity
@@ -32,14 +33,23 @@ flowchart TD
     EVMatch
     cs
     acs
+    acs_plusplus
+
+    ARAssemblyAndSign
     end
+
+    subgraph ARAssemblyAndSign
+    end
+
 
     e --> CryptoVfy
     CryptoVfy --> cs
     cs --> RVMatch
     RVMatch --> acs
     acs --> EVMatch
-    EVMatch --> a
+    EVMatch --> acs_plusplus
+    acs_plusplus --> ARAssemblyAndSign
+    ARAssemblyAndSign --> a
 ```
 
 --------------------------------------------------------------------------------
