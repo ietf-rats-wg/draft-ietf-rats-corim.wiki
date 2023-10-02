@@ -298,17 +298,15 @@ In the *Tags* model, the Verifier considers all Reference Value Triples and Endo
 
 ## Multiple Authorities
 
-The Verifier Operator configures the Verifier with CoRIM files which may match the ... 
+The Verifier is configured with a list of CoRIM files to process by the Verifier Owner (who may coordinate with a Relying Party). These files may be supplemented by files named in URL hints. URL hints are provided in DICE certificate extensions, SPDM manifests and in CoRIM `corim-locator-map`s.
 
-, who is often also a relying party, will 
+The Verifier will this often be configured with many CoRIM files, each issued by a different authority.
 
-Complex, general purpose Verifiers will 
+This is the desired behavior in a general purpose Verifier which is part of an operating system, as that verifier must be able to process and recognize devices from many different manufacturers (and the TEs within those devices). The Verifier will be configured with multiple acceptable states for each TE - for example the states which correspond with different versions of the device firmware.
 
-If the user has loaded CoMID files from different authorities into a Verifier, then the higher level CoMID file must use the authorized-by field in the linking Reference Value to ensure that it only matches against a linking endorsement issued by the correct L0/L1 authority.
+Unless the Endorser is confident that all CoRIM files come from the same authority, a higher level CoMID file which is matching against an Endorsement should use the authorized-by field in the linking Reference Value to ensure that it only matches against an Endorsement issued by the correct lower layer authority.
 
-
-When the CoMID files describing an acceptable system state are provided by multiple 
-
+If the authorized-by field is missing then the Verifier will not be able to detect an authority which adds an Endorsement outside its area of expertise.
 
 ## Composition of many independent TEs
 
