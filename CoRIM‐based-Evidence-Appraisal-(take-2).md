@@ -45,8 +45,58 @@ flowchart TD
     V --> a
     e --> V
     A -.-> RP
+```
+
+## Appraisal stages
+
+```mermaid
+flowchart TD
+    R((reference</br>values))
+    Ev((endorsed</br>values))
+    Ei((trust</br>anchors))
+    P((appraisal policy</br>for evidence))
+    VO([verifier</br>owner])
+    RFP([reference</br>value</br>provider])
+    E([endorser])
+    RP([relying</br>party])
+    A([attester])
+    e((Evidence))
+    a((Attestation</br>Result))
+    V([verifier])
+
+    subgraph " "
+    Identity
+    AVK
+    end
+
+    subgraph " "
+    RefVal
+    end
+    
+    subgraph " "
+    EndVal
+    CondEndVal
+    MECondEndVal
+    CondSeries
+    end
+
+    VO --> P
+    RFP --> R
+    E --> Ev
+    E --> Ei
+    P --> V
+    R --> V
+    RP --> e
+    A --> e
+    Ev --> V
+    Ei --> V
+    V --> a
+    e --> V
+    A -.-> RP
 
 ```
+
+--------------------------------------------------------------------------------
 
 ## A Closer Look to the Appraisal Process
 
