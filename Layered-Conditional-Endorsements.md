@@ -240,7 +240,21 @@ PSA["class-id=600(61636d652...)\n model= PSA RoT"]
   PSA-name --- PSA-target2
 ```
 
-####  Modelling PSA is green
+####  Modelling PSA Certification
+
+##### Stateful-Environment Endorsements Triple
+
+The semantics of the new triple is as follows:
+
+"The $stateful-env has endorsed value $val"
+
+stateful-env-endorsement-triple-record = [
+env: stateful-environment-record ; The stateful environment to which the endorsed value belongs to
+val: measurement-values-map    ; the endorsed value
+]
+
+The Verifier accepts the Endorsements identified by measurement-values-map, when it can find a 
+stateful environment matching stateful-environment-record, in its database
 
 ```cbor-diag
 [
@@ -263,8 +277,18 @@ PSA["class-id=600(61636d652...)\n model= PSA RoT"]
             }
         },
     ],
-   / measurement-values-map / {
-        / color / -10000: "green"
+/ measurement-map / {
+        / comid.mval / 1 : {
+            / comid.name / 11 : {
+                / name / 0: "Tester-X PSA security certificate"  ; certificate version 
+            },
+            / comid.serial-number / 8 : {
+                / serial-number / 0: "4567893241"  ; certificate number 
+            },
+            / comid.version / 0 : {
+                / version / 0: "1.0.0"  ; certificate version 
+            },
+        }
     },
 ],
 ```
