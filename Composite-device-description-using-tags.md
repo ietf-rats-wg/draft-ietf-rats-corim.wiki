@@ -462,7 +462,124 @@ For example, this is a board level CoMID tag which matches four TEs similar to t
 
 ## Multiple instances of the same device
 
-_TODO: This is the point where we need to add in a source field within environment-map. That field is used to disambiguate different identical attestors_
+If there are two or more instances of the same TE present in the system they will return measurements with the same environment-map. These TEs may have the same state, or may have different states, for example during the firmware upgrade process where one TE has been upgraded before the other.
+
+The Verifier needs a way to appraise the state of each TE separately, and to build compound devices containing both TEs.
+
+I propose adding the `source` field to `environment-map` to allow the Verifier to do this. The updated `environment-map` will have this format:
+
+~~~ cddl
+environment-map = non-empty<{
+  ? &(class: 0) => class-map
+  ? &(instance: 1) => $instance-id-type-choice
+  ? &(group: 2) => $group-id-type-choice
+  ? &(source: 3) => int .default 0
+}>
+~~~
+
+An `environment-map` without a source field encodes the source value 0. If a CoMID tag does not contain any `source` fields then the rules in this section do not alter the way it is processed.
+
+The source field is used to distinguish between Claims relating to different environments. All Evidence Claims from the same AE, or group of related AEs, must have the same source value. The evidence collection protocol determines when AEs are related. One example of related AEs is the Evidence returned in a SPDM response and in the DICE certificates which authorize the key which signed that response.
+
+The `source` field in the ACS also identifies which group of related AEs created the Evidence claim. The Verifier adds Evidence to the ACS from one or more evidence collectors, each of which provides one or more `source` values. The Verifier must allocate a different AVS `source` value for each evidence-collector-source pairing. This lets the Verifier distinguish between measurements from different sources.
+
+When extending the ACS, the `source` field in triples within a group are used to indicate when multiple entities are being combined. The source values in the group identify variables which each match against one of the values in the ACS. The same variables are used when adding Endorsements from the group to the ACS.
+
+The verifier starts by matching the `source` values in the Reference Values against source values in the ACS - for example it might note that an ACS with `source`=2 matches against a Reference Value with source=1. Based on this the Verifier notes that V2=1. Any Endorsements with source=2 will be added to source 1 in the ACS. If a source value in an Endorsement is not present in any Reference Value then the Verifier allocates a new source value for that variable.
+
+The CoMID tag below matches against the four TEs in the diagram at the start of this section, when TE #1 and TE #2 are the same. This tag would be issued by an integrator.
+
+```comid
+  / comid.triples / 4 : {
+    / comid.reference-triples / 0 : [
+      [
+        / environment-map / {
+          / comid.class / 0 : {
+            / ** TE #1 acceptable ** /
+            / comid.class-id / 0 : / 2.16.1.2.4.2 / 111(h'6001020402'),
+            / comid.vendor / 1 : "example2.com",
+            / comid.layer / 3 : 2
+          }
+          / comid.source omitted because it has the value 0 for this reference value /
+        },
+        / measurement-map / {
+          / comid.mval / 1 : {
+            / comid.raw-value / 4 : / "OK" / h'4F4B'
+          },
+          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-key-here / ]
+        }
+      ],
+      [
+        / environment-map / {
+          / comid.class / 0 : {
+            / ** TE #2 acceptable ** /
+            / comid.class-id / 0 : / 2.16.1.2.4.2 / 111(h'6001020402'),
+            / comid.vendor / 1 : "example2.com",
+            / comid.layer / 3 : 2
+          },
+          / comid.source / 3 : 1
+        },
+        / measurement-map / {
+          / comid.mval / 1 : {
+            / comid.raw-value / 4 : / "OK" / h'4F4B'
+          },
+          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-key-here / ]
+        }
+      ],
+      [
+        / environment-map / {
+          / comid.class / 0 : {
+            / ** TE #3 acceptable ** /
+            / comid.class-id / 0 : / 2.16.1.2.6.1 / 111(h'6001020601'),
+            / comid.vendor / 1 : "generic.com"
+          },
+          / comid.source / 3 : 2
+        },
+        / measurement-map / {
+          / comid.mval / 1 : {
+            / comid.raw-value / 4 : / "OK" / h'4F4B'
+          },
+          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-key-here / ]
+        }
+      ],
+      [
+        / environment-map / {
+          / comid.class / 0 : {
+            / ** TE #4 acceptable ** /
+            / comid.class-id / 0 : / 2.16.1.2.7.1 / 111(h'6001020701'),
+            / comid.vendor / 1 : "board.com"
+          },
+          / comid.source / 3 : 3
+        },
+        / measurement-map / {
+          / comid.mval / 1 : {
+            / comid.raw-value / 4 : / "OK" / h'4F4B'
+          },
+          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-key-here / ]
+        }
+      ]
+    ],
+    / comid.endorsed-triples / 1 : [
+      [
+        / environment-map / {
+          / comid.class / 0 : {
+            / ** SPDM Firmware acceptable ** /
+            / comid.class-id / 0 : / 2.16.1.2.9.1 / 111(h'6001020901'),
+            / comid.vendor / 1 : "integrator.com"
+          },
+          / comid.source / 3 : 9
+        },
+        / measurement-map / {
+          / comid.mval / 1 : {
+            / comid.raw-value / 4 : / "OK" / h'4F4B'
+          }
+        }
+      ]
+    ],
+  }
+```
+
+In the above CoMID tag, each of the Reference Values has a different value for `source`, indicating that the ACS entries it matches against must come from different AEs. The success Endorsement is added to source=9, which means that the Verifier will allocate a new source value when adding that value to the ACS.
 
 ## Identifying the connection between TEs and slots
 
