@@ -525,3 +525,14 @@ GPU["class-id=600(c77b8c870...)\n model= GPU RoT"]
     },
 ],
 ```
+## Supplying Conditional Endorsement for Lead Attester
+
+The following use case has been highlighted:
+
+* Lead Attester is issued an Endorsement(example a Security Certificate), iff Verifier has the Matching Endorsements 
+pertaining to the Sub-Attesters
+
+* In the example below, Supply Chain Actor for Lead Attester Identified by a Stateful Environment issues an Endorsement
+iff the  PSA sub-attester has a `PSA Security Certification with Number: ` from Tester X AND
+GPU sub-attester has a `GPU System Certification with Number: ` from Tester Y
+
