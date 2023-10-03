@@ -103,6 +103,25 @@ $stateful-domain-type-choice /= environment-map
 $stateful-domain-type-choice /= stateful-environment-record
 ```
 
+#### Need for a Stateful Domain
+
+A Stateful Domain defines a particular Sub-Attester Product and its revision associated together.
+
+The benefit of a Stateful Domain:
+
+1. Uniquely identify a particular Sub-Attester Composition (with specific revision) and links 
+it to the Sub-Attester Elements (see below).
+
+2. A Stateful Domain is published by an OEM which is used by different Suuply Chain Endorsers
+(like Common Criterion and FIPS) to run Certification Programs and issue multiple Endorsements 
+pertaining to `Stateful Domain` at different points in time.
+
+3. The Endorsers (Certification Bodies) need not care about the composition as this is described 
+by the `stateful-domain-triple-record` (see below), under control of OEM
+
+
+#### Stateful Domain Composition Triple
+
 * A stateful domain composition triple is defined with a `stateful-domain` set to `stateful-environment-record` as a subject
 and is composed of multiple stateful evironments
 
@@ -115,8 +134,8 @@ object: [stateful-environment-record] ; a list of stateful environments associat
 ```
 
 For the PSA sub-attester the example CDDL for the `stateful-domain-record` which is identified with a specific
-revision of PSA `implementation-id` as the stateful environment which comprises a set of specific revisions of
-"BL" and "TF-M" components, as given below.
+revision of PSA `implementation-id` as the environment with a specific revision (making it stateful) and is associated to
+specific revision of "BL" and "TF-M" components, as given below.
 
 ```cbor-diag
 [
@@ -216,7 +235,6 @@ PSA["class-id=600(61636d652...)\n model= PSA RoT"]
      TF-M -.- TF-M_M1
   end
  
-
 
   PSA-name --- PSA-target1
   PSA-name --- PSA-target2
