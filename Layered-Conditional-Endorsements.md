@@ -50,6 +50,17 @@ Endorser want to provision a Security Certificate that belongs to PSA sub-attest
 
 a. Stateful Environment for `boot-loader (BL)` component
 
+Visually
+
+```mermaid
+flowchart TD
+  subgraph Attester1["Stateful Environment- BL"]
+        TEx["BL"]
+        TEy["comid.version-1.0.0 \ncomid.digests=(44aa336a4...)"]
+        TEx -.- TEy
+    end
+```
+
 ```cbor-diag
 [
     / environment-map / {
@@ -75,18 +86,20 @@ a. Stateful Environment for `boot-loader (BL)` component
     },
 ],
 ```
+
+b. Define a Stateful Environment for `TF-M` component
+
 Visually
 
 ```mermaid
 flowchart TD
-  subgraph Attester1["Stateful Environment- BL"]
-        TEx["BL"]
-        TEy["comid.version-1.0.0 \ncomid.digests=(44aa336a4...)"]
+
+  subgraph Attester1["Stateful Environment- TF-M"]
+        TEx["TF-M"]
+        TEy["comid.version-1.0.0 \ncomid.digests=(9c49c3f7b1...)"]
         TEx -.- TEy
     end
 ```
-
-b. Define a Stateful Environment for `TF-M` component
 
 ```cbor-diag
 [
@@ -112,17 +125,7 @@ b. Define a Stateful Environment for `TF-M` component
     }
 ]
 ```
-Visually
 
-```mermaid
-flowchart TD
-
-  subgraph Attester1["Stateful Environment- TF-M"]
-        TEx["TF-M"]
-        TEy["comid.version-1.0.0 \ncomid.digests=(9c49c3f7b1...)"]
-        TEx -.- TEy
-    end
-```
 
 #### Define Stateful Domain
 
@@ -159,6 +162,39 @@ stateful-domain-triple-record = [
 subject: $stateful-environment-record ; the stateful environment record identifying the name of the stateful environment 
 object: [stateful-environment-record] ; a list of stateful environments associated to the stateful domain
 ]
+```
+
+
+Visually
+
+```mermaid
+flowchart TD
+PSA["class-id=600(61636d652...)\n model= PSA RoT"]
+  PSA-VER["version=1.0.0"]
+  BL["class-id=57057D65-...\nmodel=BL"]
+  BL_M1["version=1.0.0\ndigest=44aa336a..."]
+  TF-M["class-id=993A383A-...\nmodel=TF-M"]
+  TF-M_M1["version=1.0.0\ndigest=9c49c3f7..."]
+  subgraph PSA-name["PSA Stateful Domain"]
+    PSA
+    PSA-VER
+    PSA -.- PSA-VER
+  end
+  subgraph PSA-target1["BL"]
+    BL
+    BL_M1
+    BL -.- BL_M1
+  end
+
+  subgraph PSA-target2["TF-M"]
+    TF-M
+    TF-M_M1
+     TF-M -.- TF-M_M1
+  end
+ 
+
+  PSA-name --- PSA-target1
+  PSA-name --- PSA-target2
 ```
 
 For the PSA sub-attester the example CDDL for the `stateful-domain-record` which is identified with a specific
@@ -236,38 +272,6 @@ specific revision of "BL" and "TF-M" components, as given below.
 ]
 ```
 
-Visually
-
-```mermaid
-flowchart TD
-PSA["class-id=600(61636d652...)\n model= PSA RoT"]
-  PSA-VER["version=1.0.0"]
-  BL["class-id=57057D65-...\nmodel=BL"]
-  BL_M1["version=1.0.0\ndigest=44aa336a..."]
-  TF-M["class-id=993A383A-...\nmodel=TF-M"]
-  TF-M_M1["version=1.0.0\ndigest=9c49c3f7..."]
-  subgraph PSA-name["PSA Stateful Domain"]
-    PSA
-    PSA-VER
-    PSA -.- PSA-VER
-  end
-  subgraph PSA-target1["BL"]
-    BL
-    BL_M1
-    BL -.- BL_M1
-  end
-
-  subgraph PSA-target2["TF-M"]
-    TF-M
-    TF-M_M1
-     TF-M -.- TF-M_M1
-  end
- 
-
-  PSA-name --- PSA-target1
-  PSA-name --- PSA-target2
-```
-
 ####  Modelling PSA Certification
 PSA Certification from an Independent Certification Body can be modelled using the following Triple.
 
@@ -286,6 +290,28 @@ val: measurement-values-map    ; the endorsed value
 
 The Verifier accepts the Endorsements identified by measurement-values-map, when it can find a 
 stateful environment matching stateful-environment-record, in its database
+
+
+Visually
+
+```mermaid
+flowchart TD
+PSA["class-id=600(61636d652...)\n model= PSA RoT"]
+  PSA-VER["version=1.0.0"]
+  BL_M1["name =Tester-X PSA security certificate\nserial-number=4567893241\nversion=1.0.0"]
+
+  subgraph PSA-name["PSA Stateful Domain"]
+    PSA
+    PSA-VER
+    PSA -.- PSA-VER
+  end
+  subgraph PSA-target1["PSA-Certification"]
+    BL_M1
+  end
+
+  PSA-name --- PSA-target1
+```
+
 
 ```cbor-diag
 [
@@ -323,33 +349,22 @@ stateful environment matching stateful-environment-record, in its database
     },
 ],
 ```
-
-Visually
-
-```mermaid
-flowchart TD
-PSA["class-id=600(61636d652...)\n model= PSA RoT"]
-  PSA-VER["version=1.0.0"]
-  BL_M1["name =Tester-X PSA security certificate\nserial-number=4567893241\nversion=1.0.0"]
-
-  subgraph PSA-name["PSA Stateful Domain"]
-    PSA
-    PSA-VER
-    PSA -.- PSA-VER
-  end
-  subgraph PSA-target1["PSA-Certification"]
-    BL_M1
-  end
-
-  PSA-name --- PSA-target1
-```
-
 ### Modelling GPU Sub-Attester 
 
 #### Stateful Environment Record for GPU-FW
 
 a. Stateful Environment for `GPU-FW component
 
+Visually
+
+```mermaid
+flowchart TD
+  subgraph Attester1["Stateful Environment- GPU-FW"]
+        TEx["GPU-FW"]
+        TEy["comid.version-1.0.0 \ncomid.digests=(44aa336a4...)"]
+        TEx -.- TEy
+    end
+```
 
 ```cbor-diag
 [
@@ -376,16 +391,7 @@ a. Stateful Environment for `GPU-FW component
     },
 ],
 ```
-Visually
 
-```mermaid
-flowchart TD
-  subgraph Attester1["Stateful Environment- GPU-FW"]
-        TEx["GPU-FW"]
-        TEy["comid.version-1.0.0 \ncomid.digests=(44aa336a4...)"]
-        TEx -.- TEy
-    end
-```
 #### GPU Stateful Domain Composition Triple
 
 For the GPU sub-attester the example CDDL for the `stateful-domain-record` which is identified with a specific
@@ -395,6 +401,33 @@ specific revision of "GPU-FW" component, as given below.
 For the GPU sub-attester the example CDDL for the stateful-domain-record which is 
 identified with a specific revision of GPU uu-id as the environment with a specific 
 revision (making it stateful) and is associated to specific revision of "GPU-FW" component, as given below.
+
+
+
+Visually
+
+```mermaid
+flowchart TD
+GPU["class-id=600(61636d652...)\n model= GPU RoT"]
+  GPU-VER["version=1.0.0"]
+  FW["class-id=57057D65-...\nmodel=GPU"]
+  GPU_M1["version=1.0.0\ndigest=44aa336a..."]
+
+  subgraph GPU-name["GPU Stateful Domain"]
+    GPU
+    GPU-VER
+    GPU -.- GPU-VER
+  end
+  subgraph GPU-target1["GPU-FW"]
+    FW
+    GPU_M1
+    FW -.- GPU_M1
+  end
+
+ 
+
+  GPU-name --- GPU-target1
+```
 
 ```cbor-diag
 
@@ -440,30 +473,4 @@ revision (making it stateful) and is associated to specific revision of "GPU-FW"
 		},
     ]
 ]
-```
-
-
-Visually
-
-```mermaid
-flowchart TD
-GPU["class-id=600(61636d652...)\n model= GPU RoT"]
-  GPU-VER["version=1.0.0"]
-  FW["class-id=57057D65-...\nmodel=GPU"]
-  GPU_M1["version=1.0.0\ndigest=44aa336a..."]
-
-  subgraph GPU-name["GPU Stateful Domain"]
-    GPU
-    GPU-VER
-    GPU -.- GPU-VER
-  end
-  subgraph GPU-target1["GPU-FW"]
-    FW
-    GPU_M1
-    FW -.- GPU_M1
-  end
-
- 
-
-  GPU-name --- GPU-target1
 ```
