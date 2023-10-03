@@ -557,3 +557,109 @@ endv: measurement-values-map  ; A Verifier must have a matching Endorsement Asso
 ]
 
 ```
+
+The example CBOR Diag is as below:
+
+```cbor-diag
+[
+	[ 
+		/ environment-map / {
+			/ comid.class / 0 : {
+				/ comid.class-id / 0 : 37(h'4304ada1ea71408dbafb27b4310f1181'),
+				/ comid.vendor / 1 : "Capi Attestatori SpA",
+				/ comid.model /  2 : "Lead Attester 1.0"
+			}
+		},
+		/ measurement-map / {
+			/ comid.mval / 1 : {
+				/ comid.version / 0 : {
+					/ version / 0: "1.0.0"
+				},
+			}
+		},
+	],
+	/ measurement-map / {
+		/ comid.mval / 2 : {
+		/ comid.name / 11 : {
+			/ name / 0: "Tester-COMPOSITE System certificate"  ; certificate version 
+		},
+		/ comid.serial-number / 8 : {
+			/ serial-number / 0: "876345"  ; certificate number 
+		},
+		/ comid.version / 0 : {
+			/ version / 0: "1.0.0"  ; certificate version 
+		},
+		}
+	},
+	[
+	{
+	  [ 
+		/ environment-map / {
+            / comid.class / 0 : {
+                / comid.class-id / 0 : / tagged-impl-id-type / 600(
+                    h'61636d652d696d706c656d656e746174696f6e2d69642d303030303030303031'
+                ),
+                / comid.vendor / 1 : "ACME Ltd.",
+                / comid.model /  2 : "PSA RoT"
+            }
+        },
+		/ measurement-map / {
+            / comid.mval / 1 : {
+                / comid.version / 0 : {
+                    / version / 0: "1.0.0"
+                },
+            }
+        },
+	  ],
+		/ measurement-map / {
+			/ comid.mval / 1 : {
+            / comid.name / 11 : {
+                / name / 0: "Tester-X PSA security certificate"  ; certificate version 
+            },
+            / comid.serial-number / 8 : {
+                / serial-number / 0: "4567893241"  ; certificate number 
+            },
+            / comid.version / 0 : {
+                / version / 0: "1.0.0"  ; certificate version 
+            },
+		    }
+		},
+	},
+	{
+	  [
+		 / environment-map / {
+				/ comid.class / 0 : {
+					/ comid.class-id / 0 : 37(h'c77b8c870b4a44058b024e5388ffd8e6'),
+					/ comid.vendor / 1 : "GPUs Inc.",
+					/ comid.model /  2 : "Fancy 2.0"
+				}
+			},
+
+		 / measurement-map / {
+				/ comid.mval / 1 : {
+					/ comid.version / 0 : {
+						/ version / 0: "1.0.0"
+					},
+				}
+			}
+	  ],
+	
+		 / measurement-map / {
+			/ comid.mval / 1 : {
+				/ comid.name / 11 : {
+					/ name / 0: "Tester-Y GPU system certificate"  ; certificate version 
+				},
+				/ comid.serial-number / 8 : {
+					/ serial-number / 0: "876543"  ; certificate number 
+				},
+				/ comid.version / 0 : {
+					/ version / 0: "1.0.0"  ; certificate version 
+				},
+			}
+		},
+	}
+ ]
+]
+ 
+
+```
