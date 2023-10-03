@@ -13,14 +13,15 @@ Another example is that of high-level controls or benchmarks that can be cleared
 
 To model these use cases we reuse CoRIM's ["Stateful Environment"](https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#name-conditional-endorsement-ser) primitive.
 
-### Endorsement addition to PSA sub-attester
+## Endorsement addition to PSA sub-attester
 
 Endorser want to provision a Security Certificate that belongs to PSA sub-attester
+
+### Modelling PSA Sub-Attester
 
 #### Define a Stateful Environment for each component of PSA sub-attester as under
 
 a. Stateful Environment for `boot-loader (BL)` component
-
 
 ```cbor-diag
 [
@@ -315,7 +316,10 @@ PSA["class-id=600(61636d652...)\n model= PSA RoT"]
 
   PSA-name --- PSA-target1
 ```
-#### Stateful Environment Record for GPU
+
+### Modelling GPU Sub-Attester 
+
+#### Stateful Environment Record for GPU-FW
 
 a. Stateful Environment for `GPU-FW component
 
@@ -355,3 +359,8 @@ flowchart TD
         TEx -.- TEy
     end
 ```
+#### GPU Stateful Domain Composition Triple
+
+For the GPU sub-attester the example CDDL for the `stateful-domain-record` which is identified with a specific
+revision of GPU `uu-id` as the environment with a specific revision (making it stateful) and is associated to
+specific revision of "GPU-FW" component, as given below.
