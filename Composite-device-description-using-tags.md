@@ -372,9 +372,99 @@ For example, this is a higher level CoMID tag which matches the lower level tag 
 
 ## Composition of many independent TEs
 
-## Identifying the connection between TEs and slots
+In the example shown at the top of the page, if the TEs measured by each of the four attesters are different then each will present an endorsement within a separate environment. The same mechanism can be used to match against the top level Endorsement corresponding to each environment.
+
+For example, this is a board level CoMID tag which matches four TEs similar to those described below. This tag would be issued by an integrator
+
+```comid
+  / comid.triples / 4 : {
+    / comid.reference-triples / 0 : [
+      [
+        / environment-map / {
+          / comid.class / 0 : {
+            / ** TE #1 acceptable ** /
+            / comid.class-id / 0 : / 2.16.1.2.4.2 / 111(h'6001020402'),
+            / comid.vendor / 1 : "example2.com",
+            / comid.layer / 3 : 2
+          }
+        },
+        / measurement-map / {
+          / comid.mval / 1 : {
+            / comid.raw-value / 4 : / "OK" / h'4F4B'
+          },
+          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-key-here / ]
+        }
+      ],
+      [
+        / environment-map / {
+          / comid.class / 0 : {
+            / ** TE #2 acceptable ** /
+            / comid.class-id / 0 : / 2.16.1.2.5.1 / 111(h'6001020501'),
+            / comid.vendor / 1 : "te2.com"
+          }
+        },
+        / measurement-map / {
+          / comid.mval / 1 : {
+            / comid.raw-value / 4 : / "OK" / h'4F4B'
+          },
+          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-key-here / ]
+        }
+      ],
+      [
+        / environment-map / {
+          / comid.class / 0 : {
+            / ** TE #3 acceptable ** /
+            / comid.class-id / 0 : / 2.16.1.2.6.1 / 111(h'6001020601'),
+            / comid.vendor / 1 : "generic.com"
+          }
+        },
+        / measurement-map / {
+          / comid.mval / 1 : {
+            / comid.raw-value / 4 : / "OK" / h'4F4B'
+          },
+          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-key-here / ]
+        }
+      ],
+      [
+        / environment-map / {
+          / comid.class / 0 : {
+            / ** TE #4 acceptable ** /
+            / comid.class-id / 0 : / 2.16.1.2.7.1 / 111(h'6001020701'),
+            / comid.vendor / 1 : "board.com"
+          }
+        },
+        / measurement-map / {
+          / comid.mval / 1 : {
+            / comid.raw-value / 4 : / "OK" / h'4F4B'
+          },
+          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-key-here / ]
+        }
+      ]
+    ],
+    / comid.endorsed-triples / 1 : [
+      [
+        / environment-map / {
+          / comid.class / 0 : {
+            / ** SPDM Firmware acceptable ** /
+            / comid.class-id / 0 : / 2.16.1.2.9.1 / 111(h'6001020901'),
+            / comid.vendor / 1 : "integrator.com"
+          }
+        },
+        / measurement-map / {
+          / comid.mval / 1 : {
+            / comid.raw-value / 4 : / "OK" / h'4F4B'
+          }
+        }
+      ]
+    ],
+  }
+```
 
 ## Multiple instances of the same device
+
+_TODO: This is the point where we need to add in a source field within environment-map. That field is used to disambiguate different identical attestors_
+
+## Identifying the connection between TEs and slots
 
 _TODO: Add keys triples. Device Identity Triple is intended to match against a key provided by device (eg DeviceID key). Attestation Keys triple is a key to be used for something else, eg identifying which SSH key to use_
 
