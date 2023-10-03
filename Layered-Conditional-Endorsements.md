@@ -241,6 +241,7 @@ PSA["class-id=600(61636d652...)\n model= PSA RoT"]
 ```
 
 ####  Modelling PSA Certification
+PSA Certification from an Independent Certification Body can be modelled using the following Triple.
 
 ##### Stateful-Environment Endorsements Triple
 
@@ -248,10 +249,12 @@ The semantics of the new triple is as follows:
 
 "The $stateful-env has endorsed value $val"
 
+```cbor-diag
 stateful-env-endorsement-triple-record = [
 env: stateful-environment-record ; The stateful environment to which the endorsed value belongs to
 val: measurement-values-map    ; the endorsed value
 ]
+```
 
 The Verifier accepts the Endorsements identified by measurement-values-map, when it can find a 
 stateful environment matching stateful-environment-record, in its database
@@ -312,73 +315,7 @@ PSA["class-id=600(61636d652...)\n model= PSA RoT"]
 
   PSA-name --- PSA-target1
 ```
-
-### Endorsement update to PSA sub-attester
-
-The Security Certificate for the same `Stateful Domain` can be updated using the Endorsed Triple semantics specifying 
-the `Stateful Domain` as the subject and new revision of the certificate in the object
-
-Example CDDL as below
-
-```cbor-diag
-[
-   [
-     / environment-map / {
-            / comid.class / 0 : {
-                / comid.class-id / 0 : / tagged-impl-id-type / 600(
-                    h'61636d652d696d706c656d656e746174696f6e2d69642d303030303030303031'
-                ),
-                / comid.vendor / 1 : "ACME Ltd.",
-                / comid.model /  2 : "PSA RoT"
-            }
-        },
-
-     / measurement-map / {
-            / comid.mval / 1 : {
-                / comid.version / 0 : {
-                    / version / 0: "1.0.0"
-                },
-            }
-        },
-    ],
-
-    / measurement-map / {
-        / comid.mval / 1 : {
-            / comid.name / 11 : {
-                / name / 0: "Tester-X PSA security certificate"  ; certificate version 
-            },
-            / comid.serial-number / 8 : {
-                / serial-number / 0: "12345678456"  ; certificate number 
-            },
-            / comid.version / 0 : {
-                / version / 0: "1.0.1"  ; certificate version 
-            },
-        }
-    },
-],
-```
-
-Visually
-
-```mermaid
-flowchart TD
-PSA["class-id=600(61636d652...)\n model= PSA RoT"]
-  PSA-VER["version=1.0.0"]
-  BL_M1["name =Tester-X PSA security certificate\nserial-number=12345678456\nversion=1.0.1"]
-
-  subgraph PSA-name["PSA Stateful Domain"]
-    PSA
-    PSA-VER
-    PSA -.- PSA-VER
-  end
-  subgraph PSA-target1["PSA-Certification"]
-    BL_M1
-  end
-
-  PSA-name --- PSA-target1
-```
 #### Stateful Environment Record for GPU
-
 
 a. Stateful Environment for `GPU-FW component
 
