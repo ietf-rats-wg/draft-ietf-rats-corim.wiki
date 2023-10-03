@@ -474,3 +474,69 @@ GPU["class-id=600(61636d652...)\n model= GPU RoT"]
     ]
 ]
 ```
+
+
+####  Modelling GPU Endorsements
+
+GPU Certification from an Independent Certification Body can be modelled using the following Triple.
+using `Stateful-Environment Endorsements Triple`
+
+The Verifier accepts the Endorsements identified by measurement-values-map, when it can find a 
+stateful environment matching stateful-environment-record, in its database
+
+
+Visually
+
+```mermaid
+flowchart TD
+GPU["class-id=600(c77b8c870...)\n model= GPU RoT"]
+  GPU-VER["version=1.0.0"]
+  GPU-FW["name =Tester-Y GPU system certificate\nserial-number=4567893241\nversion=1.0.0"]
+
+  subgraph GPU-name["GPU Stateful Domain"]
+    GPU
+    GPU-VER
+    GPU -.- GPU-VER
+  end
+  subgraph GPU-target1["GPU-Certification"]
+    GPU-FW
+  end
+
+  GPU-name --- GPU-target1
+```
+
+
+```cbor-diag
+[
+   [
+     / environment-map / {
+            / comid.class / 0 : {
+                / comid.class-id / 0 : 37(h'c77b8c870b4a44058b024e5388ffd8e6'),
+ 				/ comid.vendor / 1 : "GPUs Inc.",
+				/ comid.model /  2 : "Fancy 2.0"
+            }
+        },
+
+     / measurement-map / {
+            / comid.mval / 1 : {
+                / comid.version / 0 : {
+                    / version / 0: "1.0.0"
+                },
+            }
+        },
+    ],
+/ measurement-map / {
+        / comid.mval / 1 : {
+            / comid.name / 11 : {
+                / name / 0: "Tester-Y GPU system certificate"  ; certificate version 
+            },
+            / comid.serial-number / 8 : {
+                / serial-number / 0: "876543"  ; certificate number 
+            },
+            / comid.version / 0 : {
+                / version / 0: "1.0.0"  ; certificate version 
+            },
+        }
+    },
+],
+```
