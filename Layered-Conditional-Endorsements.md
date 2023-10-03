@@ -364,3 +364,79 @@ flowchart TD
 For the GPU sub-attester the example CDDL for the `stateful-domain-record` which is identified with a specific
 revision of GPU `uu-id` as the environment with a specific revision (making it stateful) and is associated to
 specific revision of "GPU-FW" component, as given below.
+
+For the GPU sub-attester the example CDDL for the stateful-domain-record which is 
+identified with a specific revision of GPU uu-id as the environment with a specific 
+revision (making it stateful) and is associated to specific revision of "GPU-FW" component, as given below.
+
+```cbor-diag
+
+[
+    [
+     / environment-map / {
+            / comid.class / 0 : {
+                / comid.class-id / 0 : 37(h'c77b8c870b4a44058b024e5388ffd8e6'),
+				/ comid.vendor / 1 : "GPUs Inc.",
+				/ comid.model /  2 : "Fancy 2.0"
+            }
+        },
+
+     / measurement-map / {
+            / comid.mval / 1 : {
+                / comid.version / 0 : {
+                    / version / 0: "1.0.0"
+                },
+            }
+        },
+    ],
+	
+    [
+	  / environment-map / {
+        / comid.class / 0 : {
+            / comid.class-id / 0 : 37(h'67057d658db1403b9e387f9f0fa604cf'),
+            / comid.vendor /   1 : "GPU Manufacturer X",
+            / comid.model /    2 : "GPU-FW"
+		  }	
+		},
+		/ measurement-map / {
+			/ comid.mval / 1 : {
+				/ comid.version / 0 : {
+					/ version / 0: "1.0.0"
+				},
+				/ comid.digests / 2 : [
+					[
+						/ hash-alg-id / 1, / sha256 /
+						/ hash-value /  h'34b03909f183581749721835ea2473e9377647da3cf7c7169b9b78e77ec260a2'
+					]
+				]
+			}
+		},
+    ]
+]
+```
+
+
+Visually
+
+```mermaid
+flowchart TD
+GPU["class-id=600(61636d652...)\n model= GPU RoT"]
+  GPU-VER["version=1.0.0"]
+  FW["class-id=57057D65-...\nmodel=GPU"]
+  GPU_M1["version=1.0.0\ndigest=44aa336a..."]
+
+  subgraph GPU-name["GPU Stateful Domain"]
+    GPU
+    GPU-VER
+    GPU -.- GPU-VER
+  end
+  subgraph GPU-target1["GPU-FW"]
+    FW
+    GPU_M1
+    FW -.- GPU_M1
+  end
+
+ 
+
+  GPU-name --- GPU-target1
+```
