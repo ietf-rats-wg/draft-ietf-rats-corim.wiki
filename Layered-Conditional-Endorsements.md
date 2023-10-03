@@ -273,7 +273,9 @@ specific revision of "BL" and "TF-M" components, as given below.
 ```
 
 ####  Modelling PSA Certification
-PSA Certification from an Independent Certification Body can be modelled using the following Triple.
+
+PSA Certification from an Independent Certification Body can be modelled using 
+[Conditional Endorsed Triple](https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#name-conditional-endorsement-tri).
 
 ##### Stateful-Environment Endorsements Triple
 
