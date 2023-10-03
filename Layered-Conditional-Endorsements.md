@@ -277,19 +277,6 @@ specific revision of "BL" and "TF-M" components, as given below.
 PSA Certification from an Independent Certification Body can be modelled using 
 [Conditional Endorsed Triple](https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#name-conditional-endorsement-tri).
 
-##### Stateful-Environment Endorsements Triple
-
-The semantics of the new triple is as follows:
-
-"The $stateful-env has endorsed value $val"
-
-```cbor-diag
-stateful-env-endorsement-triple-record = [
-env: stateful-environment-record ; The stateful environment to which the endorsed value belongs to
-val: measurement-values-map    ; the endorsed value
-]
-```
-
 The Verifier accepts the Endorsements identified by measurement-values-map, when it can find a 
 stateful environment matching stateful-environment-record, in its database
 
@@ -405,7 +392,6 @@ identified with a specific revision of GPU uu-id as the environment with a speci
 revision (making it stateful) and is associated to specific revision of "GPU-FW" component, as given below.
 
 
-
 Visually
 
 ```mermaid
@@ -427,7 +413,6 @@ GPU["class-id=600(61636d652...)\n model= GPU RoT"]
   end
 
  
-
   GPU-name --- GPU-target1
 ```
 
@@ -477,15 +462,13 @@ GPU["class-id=600(61636d652...)\n model= GPU RoT"]
 ]
 ```
 
-
 ####  Modelling GPU Endorsements
 
-GPU Certification from an Independent Certification Body can be modelled using the following Triple.
-using `Stateful-Environment Endorsements Triple`
+GPU Certification from an Independent Certification Body can be modelled using the
+[Conditional Endorsed Triple](https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#name-conditional-endorsement-tri).
 
 The Verifier accepts the Endorsements identified by measurement-values-map, when it can find a 
 stateful environment matching stateful-environment-record, in its database
-
 
 Visually
 
