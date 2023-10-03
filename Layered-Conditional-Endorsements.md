@@ -543,7 +543,8 @@ endorsement-series-record are satisfied
 
 ```
 conditional-endorsement-triple-record = [
-; for the subject identified by the stateful-environment, issue an endorsement(measurement-value-map) 
+; for the subject identified by the stateful-environment, issue an endorsement(measurement-value-map)
+; iff the statements inside endorsement-series-record match inside Verifier 
 subj: stateful-environement-record
 obj: measurement-values-map
 cond: [endorsement-series-record]
