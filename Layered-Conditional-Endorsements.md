@@ -13,6 +13,33 @@ Another example is that of high-level controls or benchmarks that can be cleared
 
 To model these use cases we reuse CoRIM's ["Stateful Environment"](https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#name-conditional-endorsement-ser) primitive.
 
+
+## Example Attester Description
+
+
+The example reuses the composite device arrangement from [Composite device modelling using (extended) `domain-membership-triples`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Composite-device-description-using-domain-membership-triples):
+
+```mermaid
+flowchart TD
+    Domain1["PSA sub-attester"]
+    subgraph Attester1[" "]
+        TEx["BL"]
+        TEy["TF-M"]
+    end
+    Domain2["GPU sub-attester"]
+    subgraph Attester2[" "]
+        TE2["GPU FW"]
+    end
+    Domain1 --> Attester1
+    Domain2 --> Attester2
+    Domain0["Lead Attester"]
+    subgraph DomainComp[" "]
+        Domain1
+        Domain2
+    end
+    Domain0 --> DomainComp
+```
+
 ## Endorsement addition to PSA sub-attester
 
 Endorser want to provision a Security Certificate that belongs to PSA sub-attester
