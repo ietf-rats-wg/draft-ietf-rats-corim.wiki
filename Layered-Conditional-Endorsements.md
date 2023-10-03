@@ -536,3 +536,23 @@ pertaining to the Sub-Attesters
 iff the  PSA sub-attester has a `PSA Security Certification with Number: ` from Tester X AND
 GPU sub-attester has a `GPU System Certification with Number: ` from Tester Y
 
+### Conditional Endorsement Series Triple
+
+A Verifier accepts an Endorsment for a stateful environment when the conditions in the 
+endorsement-series-record are satisfied
+
+```
+conditional-endorsement-triple-record = [
+; for the subject identified by the stateful-environment, issue an endorsement(measurement-value-map) 
+subj: stateful-environement-record
+obj: measurement-values-map
+cond: [endorsement-series-record]
+]
+
+; Endorsement-series-record contains per sub-attester Endorsements required to match inside Verifier
+endorsement-series-record = [
+env: stateful-environement-record; ; A Verifier must match a stateful environment in its database
+endv: measurement-values-map  ; A Verifier must have a matching Endorsement Associated to the stateful environment
+]
+
+```
