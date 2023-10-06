@@ -1,4 +1,4 @@
-Domains are intended to simplify explaining the shape of Attesters and the composition of corresponding Evidence to Verifiers.  A Verifier must be able to understand what Target Environments an Attesting Environment is intended to generate Evidence about.  A Domain bundles all Target Environments that a Verifier should expect an Attesting Environment to generate Evidence about.  Inversely, Evidence about Target Environments not included in a Domain that is associated with an Attesting Environment must be ignored.
+Group are intended to simplify explaining the shape of Attesters and the composition of corresponding Evidence to Verifiers.  A Verifier must be able to understand what Target Environments an Attesting Environment is intended to generate Evidence about.  A Group bundles all Target Environments that a Verifier should expect an Attesting Environment to generate Evidence about.  Inversely, Evidence about Target Environments not included in a Group that is associated with an Attesting Environment must be ignored. The following solution proposal for Groups is based on domain membership triples.
 
 # Composite Attester Description
 
