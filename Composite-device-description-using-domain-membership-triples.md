@@ -1,6 +1,6 @@
 # Composite Attester Description
 
-Groups are intended to simplify explaining the shape of Attesters and the composition of corresponding Evidence to be expected to Verifiers.  A Verifier must be able to understand what Target Environments a Attesting Environment in intended to generate Evidence about.  A Domain bundles all Target Environments that a Verifier should expect an Attesting Environment to generate Evidence about.  Inversely, Evidence about Target Environments not included in a Domain that is associated with aan Attesting Environment is always invalid.
+Domain are intended to simplify explaining the shape of Attesters and the composition of corresponding Evidence to be expected to Verifiers.  A Verifier must be able to understand what Target Environments a Attesting Environment in intended to generate Evidence about.  A Domain bundles all Target Environments that a Verifier should expect an Attesting Environment to generate Evidence about.  Inversely, Evidence about Target Environments not included in a Domain that is associated with aan Attesting Environment is always invalid.
 
 We model a composite device with a lead attester and two sub-attesters.
 
