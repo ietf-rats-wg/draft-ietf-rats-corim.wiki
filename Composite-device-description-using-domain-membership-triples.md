@@ -418,9 +418,9 @@ The subject is the lead attester domain name environment.
 [
     / environment-map / {
         / comid.class / 0 : {
-            / comid.class-id / 0 : 37(h'c77b8c870b4a44058b024e5388ffd8e6'),
-            / comid.vendor / 1 : "GPUs Inc.",
-            / comid.model /  2 : "Fancy 2.0"
+            / comid.class-id / 0 : 37(h'4304ada1ea71408dbafb27b4310f1181'),
+            / comid.vendor / 1 : "Capi Attestatori SpA",
+            / comid.model /  2 : "Lead Attester 1.0"
         }
     },
 
