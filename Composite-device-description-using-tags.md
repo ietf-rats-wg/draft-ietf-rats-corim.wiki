@@ -1,10 +1,12 @@
 # Composite Attester Description
 
-The example system being modelled has two levels, at the lower level there are four components, which have been composed into the overall system.
+## Example System
 
-There are two instances of a sub-component which is implemented using DICE. This component contains three levels, two Target Environments are measured by DICE and one by SPDM.
+The example system being modelled consists of four components, some of which contain multiple levels. The levels are composed into components, then the components are composed together to create the overall system.
 
-There is one instance of a simple component which provides all its measurements using an unspecified protocol. CoRIM supports any protocol which can report accurate measurements in the correct format.
+Two of the components in the example system use DICE as part of attestation. Each DICE component in the example system contains three levels, two Target Environments are measured by DICE and one by SPDM.
+
+The third component provides Evidence using an unspecified protocol. CoRIM supports any protocol whose Evidence can be converted to Evidence Claims within the Accepted Claims Set (ACS).
 
 Finally, there is a Board Management Controller component which has measured the state of the board. Among its measurements are measurements indicating how Attestation Environments map to slots on the motherboard.
 
@@ -14,7 +16,7 @@ graph TD
 
     subgraph Compound["Compound system"]
 
-    subgraph DICE1["DICE Attester #1"]
+    subgraph DICE1["DICE Component #1"]
         TE1x["DICE L0 TE"]
         TE1y["DICE L1 TE"]
         TE1z["SPDM TEs"]
@@ -22,7 +24,7 @@ graph TD
     TE1x ==> TE1y
     TE1y ==> TE1z
 
-    subgraph DICE2["DICE Attester #2"]
+    subgraph DICE2["DICE Component #2"]
         TE2x["DICE L0 TE"]
         TE2y["DICE L1 TE"]
         TE2z["SPDM TEs"]
@@ -30,11 +32,11 @@ graph TD
     TE2x ==> TE2y
     TE2y ==> TE2z
 
-    subgraph Generic["Generic Attester #3"]
+    subgraph Generic["Generic Component #3"]
         TE2["TE"]
     end
 
-    subgraph BMC["Board Attester #4"]
+    subgraph BMC["Board Component #4"]
         BMCx["L0 TE"]
         BMCy["L1 TE"]
     end
@@ -49,10 +51,15 @@ graph TD
     Verifier -...-> TE2
     Verifier -...-> BMCy
 ```
+### Communication between Verifier and AEs
 
-The Verifier communicates directly with each attestation environment. For the DICE/SPDM environments measurements taken by each DICE AE are inserted into a certificate and passed to the SPDM AE. The SPDM AE signs its own measurements as it passes them to the verifier, it also provides a command which lets the Verifier collect the certificates containing the DICE measurements. These certificates are verified, and provide evidence, as part of cryptographically verifying the SPDM measurements. The protocols used within DICE/SPDM thus provide cryptographic verification that the measurements reported by each AE correctly reflect the state of the TEs being measured.
+The Verifier communicates directly with an attestation environment within each component.
+
+For the DICE/SPDM environments measurements taken by each DICE AE are inserted into a certificate and passed to the SPDM AE. The SPDM AE signs its own measurements as it passes them to the Verifier, it also provides a command which lets the Verifier collect the certificates containing the DICE measurements. These certificates are verified, and provide evidence, as part of cryptographically verifying the SPDM measurements. The protocols used within DICE/SPDM thus provide cryptographic verification that the measurements reported by each AE correctly reflect the state of the TEs being measured.
 
 Because the verifier can cryptographically verify the accuracy of each measurement, there is no need for a lead attester to re-sign measurements.
+
+If a lead attester is present in the connection between AEs and the Verifier then this does not affect what is written below. The lead attester will re-publish its results under its own authority. The Verifier must ensure that: it trusts the code and configuration of the lead attester; it trusts that the lead attester has verified the results it is re-publishing; and that the lead attester has correctly re-signed the results.
 
 For the purposes of this description, I assume that all evidence has been cryptographically verified as accurate, and that the trust anchors used to do this are accepted by the verifier. The next steps are for the verifier to confirm that the measurements provided describe an acceptable state for the system.
 
@@ -102,7 +109,7 @@ When a DICE layer produces multiple measurements they will normally have differe
 
 A SPDM attester using the indirect mode of _DICE Evidence Binding_ reports measurements in a similar format to DICE measurements.
 
-Note that in these cases, the value of the `environment-map` is chosen by the AE, which also fills in the `measurement-map` with measurements of the TE.
+Note that in these cases, the value of the `environment-map`/`class` field is chosen by the AE, which also fills in the `measurement-map` with measurements of the TE.
 
 ## Generic evidence formats
 
@@ -142,6 +149,25 @@ The more generic format uses additional codepoints in the `measurement-values-ma
   ],
 ```
 The negative codepoints within `measurement-values-map` must be interpreted within the namespace defined by `environment-map`. Unlike positive codepoints, the syntax of the `measurement-values-map` entry cannot be inferred from its codepoint. Negative codepoint -A may have completely different syntax and meaning depending on the `environment-map` it is associated with.
+
+# Matching the example system against CoRIMs
+
+Relying Parties will each have their own policy regarding what they expect the Verifier to do on their behalf.
+
+One approach is for the Relying Party to measure the state of the system, saves this as a CoRIM file and then compares the state measured at a later time against this saved state. This policy represents the state of the whole system in a single file, which is signed once, by a single Endorser.
+
+A more general approach uses multiple CoRIM files to represent the system state. Each CoRIM file is signed by an Endorser which understands part of the system. The described example system takes this approach. For example, the system might be set up so that each acceptable state of AE #1 is described by two RIM files. The acceptable states of AEs #2 to #4 are each described by one or two CoRIM files per AE. One file describes how AEs #1 to #4 are combined together into the overall system.
+
+Each CoRIM file provided to the verifier is signed by the relevant Endorser and comes with an authorizing signature chain. In this multi-Endorser system, it is expected that each CoRIM file will be signed by a different Endorser (though some Endorsers will sign two or more CoRIMs). These Endorsers each have their own areas of competence, and the protocol must ensure that a compromise of one Endorser (for example exposure of its signing key) cannot be used to compromise CoRIMs signed by different Endorsers.
+
+Most components have multiple acceptable states. For example, it might be acceptable for the firmware running within component #1 layer 1 to be version 2.0 or 2.1, as both are considered secure. A vulnerability was found in the version 1.0 firmware so this is not acceptable.
+
+The Endorser of the component #1 layer 1 firmware will typically issue a CoRIM file for a piece of firmware at the same time as, or just after, it releases the firmware. If the firmware is later found to be vulnerable then the Endorser will revoke the signature over that firmware (or let it time out). For most components, at any time, there will be multiple versions of the firmware available.
+
+We need to design the CoRIM structure so that:
+- A Verifier can check the links between different components
+- A Verifier can load multiple CoRIMs describing multiple acceptable states
+- ...
 
 # CoRIM lifecycle
 
@@ -370,218 +396,5 @@ For example, this is a higher level CoMID tag which matches the lower level tag 
   }
 ```
 
-## Composition of many independent TEs
-
-In the example shown at the top of the page, if the TEs measured by each of the four attesters are different then each will present an endorsement within a separate environment. The same mechanism can be used to match against the top level Endorsement corresponding to each environment.
-
-For example, this is a board level CoMID tag which matches four TEs similar to those described below. This tag would be issued by an integrator
-
-```comid
-  / comid.triples / 4 : {
-    / comid.reference-triples / 0 : [
-      [
-        / environment-map / {
-          / comid.class / 0 : {
-            / ** TE #1 acceptable ** /
-            / comid.class-id / 0 : / 2.16.1.2.4.2 / 111(h'6001020402'),
-            / comid.vendor / 1 : "example2.com",
-            / comid.layer / 3 : 2
-          }
-        },
-        / measurement-map / {
-          / comid.mval / 1 : {
-            / comid.raw-value / 4 : / "OK" / h'4F4B'
-          },
-          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-key-here / ]
-        }
-      ],
-      [
-        / environment-map / {
-          / comid.class / 0 : {
-            / ** TE #2 acceptable ** /
-            / comid.class-id / 0 : / 2.16.1.2.5.1 / 111(h'6001020501'),
-            / comid.vendor / 1 : "te2.com"
-          }
-        },
-        / measurement-map / {
-          / comid.mval / 1 : {
-            / comid.raw-value / 4 : / "OK" / h'4F4B'
-          },
-          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-key-here / ]
-        }
-      ],
-      [
-        / environment-map / {
-          / comid.class / 0 : {
-            / ** TE #3 acceptable ** /
-            / comid.class-id / 0 : / 2.16.1.2.6.1 / 111(h'6001020601'),
-            / comid.vendor / 1 : "generic.com"
-          }
-        },
-        / measurement-map / {
-          / comid.mval / 1 : {
-            / comid.raw-value / 4 : / "OK" / h'4F4B'
-          },
-          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-key-here / ]
-        }
-      ],
-      [
-        / environment-map / {
-          / comid.class / 0 : {
-            / ** TE #4 acceptable ** /
-            / comid.class-id / 0 : / 2.16.1.2.7.1 / 111(h'6001020701'),
-            / comid.vendor / 1 : "board.com"
-          }
-        },
-        / measurement-map / {
-          / comid.mval / 1 : {
-            / comid.raw-value / 4 : / "OK" / h'4F4B'
-          },
-          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-key-here / ]
-        }
-      ]
-    ],
-    / comid.endorsed-triples / 1 : [
-      [
-        / environment-map / {
-          / comid.class / 0 : {
-            / ** SPDM Firmware acceptable ** /
-            / comid.class-id / 0 : / 2.16.1.2.9.1 / 111(h'6001020901'),
-            / comid.vendor / 1 : "integrator.com"
-          }
-        },
-        / measurement-map / {
-          / comid.mval / 1 : {
-            / comid.raw-value / 4 : / "OK" / h'4F4B'
-          }
-        }
-      ]
-    ],
-  }
-```
-
-## Multiple instances of the same device
-
-If there are two or more instances of the same TE present in the system they will return measurements with the same environment-map. These TEs may have the same state, or may have different states, for example during the firmware upgrade process where one TE has been upgraded before the other.
-
-The Verifier needs a way to appraise the state of each TE separately, and to build compound devices containing both TEs.
-
-I propose adding the `source` field to `environment-map` to allow the Verifier to do this. The updated `environment-map` will have this format:
-
-~~~ cddl
-environment-map = non-empty<{
-  ? &(class: 0) => class-map
-  ? &(instance: 1) => $instance-id-type-choice
-  ? &(group: 2) => $group-id-type-choice
-  ? &(source: 3) => int .default 0
-}>
-~~~
-
-An `environment-map` without a source field encodes the source value 0. If a CoMID tag does not contain any `source` fields then the rules in this section do not alter the way it is processed.
-
-The source field is used to distinguish between Claims relating to different environments. All Evidence Claims from the same AE, or group of related AEs, must have the same source value. The evidence collection protocol determines when AEs are related. One example of related AEs is the Evidence returned in a SPDM response and in the DICE certificates which authorize the key which signed that response.
-
-The `source` field in the ACS also identifies which group of related AEs created the Evidence claim. The Verifier adds Evidence to the ACS from one or more evidence collectors, each of which provides one or more `source` values. The Verifier must allocate a different AVS `source` value for each evidence-collector-source pairing. This lets the Verifier distinguish between measurements from different sources.
-
-When extending the ACS, the `source` field in triples within a group are used to indicate when multiple entities are being combined. The source values in the group identify variables which each match against one of the values in the ACS. The same variables are used when adding Endorsements from the group to the ACS.
-
-The verifier starts by matching the `source` values in the Reference Values against source values in the ACS - for example it might note that an ACS with `source`=2 matches against a Reference Value with source=1. Based on this the Verifier notes that V2=1. Any Endorsements with source=2 will be added to source 1 in the ACS. If a source value in an Endorsement is not present in any Reference Value then the Verifier allocates a new source value for that variable.
-
-The CoMID tag below matches against the four TEs in the diagram at the start of this section, when TE #1 and TE #2 are the same. This tag would be issued by an integrator.
-
-```comid
-  / comid.triples / 4 : {
-    / comid.reference-triples / 0 : [
-      [
-        / environment-map / {
-          / comid.class / 0 : {
-            / ** TE #1 acceptable ** /
-            / comid.class-id / 0 : / 2.16.1.2.4.2 / 111(h'6001020402'),
-            / comid.vendor / 1 : "example2.com",
-            / comid.layer / 3 : 2
-          }
-          / comid.source omitted because it has the value 0 for this reference value /
-        },
-        / measurement-map / {
-          / comid.mval / 1 : {
-            / comid.raw-value / 4 : / "OK" / h'4F4B'
-          },
-          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-key-here / ]
-        }
-      ],
-      [
-        / environment-map / {
-          / comid.class / 0 : {
-            / ** TE #2 acceptable ** /
-            / comid.class-id / 0 : / 2.16.1.2.4.2 / 111(h'6001020402'),
-            / comid.vendor / 1 : "example2.com",
-            / comid.layer / 3 : 2
-          },
-          / comid.source / 3 : 1
-        },
-        / measurement-map / {
-          / comid.mval / 1 : {
-            / comid.raw-value / 4 : / "OK" / h'4F4B'
-          },
-          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-key-here / ]
-        }
-      ],
-      [
-        / environment-map / {
-          / comid.class / 0 : {
-            / ** TE #3 acceptable ** /
-            / comid.class-id / 0 : / 2.16.1.2.6.1 / 111(h'6001020601'),
-            / comid.vendor / 1 : "generic.com"
-          },
-          / comid.source / 3 : 2
-        },
-        / measurement-map / {
-          / comid.mval / 1 : {
-            / comid.raw-value / 4 : / "OK" / h'4F4B'
-          },
-          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-key-here / ]
-        }
-      ],
-      [
-        / environment-map / {
-          / comid.class / 0 : {
-            / ** TE #4 acceptable ** /
-            / comid.class-id / 0 : / 2.16.1.2.7.1 / 111(h'6001020701'),
-            / comid.vendor / 1 : "board.com"
-          },
-          / comid.source / 3 : 3
-        },
-        / measurement-map / {
-          / comid.mval / 1 : {
-            / comid.raw-value / 4 : / "OK" / h'4F4B'
-          },
-          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-key-here / ]
-        }
-      ]
-    ],
-    / comid.endorsed-triples / 1 : [
-      [
-        / environment-map / {
-          / comid.class / 0 : {
-            / ** SPDM Firmware acceptable ** /
-            / comid.class-id / 0 : / 2.16.1.2.9.1 / 111(h'6001020901'),
-            / comid.vendor / 1 : "integrator.com"
-          },
-          / comid.source / 3 : 9
-        },
-        / measurement-map / {
-          / comid.mval / 1 : {
-            / comid.raw-value / 4 : / "OK" / h'4F4B'
-          }
-        }
-      ]
-    ],
-  }
-```
-
-In the above CoMID tag, each of the Reference Values has a different value for `source`, indicating that the ACS entries it matches against must come from different AEs. The success Endorsement is added to source=9, which means that the Verifier will allocate a new source value when adding that value to the ACS.
-
-## Identifying the connection between TEs and slots
-
-_TODO: Add keys triples. Device Identity Triple is intended to match against a key provided by device (eg DeviceID key). Attestation Keys triple is a key to be used for something else, eg identifying which SSH key to use_
+The discussion continues on [Composite Device Description using tags (page 2)](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Composite-device-description-using-tags-(page-2)).
 
