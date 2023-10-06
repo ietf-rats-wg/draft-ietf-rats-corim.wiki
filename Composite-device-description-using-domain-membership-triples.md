@@ -87,7 +87,7 @@ graph TD
   subgraph PSA-name["PSA sub-attester"]
     PSA
   end
-  subgraph PSA-targets[" "]
+  subgraph PSA-targets["Target Environments"]
     BL
     TF-M
   end
