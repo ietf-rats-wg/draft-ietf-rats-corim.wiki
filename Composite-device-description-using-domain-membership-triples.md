@@ -37,8 +37,8 @@ In order to model recursive composition, the `domain-membership-triple-record` i
 
 ```cddl
 domain-membership-triple-record = [
-    name: $domain-type-choice / environment-map
-    TEs: [ + environment-map ]
+    $domain-type-choice / environment-map
+    [ + environment-map ]
 ]
 ```
 
