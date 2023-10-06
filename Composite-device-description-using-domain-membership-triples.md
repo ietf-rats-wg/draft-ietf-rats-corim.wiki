@@ -539,7 +539,7 @@ flowchart TD
         AE4["1.0.0"]
         AE5["1.0.1"]
         style AE5 fill:#bbf,stroke:#f77,stroke-width:2px,color:#fff,stroke-dasharray: 5 5
-        AE6["1.1.0"]
+        AE6["1.0.2"]
     end
     subgraph TimeT1["t1"]
         AE2["1.0.0"]
