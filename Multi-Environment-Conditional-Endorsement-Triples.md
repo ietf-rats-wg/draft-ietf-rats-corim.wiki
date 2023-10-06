@@ -79,6 +79,20 @@ The following uses a MEC endorsement triple conditional on a specific state of t
 
 ```
 [
+    / environment-map / {
+        / comid.class / 0 : {
+            / comid.class-id / 0 : / tagged-impl-id-type / 600(
+                h'61636d652d696d706c656d656e746174696f6e2d69642d303030303030303031'
+            ),
+            / comid.vendor / 1 : "ACME Ltd.",
+            / comid.model /  2 : "PSA RoT X"
+        }
+    },
+
+    / measurement-values-map / {
+        / color / -10000: "green"
+    },
+
     [
         [
             / environment-map / {
@@ -124,21 +138,7 @@ The following uses a MEC endorsement triple conditional on a specific state of t
                 }
             }
         ]
-    ],
-
-    / environment-map / {
-        / comid.class / 0 : {
-            / comid.class-id / 0 : / tagged-impl-id-type / 600(
-                h'61636d652d696d706c656d656e746174696f6e2d69642d303030303030303031'
-            ),
-            / comid.vendor / 1 : "ACME Ltd.",
-            / comid.model /  2 : "PSA RoT X"
-        }
-    },
-
-    / measurement-values-map / {
-        / color / -10000: "green"
-    }
+    ]
 ]
 ```
 
@@ -148,6 +148,18 @@ The following uses a MEC endorsement triple conditional on a specific state of t
 
 ```
 [
+    / environment-map / {
+        / comid.class / 0 : {
+            / comid.class-id / 0 : 37(h'c77b8c870b4a44058b024e5388ffd8e6'),
+            / comid.vendor / 1 : "GPUs Inc.",
+            / comid.model /  2 : "Fancy 2.0"
+        }
+    },
+
+    / measurement-values-map / {
+        / color / -10000: "green"
+    },
+
     [
         [
             / environment-map / {
@@ -172,18 +184,6 @@ The following uses a MEC endorsement triple conditional on a specific state of t
             }
         ]
     ]
-
-    / environment-map / {
-        / comid.class / 0 : {
-            / comid.class-id / 0 : 37(h'c77b8c870b4a44058b024e5388ffd8e6'),
-            / comid.vendor / 1 : "GPUs Inc.",
-            / comid.model /  2 : "Fancy 2.0"
-        }
-    },
-
-    / measurement-values-map / {
-        / color / -10000: "green"
-    }
 ]
 ```
 
@@ -193,6 +193,18 @@ This builds on the previous MEC endorsements to scale up a level and associate t
 
 ```
 [
+    / environment-map / {
+        / comid.class / 0 : {
+            / comid.class-id / 0 : 37(h'4304ada1ea71408dbafb27b4310f1181'),
+            / comid.vendor / 1 : "Capi Attestatori SpA",
+            / comid.model /  2 : "Lead Attester 1.0"
+        }
+    },
+
+    / measurement-values-map / {
+        / feeling / -10001: "good"
+    },
+
     [
         [
             / environment-map / {
@@ -218,26 +230,13 @@ This builds on the previous MEC endorsements to scale up a level and associate t
                     / comid.model /  2 : "Fancy 2.0"
                 }
             },
-TODO mval
             / measurement-map / {
                 / comid.mval / 1 : {
                     / color / -10000: "green"
                 }
             }
         ]
-    ],
-
-    / environment-map / {
-        / comid.class / 0 : {
-            / comid.class-id / 0 : 37(h'4304ada1ea71408dbafb27b4310f1181'),
-            / comid.vendor / 1 : "Capi Attestatori SpA",
-            / comid.model /  2 : "Lead Attester 1.0"
-        }
-    },
-
-    / measurement-values-map / {
-        / feeling / -10001: "good"
-    }
+    ]
 ]
 ```
 
