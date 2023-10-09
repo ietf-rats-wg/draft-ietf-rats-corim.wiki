@@ -105,7 +105,7 @@ In a DICE/SPDM system, each DICE layer will report one or more measurements. The
   ],
 ```
 
-When a DICE layer produces multiple measurements they will normally have different contain a different encoding in their `environment-map`. A DICE measurement can have multiple values in its `measurement-map` but this will normally only happen when the values are related, for example a version string, svn and hash each referring to the same object.
+When a DICE layer produces multiple measurements they will normally have different contain a different encoding in their `environment-map`. A DICE measurement can have multiple values in its `measurement-map` but this will normally only happen when the values are related, for example a version string, svn and hash each referring to the same part of the TE.
 
 A SPDM attester using the indirect mode of _DICE Evidence Binding_ reports measurements in a similar format to DICE measurements.
 
@@ -148,38 +148,55 @@ The more generic format uses additional codepoints in the `measurement-values-ma
     }
   ],
 ```
-The negative codepoints within `measurement-values-map` must be interpreted within the namespace defined by `environment-map`. Unlike positive codepoints, the syntax of the `measurement-values-map` entry cannot be inferred from its codepoint. Negative codepoint -A may have completely different syntax and meaning depending on the `environment-map` it is associated with.
+The negative codepoints within `measurement-values-map` must be interpreted within the namespace defined by `environment-map`. Unlike positive codepoints, the syntax of the `measurement-values-map` entry cannot be inferred from its codepoint. Negative codepoint -A may have completely different syntax and meaning depending on the `environment-map` it is associated with. The tag on the negative codepoint in the reference value indicates which algorithm to use when matching this value.
 
 # Matching the example system against CoRIMs
 
 Relying Parties will each have their own policy regarding what they expect the Verifier to do on their behalf.
 
-One approach is for the Relying Party to measure the state of the system, saves this as a CoRIM file and then compares the state measured at a later time against this saved state. This policy represents the state of the whole system in a single file, which is signed once, by a single Endorser.
+One approach is for the Relying Party to measure the state of the system, save this as a CoRIM file and then compare the state measured at a later time against this saved state. This policy represents the state of the whole system in a single file, which is signed once, by a single Endorser.
 
-A more general approach uses multiple CoRIM files to represent the system state. Each CoRIM file is signed by an Endorser which understands part of the system. The described example system takes this approach. For example, the system might be set up so that each acceptable state of AE #1 is described by two RIM files. The acceptable states of AEs #2 to #4 are each described by one or two CoRIM files per AE. One file describes how AEs #1 to #4 are combined together into the overall system.
+A more general approach uses multiple CoRIM files to represent the system state. Each CoRIM file is signed by an Endorser which understands part of the system. This page describes how the example system can be described using this approach. For example, the system might be set up so that each acceptable state of AE #1 is described by two RIM files. The acceptable states of AEs #2 to #4 are each described by one or two CoRIM files per AE. One file describes how AEs #1 to #4 are combined together into the overall system.
 
-Each CoRIM file provided to the verifier is signed by the relevant Endorser and comes with an authorizing signature chain. In this multi-Endorser system, it is expected that each CoRIM file will be signed by a different Endorser (though some Endorsers will sign two or more CoRIMs). These Endorsers each have their own areas of competence, and the protocol must ensure that a compromise of one Endorser (for example exposure of its signing key) cannot be used to compromise CoRIMs signed by different Endorsers.
+Each CoRIM file provided to the verifier is signed by the relevant Endorser and comes with an authorizing signature chain. In the general case of a multi-Endorser system, it is expected that each CoRIM file will be signed by a different Endorser (though some Endorsers will sign two or more CoRIMs). These Endorsers each have their own areas of competence, and the protocol must ensure that a compromise of one Endorser (for example exposure of its signing key) cannot be used to compromise CoRIMs signed by different Endorsers.
 
 Most components have multiple acceptable states. For example, it might be acceptable for the firmware running within component #1 layer 1 to be version 2.0 or 2.1, as both are considered secure. A vulnerability was found in the version 1.0 firmware so this is not acceptable.
 
-The Endorser of the component #1 layer 1 firmware will typically issue a CoRIM file for a piece of firmware at the same time as, or just after, it releases the firmware. If the firmware is later found to be vulnerable then the Endorser will revoke the signature over that firmware (or let it time out). For most components, at any time, there will be multiple versions of the firmware available.
+The Endorser of the component #1 layer 1 firmware will typically issue a CoRIM file for a piece of firmware at the same time as, or just after, it releases the firmware. If the firmware is later found to be vulnerable then the Endorser will revoke the signature over that firmware (or let it time out). For most components, at any time, there will be multiple versions of the firmware available. Endorsers must be able to approve and revoke endorsements in any sequence.
+
+To simplify the relying party, a Verifier will often load multiple CoRIMs describing acceptable system states into its Appraisal Context before it receives Evidence Claims from attesters. The Verifier should be able to process CoRIMs which are appropriate for the evidence and ignore the contents of irrelevant CoRIMs.
 
 We need to design the CoRIM structure so that:
+- A Verifier can load multiple CoRIMs describing multiple acceptable states, authored by mutually untrusting Endorsers
 - A Verifier can check the links between different components
-- A Verifier can load multiple CoRIMs describing multiple acceptable states
-- ...
+- A Verifier can understand trust relationships between Endorsers
+ - And can detect when an attacker attempts to impersonate an Endorser
+- A Verifier can process multiple instances of the same TE
+ - When the AEs for these TEs are reporting the same Claims
+ - When the AEs for these TEs are reporting different Claims
+- An Endorser can issue and revoke CoRIM files in any order
 
 # CoRIM lifecycle
 
+The CoRIM lifecycle is similar to that for certificates which authorize public keys.
+
 Endorsers create CoRIMs containing conditional endorsements which describe acceptable system states (or states of part of the system). A signature over the CoRIM indicates which Endorser is claiming that this is an acceptable system state.
 
-Each Relying Party configures its Verifier with authority keys used by Endorsers which it trusts. The path for distributing keys from Endorser to Verifier is not secure, but the signature over the CoRIM provides integrity protection if an attacker tries to add an invalid CoRIM into the Verifier.
+Each Relying Party configures its Verifier with authority keys used by Endorsers which it trusts. The path for distributing CoRIMs from Endorser to Verifier is not secure, but the signature over the CoRIM provides integrity protection if an attacker tries to add an invalid CoRIM into the Verifier.
 
 If, after issuing a CoRIM, the Endorser discovers that the state described by part of the CoRIM is no longer acceptable then it must revoke the CoRIM.
 
-If the CoRIM has an not-after field in the signature then it will automatically expire at that time. The Endorser can choose not to issue a replacement CoRIM with a later not-after time. If CoRIMs are large then this is a lot of data to re-download on every signature check.
+If the CoRIM has an not-after field in the signature then it will automatically expire at that time. The Endorser can choose not to issue a replacement CoRIM with a later not-after time. Including a not-after field in the signature lets the Endorser drop expired CoRIM identifiers from the revocation list.
 
-If the CoRIM signature has a long expiration time then an attacker may be able to replay old versions of the CoRIM until the not-after time.
+## Revoking a CoRIM tag
+
+One way to let an Endorser react quickly to discovery of a vulnerability is to use short expiry times on each CoRIM. This means that each Verifier must fetch CoRIMs frequently to check that they have not expired.
+
+CoRIM Revocation Lists (CRLs) can be used to reduce the amount of data which is frequently downloaded. If a CoRIM includes a pointer to a CRL then the CRL must be fetched and checked before tags in the CoRIM are accepted. The Verifier must only accept a CRL if it is signed and the signature chain for the CRL has the same authority key as the signature chain for the CoRIM which points to it. If the URL to a CRL does not resolve then the entire CoRIM file must be ignored.
+
+CoRIMs are not expected to be revoked frequently, if this is the case then the size of a CRL will be much less than that of the CoRIMs it (potentially) revoked. This limits the download bandwidth used for checking for liveness. 
+
+Each CRL revokes a single tag within a CoRIM, if the `tag-identity-map`/`tag-id` field in a CoMID tag is also present in the CRL for that CoRIM and the signer of the two files is the same then the tag is not valid and must be ignored by the Verifier.
 
 ## Update Flow
 
@@ -187,33 +204,32 @@ After a firmware update a new CoRIM must be signed and published describing the 
 
 If the old firmware is no longer acceptable, for example because it contains a security vulnerability, then its CoRIM is revoked to prevent verifiers from accepting it.
 
-If it is acceptable for a device to be running the old firmware or the new firmware then both CoRIMs remain valid. If both are loaded into a Verifier then they are entirely separate. The Verifier process them individually, and will accept Conditional Endorsements provided in either. If .
+If it is acceptable for a device to be running the old firmware or the new firmware then both CoRIMs remain valid. If both are loaded into a Verifier then they are entirely separate. The Verifier process them individually, and will accept Conditional Endorsements provided in either.
 
-## Revoking a CoRIM tag
+If it is not acceptable for a device to be running a version of firmware then the ID of the CoMID describing the measurements of that firmware is added to a CRL, or is dropped from the latest version of the relevant CoRIM file.
 
-CoRIM Revocation Lists (CRLs) can be used to mitigate this. If a CoRIM includes a pointer to a CRL then the CRL must be fetched and checked before tags in the CoRIM are accepted. The Verifier must only accept a CRL if it is correctly signed, and the signature chain for the CRL has the same authority key as the signature chain for the CoRIM which points to it. If no valid CRL is found then the entire CoRIM file must be ignored.
+# CoRIMs describing acceptable system states
 
-If the tag-id field for a tag is present in the CRL then the tag is not valid and must be ignored by the Verifier. The Endorser adds entries to the CRL to revoke tags within CoRIMs it has previously signed.
+This section provides example CoRIMs for the system at the top of the page. A verifier may be loaded with multiple CoRIMs with the same format.
 
-TODO: Do we want a way to revoke entire CoRIMs
+## Composition of a DICE/SPDM TE
 
-# Describing the acceptable system states
+A DICE/SPDM attester reports two or more different sets of attestation results:
+* Each DICE layer reports one or more DICE TcbInfo extensions. Each measurement within these is converted into an environment-map and measurement-map
+ * The DICE measurements can also be in DICE MultiTcbInfo extensions
+* The SPDM layer reports a measurement manifest to provide the environment-map for one or more SPDM measurements
+* In most cases each DICE or SPDM measurement will appear in a different environment-map
+ * When there are different measurements of the same object, for example a hash and a SVN, they can be combined into one environment-map
 
-The CoRIM format gives endorsers flexibility in writing CoRIM files which describe acceptable, or expected, system states.
+The DICE conversion rules do not provide a way to set the codepoint which DICE claims are associated with. This means that if there are multiple DICE measurements (for example because there are multiple TcbInfo extensions in the certificate chain) containing a measurement of the same type, then each must have a different environment-map.
 
-An endorser could create a single CoRIM describing the entire expected system state. This CoRIM would contain the expected states of all measurements within the system. This would be a reasonable thing to do if the desired behavior is to check that the new system state is unchanged from a previously recorded state. This file could be created automatically when the system is created, and verified when necessary going forward.
+A common composition is that different layers of a DICE/SPDM desired state are in multiple CoRIM files. In the example above, there might be one file holding DICE L0 and L1 reference values and another holding the SPDM reference values. These CoRIM files could be signed by different endorsers, each authorized by a different root key.
 
-Using a single file to describe the expected state is difficult to manage when the expected state is more flexible.
+In the *Tags* model, the lower level CoMID tag matches against measurements of DICE L0/L1. If these measurements match then the CoMID adds a Conditional Endorsement (the linking endorsement). The higher level CoMID matches against SPDM measurements (in L2). It also matches against the linking endorsement added by the lower level tag.
 
-For example, the relying parties idea of the expected system state may include semantics similar to these:
-* TE #1 and #2 must be running the manufacturer's firmware, version 1.0 or 1.1, but there is no requirement that they are running the same firmware
- * During an upgrade, the two TEs may briefly run different firmware
-* TE #4 may run any firmware approved by the manufacturer, providing that it has not been revoked
-* TE #3 must run an approved bootloader supplied by entity A, plus approved main firmware from entity B, providing that neither has been revoked
+In the *Tags* model, the Verifier considers all Reference Value Triples and Endorsed Value Triples within a CoMID tag as a *group*. If all Reference Values in the group match the Accepted Claims Set then all Endorsed Value Triples in the group are added to the Accepted Claims Set.
 
-The discussions below allow a CoRIM author to express all the policies described above, plus more.
-
-## Multiple acceptable states for the same device
+## Example contents of the DICE L0/L1 CoMID
 
 A device may have multiple acceptable system states, for example the Endorser policy may be that the 1.0 firmware and the 1.1 firmware both provide acceptable security. CoRIM must provide a way for the Endorser to represent this policy.
 
@@ -302,25 +318,11 @@ For example, the following triples (part of a CoMID tag) indicate that if the L0
     ],
   }
 ```
+This CoMID tag adds an Endorsement containing a string representation of the L1 firmware version number to the environment associated with the L1 firmware. If the manufacturer of the L1 firmware always issues the same L0 firmware with each L1 version then the version number of L0 firmware is implied and does not need to be provided.
 
-If there are multiple acceptable versions of L0/L1 firmware then instead of, or in addition to the version tag above, each should add an identical Endorsement, that is one with the same value `environment-map` and `measurement-map. This endorsement can be matched by higher level CoMID tags. In the example above the measurement with class-id 2.16.1.2.3.6 can be used for this function.
+This CoMID tag adds a second Endorsement indicating that the Endorser considers the L1 firmware to be acceptable. Each version of the CoMID uses the same value in the tag so that a relying party, or a chained Conditional Endorsement, can match against the Endorsed value.
 
-## Composition of a DICE/SPDM TE
-
-A DICE/SPDM attester reports two or more different sets of attestation results:
-* Each DICE layer reports one or more DICE TcbInfo extensions. Each measurement within these is converted into an environment-map and measurement-map
- * The DICE measurements can also be in DICE MultiTcbInfo extensions
-* The SPDM layer reports a measurement manifest to provide the environment-map for one or more SPDM measurements
-* In most cases each DICE or SPDM measurement will appear in a different environment-map
- * When there are different measurements of the same object, for example a hash and a SVN, they can be combined into one environment-map
-
-The DICE conversion rules do not provide a way to set the codepoint which DICE claims are associated with. This means that if there are multiple DICE measurements (for example because there are multiple TcbInfo extensions in the certificate chain) containing a measurement of the same type, then each must have a different environment-map.
-
-A common composition is that different layers of a DICE/SPDM desired state are in multiple CoRIM files. In the example above, there might be one file holding DICE L0 and L1 reference values and another holding the SPDM reference values. These CoRIM files could be signed by different endorsers, each authorized by a different root key.
-
-In the *Tags* model, the lower level CoMID tag matches against measurements of DICE L0/L1. If these measurements match then the CoMID adds a Conditional Endorsement (the linking endorsement). The higher level CoMID matches against SPDM measurements (in L2). It also matches against the linking endorsement added by the lower level tag.
-
-In the *Tags* model, the Verifier considers all Reference Value Triples and Endorsed Value Triples within a CoMID tag as a *group*. If all Reference Values in the group match the Accepted Claims Set then all Endorsed Value Triples in the group are added to the Accepted Claims Set.
+A `domain-membership-triple` can be added to describe the relationship between different `environment-map`s described in the tag.
 
 ## Multiple Authorities
 
@@ -356,8 +358,7 @@ For example, this is a higher level CoMID tag which matches the lower level tag 
                 h'4901313884F2977D2109B33C79F33E079BFC78865255C0B704FB733C240FDDA544B8215D7B8F81515E77D6F133252F1D'
               ]
             ]
-          },
-          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-key-here / ]
+          }
         }
       ],
       [
@@ -372,7 +373,8 @@ For example, this is a higher level CoMID tag which matches the lower level tag 
         / measurement-map / {
           / comid.mval / 1 : {
             / comid.raw-value / 4 : / "OK" / h'4F4B'
-          }
+          },
+          / authorized-by / 2 : #6.558 / COSE_Key / [ / TODO-insert-example-com-key-here / ]
         }
       ]
     ],
@@ -395,6 +397,8 @@ For example, this is a higher level CoMID tag which matches the lower level tag 
     ],
   }
 ```
+This tag tells the Verifier that if the measurement of the SPDM firmware (OID ending 4.1) has a particular value, and the correct authority has endorsed the L0/L1 firmware running on the device, then the state of the TE is acceptable.
 
 The discussion continues on [Composite Device Description using tags (page 2)](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Composite-device-description-using-tags-(page-2)).
 
+Part 2 contains the example CoRIM which describes how the top level system is constructed from the four individual TEs.
