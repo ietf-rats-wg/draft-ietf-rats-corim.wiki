@@ -37,8 +37,8 @@ graph TD
     end
 
     subgraph BMC["Board Component #4"]
-        BMCx["L0 TE (L1 AE)"]
-        BMCy["L1 TE"]
+        BMCx["L0 TE (SPDM AE)"]
+        BMCy["SPDM TE"]
     end
     BMCx ==> BMCy
 
@@ -46,10 +46,10 @@ graph TD
 
     style Compound fill:#CCC,stroke:#CCC
 
-    Verifier -...-> TE1z
-    Verifier -...-> TE2z
+    Verifier -...-> TE1y
+    Verifier -...-> TE2y
     Verifier -...-> TE2
-    Verifier -...-> BMCy
+    Verifier -...-> BMCx
 ```
 ### Communication between Verifier and AEs
 
