@@ -1,4 +1,4 @@
-# Composite Attester Description
+# Composite System being attested
 
 ## Example System
 
