@@ -153,7 +153,18 @@ by the `stateful-domain-triple-record` (see below), under control of OEM
 
 #### Stateful Domain Composition Triple
 
-* A stateful domain composition triple is defined with a `stateful-domain` set to `stateful-environment-record` as a subject
+* A stateful domain composition triple is defined with a `stateful-domain` as a subject
+and is composed of multiple stateful evironments
+
+```cbor-diag
+stateful-domain-triple-record = [
+; associates a stateful domain name to a series of stateful environments
+subject: $stateful-domain-type-choice ; the stateful domain 
+object: [stateful-environment-record] ; a list of stateful environments associated to the stateful domain
+]
+```
+
+* An example below of a  stateful domain composition triple with a `stateful-domain` set to `stateful-environment-record` as a subject
 and is composed of multiple stateful evironments
 
 ```cbor-diag
