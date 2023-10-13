@@ -159,7 +159,7 @@ and is composed of multiple stateful evironments
 ```cbor-diag
 stateful-domain-triple-record = [
 ; associates a stateful domain name to a series of stateful environments
-subject: $stateful-environment-record ; the stateful environment record identifying the name of the stateful environment 
+subject: stateful-environment-record ; the stateful environment record identifying the name of the stateful environment 
 object: [stateful-environment-record] ; a list of stateful environments associated to the stateful domain
 ]
 ```
