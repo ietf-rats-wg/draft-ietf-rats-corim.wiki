@@ -1,4 +1,4 @@
-CoRIM breaks down a system under appraisal into a set of components called _environments_, each representing either an attesting or target environment in RFC9334 parlance.
+CoRIM breaks down a system under appraisal into a set of hierarchically arranged components called _environments_, each representing either an attesting or a target environment in RFC9334 parlance.
 
 Each environment is described by one or more _triples_, i.e., stereotyped statements of the form:
 
@@ -17,10 +17,9 @@ There are two kinds of triples:
 
 Triples can be wrapped in conditional statements of the form _"IF condition THEN triple"_.
 
-CoRIM envisages the system under appraisal as a collection of environments arranged in a hierarchy.
-Structure triples describe the hierarchy while attribute triples describe each of the component environments.
 
-An example system, visually:
+
+An example system:
 
 ```mermaid
 flowchart TD
@@ -41,3 +40,4 @@ flowchart TD
        D --"has reference value"--- d((d))
     end
 ```
+
