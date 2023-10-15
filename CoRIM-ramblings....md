@@ -1,8 +1,6 @@
 CoRIM breaks down a system under appraisal into a set of components called _environments_, each representing either an attesting or target environment in RFC9334 parlance.
 
-Each environment is described by one or more _triples_, i.e., stereotyped statements about environments.
-
-The basic form of a triple $t$ is:
+Each environment is described by one or more _triples_, i.e., stereotyped statements of the form:
 
 _"subject verb object"_
 
