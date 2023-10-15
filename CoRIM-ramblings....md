@@ -43,7 +43,13 @@ flowchart TD
 
 Triples about one or more related environments are bundled into a CoMID.
 
-CoMID tags are stashed into CoRIM which is a signed container with metadata about the signer, the validity of the contained statements, etc.
+However, the scope of a CoMID is not rigidly defined: related triples can be spread across multiple CoMIDs, while unrelated triples can appear in the same CoMID.  The actual mapping depends on the system's supply chain arrangement, which CoMID does not constrain in any way.
+
+CoMID tags in turn are bundled into a CoRIM tag.
+
+CoRIM tags are signed containers which bundle a number of CoMID (and other kinds of) tags along with metadata about the signer (i.e., a given supply chain entity), the validity of the contained tags, etc.
+
+CoRIM assumes that the Verifier's Appraisal Policy for Evidence describes which signers are authorised to talk about which environment.
 
 
 
