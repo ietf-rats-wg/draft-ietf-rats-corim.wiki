@@ -41,3 +41,11 @@ flowchart TD
     end
 ```
 
+Triples about one or more related environments are bundled into a CoMID.
+
+CoMID tags are stashed into CoRIM which is a signed container with metadata about the signer, the validity of the contained statements, etc.
+
+
+
+
+
