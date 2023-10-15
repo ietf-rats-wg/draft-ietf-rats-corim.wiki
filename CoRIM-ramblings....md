@@ -30,14 +30,15 @@ flowchart TD
        A --"signs with key"--- a((a))
     end
     subgraph " "
-       B --"has endorsed value"--- b((b))
        B --"signs with key"--- x((x))
     end
     subgraph " "
+       C --"has endorsed value"--- b((b))
        C --"has reference value"--- c((c))
     end
     subgraph " "
        D --"has reference value"--- d((d))
+       D --"has endorsed value"--- e((e))
     end
 ```
 
