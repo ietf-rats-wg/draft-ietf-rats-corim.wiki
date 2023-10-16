@@ -72,7 +72,13 @@ CoRIM assumes that the verifier's appraisal policy for evidence describes which 
 
 In appraisal, they are compared to the corresponding evidence claims.
 
-A reference value triple says: _"environment X has reference value Y"_.  For example, X is a firmware component, and Y is the desired value for a measurement of that firmware component.
+A reference value triple is as follows:
+
+* _subject_ is a target environment,
+* _verb_ is "has reference value"
+* _object_ is a measured value for the target environment
+
+For example, the subject could be a firmware component, and the object is the desired value for a measurement of that firmware component.
 
 #### Endorsed values
 
