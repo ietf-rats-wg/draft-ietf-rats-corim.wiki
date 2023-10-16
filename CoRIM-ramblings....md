@@ -20,8 +20,8 @@ where:
 
 There are two kinds of triples:
 
-* _structure_ triple, describing the relationships between environments (e.g., the verb is "_has children environment_"),
-* _attribute_ triple, describing attributes associated with environments (e.g., the verb is "_has endorsed value_", or "_has reference value_", or "_signs with key_").
+* _structure_ triple, describing the relationships between environments,
+* _attribute_ triple, describing attributes associated with environments.
 
 Furthermore, triples can be wrapped in conditional statements of the form _"IF condition THEN triple"_.
 
