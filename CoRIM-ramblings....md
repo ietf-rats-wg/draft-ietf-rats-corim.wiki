@@ -141,18 +141,17 @@ Subjects and objects being of the same type allow recursive application of the t
 
 So, one of the sub-attesters above could become the subject of another grouping triple having the FW components of that sub-attester for objects.
 
-## Conditional triples
+## Conditional triples (work in progress)
 
 Triples can be wrapped in conditional statements of the form _"IF condition THEN triple"_.
 
 Syntactically, a _condition_ is a list of tuples _[(environment, attribute), ...]_. 
 
-There are three types of _conditions_:
+There are two types of _conditions_:
 
-* AND
-* OR
-* FIRST-MATCH
+* AND: all tuples in the condition set must match against the ACS before the triple can be added to the ACS
+* OR: at least one tuple in the condition set must match against the current ACS before the triple can be added to the ACS
 
-
+TODO: topo-sorting.
 
 
