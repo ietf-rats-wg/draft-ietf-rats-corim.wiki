@@ -64,23 +64,31 @@ CoRIM assumes that the verifier's appraisal policy for evidence describes which 
 
 ## Kinds of triples
 
-### Reference values
+### Attribute triples
+
+#### Reference values
 
 "Reference values" are claims describing the desired (or undesired) state of a target environment.
 
 In appraisal, they are compared to the corresponding evidence claims.
 
-### Endorsed values
+A reference value triple says: _"environment X has reference value Y"_.  For example, X is a firmware component, and Y is the desired value for a measurement of that firmware component.
+
+#### Endorsed values
 
 "Endorsed values" are claims describing some actual feature of an environment.
 
 During an appraisal, they are added to evidence claims.  They can be conditional to the successful matching of certain reference values.
 
-### Signing keys
+#### Signing keys
 
 Raw public or secret keys with which an attesting environment uses to sign evidence.
 
 They are used for cryptographic verification of evidence.
+
+### Structure Triples
+
+#### Grouping
 
 
 
