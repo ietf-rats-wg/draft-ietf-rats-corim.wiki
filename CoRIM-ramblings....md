@@ -1,4 +1,12 @@
-CoRIM breaks down a system under appraisal into a set of hierarchically arranged components called _environments_, each representing either an attesting or a target environment in RFC9334 parlance.
+## Goal
+
+The goal of CoRIM is to describe attesters to verifiers so that verifiers have all the information needed to conduct secure appraisal of evidence produced by those attesters.
+
+## Device modelling
+
+CoRIM breaks down a device under appraisal into a set of hierarchically arranged components called _environments_, each representing either an attesting or a target environment in RFC9334 parlance.
+
+## Triples
 
 Each environment is described by one or more _triples_, i.e., stereotyped statements of the form:
 
@@ -12,12 +20,12 @@ where:
 
 There are two kinds of triples:
 
-* _structure_ triple, describing the relationships between environments ("_has children environment_"),
-* _attribute_ triple, describing attributes associated with environments ("_has endorsed value_", "_has reference value_", "_signs with key_").
+* _structure_ triple, describing the relationships between environments (e.g., verb is "_has children environment_"),
+* _attribute_ triple, describing attributes associated with environments (e.g., verb is "_has endorsed value_", or "_has reference value_", or "_signs with key_").
 
-Triples can be wrapped in conditional statements of the form _"IF condition THEN triple"_.
+Furthermore, triples can be wrapped in conditional statements of the form _"IF condition THEN triple"_.
 
-
+## Example
 
 An example system:
 
@@ -41,6 +49,8 @@ flowchart TD
        D --"has endorsed value"--- e((e))
     end
 ```
+
+# Tags
 
 Triples about one or more related environments are bundled into a CoMID.
 
