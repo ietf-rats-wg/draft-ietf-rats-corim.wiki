@@ -15,7 +15,7 @@ _"subject verb object"_
 where:
 
 * _subject_ is an environment,
-* _verb_ is one from a very limited set, and
+* _verb_ is one from a very limited set of predicates, and
 * _object_ is an attribute associated with the subject whose type depends on the specific _verb_.
 
 There are two kinds of triples:
