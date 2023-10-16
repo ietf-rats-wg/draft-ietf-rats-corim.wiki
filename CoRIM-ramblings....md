@@ -1,10 +1,10 @@
 ## Goal
 
-The goal of CoRIM is to describe attesters to verifiers so that verifiers have all the information needed to conduct secure appraisal of evidence produced by those attesters.
+The purpose of CoRIM is to provide verifiers with complete information about attesters, enabling verifiers to conduct secure evaluations of evidence produced by attesters.
 
 ## Device modelling
 
-CoRIM breaks down a device under appraisal into a set of hierarchically arranged components called _environments_, each representing either an attesting or a target environment in RFC9334 parlance.
+CoRIM breaks down a device under appraisal into a set of hierarchically arranged components called _environments_. Each environment represents either an attesting or a target environment.
 
 ## Triples
 
@@ -54,13 +54,33 @@ flowchart TD
 
 Triples about one or more related environments are bundled into a CoMID.
 
-However, the scope of a CoMID is not rigidly defined: related triples can be spread across multiple CoMIDs, while unrelated triples can appear in the same CoMID.  The actual mapping depends on the system's supply chain arrangement, which CoMID does not constrain in any way.
+The scope of a CoMID is not fixed. Related triples can be distributed across multiple CoMIDs, while unrelated triples can be present in the same CoMID. The actual mapping is dependent on the supply chain arrangement of the device, which CoMID does not restrict in any way.
 
 CoMID tags in turn are bundled into a CoRIM tag.
 
 CoRIM tags are signed containers which bundle a number of CoMID (and other kinds of) tags along with metadata about the signer (i.e., a given supply chain entity), the validity of the contained tags, etc.
 
-CoRIM assumes that the Verifier's Appraisal Policy for Evidence describes which signers are authorised to talk about which environment.
+CoRIM assumes that the verifier's appraisal policy for evidence describes which signers are authorised to talk about which environment.
+
+## Kinds of triples
+
+### Reference values
+
+"Reference values" are claims describing the desired (or undesired) state of a target environment.
+
+In appraisal, they are compared to the corresponding evidence claims.
+
+### Endorsed values
+
+"Endorsed values" are claims describing some actual feature of an environment.
+
+During an appraisal, they are added to evidence claims.  They can be conditional to the successful matching of certain reference values.
+
+### Signing keys
+
+Raw public or secret keys with which an attesting environment uses to sign evidence.
+
+They are used for cryptographic verification of evidence.
 
 
 
