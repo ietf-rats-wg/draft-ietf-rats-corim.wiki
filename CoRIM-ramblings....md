@@ -50,7 +50,7 @@ flowchart TD
     end
 ```
 
-# Tags
+## Tags
 
 Triples about one or more related environments are bundled into a CoMID.
 
