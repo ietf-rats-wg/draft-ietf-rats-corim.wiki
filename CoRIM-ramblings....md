@@ -86,11 +86,28 @@ For example, the subject could be a firmware component, and the object is the de
 
 During an appraisal, they are added to evidence claims.  They can be conditional to the successful matching of certain reference values.
 
+An endorsed value triple is as follows:
+
+* _subject_ is an attesting or a target environment,
+* _verb_ is "has endorsed value"
+* _object_ is some non-measured attribute of the environment
+
+For example, the subject could be an attester, and the object is a product name for that attester.
+
 #### Signing keys
 
 Raw public or secret keys with which an attesting environment uses to sign evidence.
 
 They are used for cryptographic verification of evidence.
+
+A signing keys triple is as follows:
+
+* _subject_ is an attesting environment,
+* _verb_ is "signs with"
+* _object_ is the key material used by the attesting environment to seal evidence
+
+For example, the subject could be an attester, and the object is the raw public key paired with the secret signing key.
+
 
 ### Structure Triples
 
