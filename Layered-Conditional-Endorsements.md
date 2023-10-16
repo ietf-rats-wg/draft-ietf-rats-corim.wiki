@@ -143,7 +143,7 @@ The benefit of a Stateful Domain:
 1. Uniquely identify a particular Sub-Attester Composition (with specific revision) and links 
 it to the Sub-Attester Elements (see below).
 
-2. A Stateful Domain is published by an OEM which is used by different Suuply Chain Endorsers
+2. A Stateful Domain is published by an OEM which is used by different Supply Chain Endorsers
 (like Common Criterion and FIPS) to run Certification Programs and issue multiple Endorsements 
 pertaining to `Stateful Domain` at different points in time.
 
@@ -155,6 +155,8 @@ by the `stateful-domain-triple-record` (see below), under control of OEM
 
 * A stateful domain composition triple is defined with a `stateful-domain` as a subject
 and is composed of multiple stateful evironments
+
+* Alternatively one can name this triple as (a) Stateful Domain Description Triple OR (b) Stateful Domain Definition Triple 
 
 ```cbor-diag
 stateful-domain-triple-record = [
