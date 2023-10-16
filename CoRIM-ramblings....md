@@ -66,31 +66,31 @@ CoRIM assumes that the verifier's appraisal policy for evidence describes which 
 
 ### Attribute triples
 
-#### Desired reference values
+#### Reference values
 
-"Desired reference values" are claims describing the desired state of a target environment.
+"Reference values" are claims describing the desired state of a target environment.
 
 In appraisal, they are compared to the corresponding evidence claims.
 
-A desired reference value triple is as follows:
+A reference value triple is as follows:
 
 * _subject_ is a target environment
-* _verb_ is "has desired reference value"
+* _verb_ is "has reference value"
 * _object_ is the desired value of measurement of the target environment
 
 For example, the subject could be a firmware component, and the object is the desired value for a measurement of that firmware component.
 
-#### Undesired reference values
+#### "X" reference values
 
-"Undesired reference values" are claims describing the undesired/unacceptable state of a target environment.
+"X reference values" are claims describing the undesired/unacceptable state of a target environment.
 
 In appraisal, they are compared to the corresponding evidence claims.
 
-An undesired reference value triple is as follows:
+An X reference value triple is as follows:
 
 * _subject_ is a target environment
 * _verb_ is "has undesired value"
-* _object_ is the undesired value of measurement of the target environment, plus the reason why it's undesirable
+* _object_ is the undesired value of measurement of the target environment, and the reason why it's undesirable
 
 For example, the subject could be a firmware component, and the object is the value for a measurement of that firmware component that is unacceptable due to a security vulnerability.
 
