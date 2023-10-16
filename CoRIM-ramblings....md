@@ -4,7 +4,9 @@ The purpose of CoRIM is to provide verifiers with complete information about att
 
 ## Device modelling
 
-CoRIM breaks down a device under appraisal into a set of hierarchically arranged components called _environments_. Each environment represents either an attesting or a target environment.
+CoRIM breaks down a device under appraisal into a set of hierarchically arranged components called _environments_.
+
+Environments represent either an attesting or a target environment.
 
 ## Triples
 
@@ -14,16 +16,14 @@ _"subject verb object"_
 
 where:
 
-* _subject_ is an environment,
-* _verb_ is one from a very limited set of predicates, and
-* _object_ is an attribute associated with the subject whose type depends on the specific _verb_.
+* _subject_ is an environment
+* _verb_ is one from a very limited set of predicates
+* _object_ is an attribute associated with the subject whose type depends on the specific _verb_
 
 There are two kinds of triples:
 
 * _structure_ triple, describing the relationships between environments,
 * _attribute_ triple, describing attributes associated with environments.
-
-Furthermore, triples can be wrapped in conditional statements of the form _"IF condition THEN triple"_.
 
 ## Example
 
@@ -140,3 +140,19 @@ For example, the subject could be the lead attester in a composite device, and t
 Subjects and objects being of the same type allow recursive application of the triple.
 
 So, one of the sub-attesters above could become the subject of another grouping triple having the FW components of that sub-attester for objects.
+
+## Conditional triples
+
+Triples can be wrapped in conditional statements of the form _"IF condition THEN triple"_.
+
+Syntactically, a _condition_ is a list of tuples _[(environment, attribute), ...]_. 
+
+There are three types of _conditions_:
+
+* AND
+* OR
+* FIRST-MATCH
+
+
+
+
