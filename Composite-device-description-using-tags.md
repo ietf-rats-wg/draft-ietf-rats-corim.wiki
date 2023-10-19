@@ -17,20 +17,20 @@ graph TD
     subgraph Compound["Compound system"]
 
     subgraph DICE1["DICE Component #1"]
-        TE1x["DICE L0 TE (L1 AE)"]
-        TE1y["DICE L1 TE (SPDM AE)"]
         TE1z["SPDM TEs"]
+        TE1y["DICE L1 TE (SPDM AE)"]
+        TE1x["DICE L0 TE (L1 AE)"]
     end
-    TE1x ==> TE1y
-    TE1y ==> TE1z
+    TE1z ==> TE1y
+    TE1y ==> TE1x
 
     subgraph DICE2["DICE Component #2"]
         TE2x["DICE L0 TE (L1 AE)"]
         TE2y["DICE L1 TE (SPDM AE)"]
         TE2z["SPDM TEs"]
     end
-    TE2x ==> TE2y
-    TE2y ==> TE2z
+    TE2z ==> TE2y
+    TE2y ==> TE2x
 
     subgraph Generic["Generic Component #3"]
         TE2["TE"]
@@ -40,7 +40,7 @@ graph TD
         BMCx["L0 TE (SPDM AE)"]
         BMCy["SPDM TE"]
     end
-    BMCx ==> BMCy
+    BMCy ==> BMCx
 
     end
 
