@@ -10,3 +10,4 @@
 * [Layered conditional endorsements modelling](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Layered-Conditional-Endorsements)
 * [Verifier Examples with Verifier Staging](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Appraisal-using-a-Singleton-Verifier)
 * [Multi Environment Conditional Endorsement Triples](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Multi-Environment-Conditional-Endorsement-Triples)
+* [Multi Conditional Endorsement Triples](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Multi%E2%80%90Conditional%E2%80%90Endorsement%E2%80%90Triples)
