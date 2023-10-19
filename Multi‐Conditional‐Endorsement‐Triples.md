@@ -20,8 +20,7 @@ multi-conditional-endorsement-triple-record = [
 multi-conditional-endorsement = [
     cond: [ + stateful-environment-record ]
     end:  [ + stateful-environment-record ]
-]
-```
+]```
 
 The order of processing conditional endorsement triples is important.
 
