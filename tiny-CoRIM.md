@@ -51,7 +51,7 @@ Algorithm:
 ```python
 def verify(E, VK, TA):
     if some_crypto_verification_defined_by_E(E, VK, TA):
-        return E.Claims-Set
+        return E.ClaimsSet
     return None
 ```
 
