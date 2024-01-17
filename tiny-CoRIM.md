@@ -82,7 +82,7 @@ def process_reference_values(ClaimsSet, RV, xRV):
 
     # accept list second
     for good in RV:
-        if !subset_match(good, ClaimsSet):
+        if not subset_match(good, ClaimsSet):
             # no good values
             return false
 
@@ -93,7 +93,7 @@ with:
 
 ```python
 def subset_match(A, B):
-    '''precond: A is a subset of B'''
+    '''precondition: A is a subset of B'''
     for (k, v) in A:
         if B[k] != v:
             return false
@@ -109,7 +109,7 @@ Input:
 * EV
 
 Output:
-* the "augmented" Claims-Set
+* The "augmented" Claims-Set
 
 
 ```python
@@ -131,7 +131,7 @@ def corim_appraisal():
     if cs == None:
         return AR{appraised: false}
 
-    if !process_reference_values(cs, RV, xRV):
+    if not process_reference_values(cs, RV, xRV):
         return AR{appraised: false}
 
     ACS = process_endorsed_values(EV, cs)
