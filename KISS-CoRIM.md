@@ -1,6 +1,20 @@
-# KISS CoRIM 
+# Tiny CoRIM 
 
-## Appraisal stages
+One major source of complexity with CoRIM derives from the fact that we currently describe ACS as stateful.
+
+This implies that CoRIM documents are programs, which sets the bar for CoRIM authors and implementers of the CoRIM verifier pretty high.
+
+The approach proposed here makes the ACS read-only once populated with the Evidence Claims-Set that has successfully passed the reference values matching stage.
+
+Alongside that, there is a _separate_, append-only, “augmented claims set” that is manipulated during endorsed values processing based on conditional matches over the read-only accepted Claims-Set.
+
+Compared to the current, this would be a significantly simpler processing machine and one that is trivial to implement.
+
+I suggest we make this "tiny" CoRIM the core that every implementation MUST provide.
+
+## CoRIM appraisal stages
+
+Quick recap:
 
 1. Initialize the "appraisal context"
 2. Verify Evidence's crypto protection
@@ -19,8 +33,8 @@ Output:
 * Evidence (E),
 * reference values (RV),
 * x-reference values (xRV),
-* endorsed values (EV), and
-* verification keys (VK),
+* endorsed values (EV),
+* verification keys (VK), and
 * trust anchors (TA).
 
 This phase may be amortized over several different appraisals.
@@ -36,14 +50,13 @@ Input:
 Algorithm:
 ```python
 def verify(E, VK, TA):
-    if some_crypto_verification_defined_by_E(E, VK, TA) == true:
+    if some_crypto_verification_defined_by_E(E, VK, TA):
         return E.Claims-Set
     return None
 ```
 
 Output:
-* the Evidence's Claims-Set, or
-* an error
+* the verified Evidence Claims-Set or None
 
 ### Check Evidence against Reference Values
 
@@ -55,8 +68,7 @@ Input:
 * xRV
 
 Output:
-* the "accepted" Claims-Set, or
-* an error
+* boolean status
 
 > **Note** RV and xRV are a subset of Claims-Set, i.e., there may be claims in Claims-Set that have no equivalent in RV and xRV
   
@@ -107,4 +119,24 @@ def process_endorsed_values(EV, ClaimsSet):
         if subset_match(ev.condition, ClaimsSet):
             ACS.append(ev.claims)
     return ACS
+```
+
+## Stitching all the pieces together
+
+```python
+def corim_appraisal():
+    (E, RV, xRV, EV, VK, TA) = init_context()
+
+    cs = verify(E, VK, TA)
+    if cs == None:
+        return AR{appraised: false}
+
+    if !process_reference_values(cs, RV, xRV):
+        return AR{appraised: false}
+
+    ACS = process_endorsed_values(EV, cs)
+
+    # optional policy evaluator
+
+    return AR{appraised: true, ClaimsSet: cs, AugmentedClaimsSet: ACS}
 ```
