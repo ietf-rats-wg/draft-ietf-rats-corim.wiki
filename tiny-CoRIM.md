@@ -10,7 +10,7 @@ Alongside that, there is a _separate_, append-only, “augmented claims set” t
 
 Compared to the current, this would be a significantly simpler processing machine and one that is trivial to implement.
 
-I suggest we make this "tiny" CoRIM the core that every implementation MUST provide.
+I suggest we make this "tiny" CoRIM the core that every implementation MUST provide and deal with more complex processing logic as optional extensions of this "tiny" core.
 
 ## CoRIM appraisal stages
 
