@@ -30,10 +30,10 @@ Goal: Obtaining all the "pieces" needed for appraisal.
 This phase is influenced by inputs that are not necessarily in the scope of CoRIM, such as ACLs associated with supply chain actors, trust anchors, the identity associated with the appraisal requestor, retrieval protocols and their correct configuration, etc.
 
 Output:
-* Evidence (E),
+* Evidence (E), which we assume to have the following structure E{ ClaimsSet, Signature }
 * reference values (RV),
 * x-reference values (xRV),
-* endorsed values (EV),
+* endorsed values (EV), which we assume to have the following structure EV{ Condition, Claims }
 * verification keys (VK), and
 * trust anchors (TA).
 
@@ -89,7 +89,7 @@ def process_reference_values(ClaimsSet, RV, xRV):
     return true
 ```
 
-with:
+with (poetic license alert!):
 
 ```python
 def subset_match(A, B):
@@ -116,8 +116,8 @@ Output:
 def process_endorsed_values(EV, ClaimsSet):
     ACS = []
     for ev in EV:
-        if subset_match(ev.condition, ClaimsSet):
-            ACS.append(ev.claims)
+        if subset_match(ev.Condition, ClaimsSet):
+            ACS.append(ev.Claims)
     return ACS
 ```
 
