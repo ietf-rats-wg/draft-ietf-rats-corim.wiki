@@ -12,3 +12,4 @@
 * [Multi Environment Conditional Endorsement Triples](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Multi-Environment-Conditional-Endorsement-Triples)
 * [Multi Conditional Endorsement Triples](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/Multi%E2%80%90Conditional%E2%80%90Endorsement%E2%80%90Triples)
 * [Validity Operational Model](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/CoRIM-Validity-Operational-Model)
+* [corim-henkgen.cddl](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/corim-henkgen] Ned's & Henk's ECT experiment for external representation (corim-henkgen.cddl)
