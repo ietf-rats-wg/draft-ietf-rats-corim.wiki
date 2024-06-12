@@ -1,3 +1,4 @@
+```
 corim = tagged-concise-rim-type-choice
 
 $concise-rim-type-choice /= tagged-corim-map
@@ -653,3 +654,4 @@ supersedes=10
 optional=1
 required=2
 recommended=3
+```
