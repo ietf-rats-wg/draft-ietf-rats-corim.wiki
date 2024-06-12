@@ -1,3 +1,6 @@
+There is also a new CDDL fragment: [Endorsement-Record](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/endorsement-record)
+
+
 ```
 corim = tagged-concise-rim-type-choice
 
