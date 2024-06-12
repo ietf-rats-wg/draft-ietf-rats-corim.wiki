@@ -205,7 +205,7 @@ mec-endorsement-triple-record = ev
 
 ev = [
   condition: [ + ECT ]
-  addtion: [ + ECT ]
+  addition: [ + ECT ]
 ]
 
 $domain-type-choice /= uint
