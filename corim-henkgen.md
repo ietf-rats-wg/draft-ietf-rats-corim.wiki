@@ -352,7 +352,7 @@ tagged-bytes = #6.560(bytes)
 
 triples-map = non-empty<{
   ? &(reference-triples: 0) =>
-    [ + ECT ]
+    [ + reference-triple-record ]
   ? &(endorsed-triples: 1) =>
     [ + endorsed-triple-record ]
   ? &(identity-triples: 2) =>
@@ -371,6 +371,8 @@ triples-map = non-empty<{
     [ + conditional-endorsement-triple-record ]
   ? &(mec-endorsement-triples: 10) =>
     [ + mec-endorsement-triple-record ]
+  ? &(endorsed-claims-tuple: 11) =>
+    [ + ECT ]
   * $$triples-map-extension
 }>
 
