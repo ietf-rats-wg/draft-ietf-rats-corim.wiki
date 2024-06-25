@@ -151,7 +151,7 @@ conditional-series-record = [
 
 ECT = non-empty<{
   ? environment: environment-map
-  ? condition: measurement-map
+  ? claims: measurement-map
   ? authority: [+ $crypto-key-type-choice]
   ? message-type: cm-type
   ? profile: $profile-type-choice
