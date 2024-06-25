@@ -149,10 +149,23 @@ conditional-series-record = [
   addition: measurement-values-map / [ + ECT ]
 ]
 
-ECT = non-empty-array<[
-  ? environment-map
-  ? measurement-map
-]>
+ECT = non-empty<{
+  ? environment: environment-map
+  ? condition: measurement-map
+  ? authority: [+ $crypto-key-type-choice]
+  ? message-type: cm-type
+  ? profile: $profile-type-choice
+}>
+
+cm-type = &(
+  reference-values: 0
+  endorsements: 1
+  evidence: 2
+  attestation-result: 3
+  verifier: 4
+  policy: 5
+)
+
 
 COSE_KeySet = [ + COSE_Key ]
 
