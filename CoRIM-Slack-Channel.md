@@ -1,0 +1,1 @@
+There is a CoRIM Slack channel [here](https://ietf.slack.com/archives/C03QT4KU87N) for coordinating draft-ietf-rats-corim activities.
