@@ -113,16 +113,16 @@ Claims from different parties have different senses: `cm-ind`.
 
 ```
 core-triple-record = [conditions, additions]
-conditions = #6.and([ condition ])
+conditions = #6.<and>([ condition ]) / [ condition ]
 condition = {
-  cm-ind => cm-ind-pattern,
-  env => environment-pattern,
-  mkey => mkey-pattern,
-  mval => mval-pattern,
-  authority => authority-pattern
+  cm-ind => $cm-ind-pattern,
+  env => $environment-pattern,
+  mkey => $mkey-pattern,
+  mval => $mval-pattern,
+  authority => $authority-pattern
 }
 additions = [ addition ]
-addition = [cm-ind-expression, environment-map-expression, [ + measurement-map-expression ]]
+addition = [$cm-ind-expression, $environment-map-expression, [ + $measurement-map-expression ]]
 cm-ind = &(evidence: 0, reference: 1, endorsement: 2)
 ```
 Patterns and expressions are the core evaluation components, but they're extremely limited in the core to keep their evaluation cost down.
@@ -131,56 +131,58 @@ The patterns express the intended matching semantics.
 The expressions express how to translate pattern matching results into explicit claims that will be added to the ACS.
 
 ```
-cm-ind-pattern = #6.<equality>(cm-ind) / cm-ind
-environment-pattern = #6.<map-subeq>(environment-map-pattern) / environment-map
+$cm-ind-pattern /= #6.<equality>(cm-ind) / cm-ind
+$environment-pattern /= #6.<map-subeq>(environment-map-pattern) / environment-map
 environment-map-pattern = non-empty<{
   ? class => class-pattern,
   ? group => group-pattern,
   ? instance => instance-pattern
 }>
-class-pattern = #6.<equality>(class-map) / class-map
-group-pattern #6.<equality>($group-id-type-choice) / $group-id-type-choice
-instance-pattern #6.<equality>($instance-id-type-choice) / $instance-id-type-choice
-mkey-pattern = #6.<equality>($measured-element-type-choice) / $measured-element-type-choice
-authority-pattern = #6.<list-subeq>([ + $crypto-key-type-choice ]) / [ + $crypto-key-type-choice ]
-mval-pattern = #6.<map-subeq>(measurement-values-pattern) / measurement-values-map
+class-pattern /= #6.<equality>(class-map) / class-map
+group-pattern /= #6.<equality>($group-id-type-choice) / $group-id-type-choice
+instance-pattern /= #6.<equality>($instance-id-type-choice) / $instance-id-type-choice
+$mkey-pattern /= #6.<equality>($measured-element-type-choice) / $measured-element-type-choice
+$authority-pattern /= #6.<list-subeq>([ + $crypto-key-type-choice ]) / [ + $crypto-key-type-choice ]
+$mval-pattern /= #6.<map-subeq>(measurement-values-pattern) / measurement-values-map
 ```
 
 Then we have the big one, for comparing any kind of measured value.
 
 ```
 measurement-values-pattern = non-empty<{
-     ? &(version: 0) => version-pattern
-     ? &(svn: 1) => svn-pattern
-     ? &(digests: 2) => digests-pattern
-     ? &(flags: 3) => flags-pattern
+     ? &(version: 0) => $version-pattern
+     ? &(svn: 1) => $svn-pattern
+     ? &(digests: 2) => $digests-pattern
+     ? &(flags: 3) => $flags-pattern
      ? &(raw-value: 4) => $raw-value-pattern
-     ? &(mac-addr: 6) => mac-addr-pattern
-     ? &(ip-addr: 7) =>  ip-addr-pattern
-     ? &(serial-number: 8) => tstr-pattern
-     ? &(ueid: 9) => ueid-pattern
-     ? &(uuid: 10) => uuid-pattern
-     ? &(name: 11) => tstr-pattern
-     ? &(cryptokeys: 13) => crypto-key-pattern
-     ? &(integrity-registers: 14) => integrity-registers-pattern
-     * $$measurement-values-map-extension
+     ? &(mac-addr: 6) => $mac-addr-pattern
+     ? &(ip-addr: 7) =>  $ip-addr-pattern
+     ? &(serial-number: 8) => $serial-number-pattern
+     ? &(ueid: 9) => $ueid-pattern
+     ? &(uuid: 10) => $uuid-pattern
+     ? &(name: 11) => $name-pattern
+     ? &(cryptokeys: 13) => $crypto-key-pattern
+     ? &(integrity-registers: 14) => $integrity-registers-pattern
+     * $$measurement-values-pattern-extension
    }>
-version-pattern = #6.<equality>(version-map) / version-map
-svn-pattern = tagged-svn / tagged-min-svn / svn
-digests-pattern = #6.<digest-downgrade-safe>(digests-type) / digests-type
-flags-pattern = #6.<map-subeq>(flags-map) / flags-map
-mac-addr-pattern = #6.<equality>(map-addr-type-choice) / mac-addr-type-choice
-id-addr-pattern = #6.<equality>(ip-addr-type-choice) / ip-addr-type-choice
-ueid-pattern = #6.<equality>(ueid-type) / ueid-type
-uuid-pattern = #6.<equality>(uuid-type) / uuid-type
-tstr-pattern = #6.<equality>(tstr) / tstr
-crypto-key-pattern = #6.<equality>([ + crypto-key-type-choice ]) / [ + crypto-key-type-choice ]
-integrity-registers-pattern = #6.<map-subeq>(integrity-register-map-pattern) / integrity-registers
+$version-pattern /= #6.<equality>(version-map) / version-map
+$svn-pattern /= tagged-svn / tagged-min-svn / svn
+$digests-pattern /= #6.<digest-downgrade-safe>(digests-type) / digests-type
+$flags-pattern /= #6.<map-subeq>(flags-map) / flags-map
+$mac-addr-pattern /= #6.<equality>(map-addr-type-choice) / mac-addr-type-choice
+$id-addr-pattern /= #6.<equality>(ip-addr-type-choice) / ip-addr-type-choice
+$ueid-pattern /= #6.<equality>(ueid-type) / ueid-type
+$uuid-pattern /= #6.<equality>(uuid-type) / uuid-type
+$serial-number-pattern /= tstr-pattern
+$name-pattern /= tstr-pattern
+$crypto-key-pattern /= #6.<equality>([ + crypto-key-type-choice ]) / [ + crypto-key-type-choice ]
+$integrity-registers-pattern /= #6.<map-subeq>(integrity-register-map-pattern) / integrity-registers
 integrity-register-map-pattern = {
-  + integrity-register-id-pattern => digests-pattern
+  + $integrity-register-id-pattern => $digests-pattern
 }
-integrity-register-id-pattern = tstr-pattern / uint-pattern
+$integrity-register-id-pattern /= tstr-pattern / uint-pattern
 uint-pattern = #6.<equality>(uint) / uint
+tstr-pattern = #6.<equality>(tstr) / tstr
 ```
 
 The raw value pattern is still the topic of PR #294, though it'd be something like
@@ -188,6 +190,14 @@ The raw value pattern is still the topic of PR #294, though it'd be something li
 ```
 $raw-value-pattern /= #6.<equality>($raw-value-type-choice)
 $raw-value-pattern /= #6.<masked-bytes>(bytes, bytes)
+```
+
+Finally given that the base pattern language does not describe any kind of binding, the expression codepoints are the same as the value codepoints
+
+```
+$cm-ind-expression /= cm-ind
+$environment-map-expression /= environment-map
+$measurement-map-expression /= measurement-map
 ```
 
 ## What is not core
