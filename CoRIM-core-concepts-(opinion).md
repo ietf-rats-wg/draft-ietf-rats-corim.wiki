@@ -113,7 +113,7 @@ Claims from different parties have different senses: `cm-ind`.
 
 ```
 core-triple-record = [conditions, additions]
-conditions = #6.<and>([ + condition ]) / [ + condition ]
+conditions = #6.<and>([ condition ]) / [ condition ]
 condition = {
   cm-ind => $cm-ind-pattern,
   env => $environment-pattern,
@@ -125,7 +125,8 @@ additions = [ + addition ]
 addition = [$cm-ind-expression, $environment-map-expression, [ + $measurement-map-expression ]]
 cm-ind = &(evidence: 0, reference: 1, endorsement: 2)
 ```
-There are no unconditional triples, as we've required that there be some non-empty environment condition.
+We could say that there are no unconditional triples, as we've required that there be some non-empty environment condition, but that's a design decision that's not fundamental. The unit value of AND is TRUE, so and([]) is a condition that always succeeds.
+
 Patterns and expressions are the core evaluation components, but they're extremely limited in the core to keep their evaluation cost down.
 
 The patterns express the intended matching semantics.
