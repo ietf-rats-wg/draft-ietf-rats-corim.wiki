@@ -113,7 +113,7 @@ Claims from different parties have different senses: `cm-ind`.
 
 ```
 core-triple-record = [conditions, additions]
-conditions = #6.<and>([ condition ]) / [ condition ]
+conditions = #6.<and>([ + condition ]) / [ + condition ]
 condition = {
   cm-ind => $cm-ind-pattern,
   env => $environment-pattern,
@@ -121,10 +121,11 @@ condition = {
   mval => $mval-pattern,
   authority => $authority-pattern
 }
-additions = [ addition ]
+additions = [ + addition ]
 addition = [$cm-ind-expression, $environment-map-expression, [ + $measurement-map-expression ]]
 cm-ind = &(evidence: 0, reference: 1, endorsement: 2)
 ```
+There are no unconditional triples, as we've required that there be some non-empty environment condition.
 Patterns and expressions are the core evaluation components, but they're extremely limited in the core to keep their evaluation cost down.
 
 The patterns express the intended matching semantics.
@@ -141,10 +142,14 @@ environment-map-pattern = non-empty<{
 class-pattern /= #6.<equality>(class-map) / class-map
 group-pattern /= #6.<equality>($group-id-type-choice) / $group-id-type-choice
 instance-pattern /= #6.<equality>($instance-id-type-choice) / $instance-id-type-choice
-$mkey-pattern /= #6.<equality>($measured-element-type-choice) / $measured-element-type-choice
+$mkey-pattern /= #6.<equality>($measured-element-type-choice) / $measured-element-type-choice / #6.<wildcard>()
 $authority-pattern /= #6.<list-subeq>([ + $crypto-key-type-choice ]) / [ + $crypto-key-type-choice ]
-$mval-pattern /= #6.<map-subeq>(measurement-values-pattern) / measurement-values-map
+$mval-pattern /= #6.<map-subeq>(measurement-values-pattern) / measurement-values-map / #6.<wildcard>()
 ```
+The class-group-instance non-empty map treats missing keys as the key mapping to a wildcard. It's harder to express that at least one aspect of the environment must be present in the pattern if we allow the field patterns to contain wildcards.
+
+The cm-ind is not allowed to be a wildcard, though we may consider representing the logical OR of indicators.
+The mval pattern is allowed to be a wildcard since we have endorsement triples that need only match an environment.
 
 Then we have the big one, for comparing any kind of measured value.
 
