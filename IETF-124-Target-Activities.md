@@ -23,6 +23,6 @@
 | 431                 | Thumbprint types can be ambiguous                                 | Ned Smith       |                        | Check we already addressed this?      |
 | 414                 | Uncertainty on the authority of an unsigned CoRIM                 | Yogesh Deshpande|                        |                                       |
 | 344                 | TN function CBOR tags                                             | Ned Smith       |                        |                                       |
-| 317                 | Remove key lookup normative text around key digests               | Dionna Glaze    |                        |                                       |
+| 317                 | Remove key lookup normative text around key digests               | Henk B    |                        |                                       |
 | 406                 | Normative statements in section                                   | Steven Ballock  |                        |                                       |
 | 111                 | Insight into Domain Dependency Behaviour                          | Ned Smith       |                        |                                       |
