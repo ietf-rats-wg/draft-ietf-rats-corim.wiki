@@ -6,3 +6,23 @@
 * Incorporating MCR Review Comments
 * Incorporating Usama Review Comments
 * Completing the Issue Item Table below
+
+## Open Issues
+
+| Issue Number        | Issue Title                                                       | Assignee        | Target Completion Date | Comments                              |
+|---------------------|-------------------------------------------------------------------|-----------------|------------------------|---------------------------------------|
+| 457                 | Need to define Staging Area in the document                       | Thomas F        |                        |                                       |
+| 451 (Duplicate of 457) | Need to distinguish ECT in ACS vs ECT in triple                  | Thomas F        |                        |                                       |
+| 492                 | Re-insert extraneous text                                         | Giri M          |                        |                                       |
+| 488                 | Consider carefully whether corim-meta is to be named as legacy or not | Ned Smith       |                        |                                       |
+| 485                 | No hidden interoperability constraints                            | Steven Ballock  |                        |                                       |
+| 442                 | Improve description for reference values triples                  | Ned Smith       |                        |                                       |
+| 456                 | intrep relation multiplicity is inconsistent → Issue linked to Staging Area work | Thomas F        |                        |                                       |
+| 424                 | Convention for Comparison Section                                 | Unassigned      |                        | We need this important PR             |
+| 455                 | ARS is extraneous                                                 | Yogesh Deshpande|                        |                                       |
+| 431                 | Thumbprint types can be ambiguous                                 | Ned Smith       |                        | Check we already addressed this?      |
+| 414                 | Uncertainty on the authority of an unsigned CoRIM                 | Yogesh Deshpande|                        |                                       |
+| 344                 | TN function CBOR tags                                             | Ned Smith       |                        |                                       |
+| 317                 | Remove key lookup normative text around key digests               | Dionna Glaze    |                        |                                       |
+| 406                 | Normative statements in section                                   | Steven Ballock  |                        |                                       |
+| 111                 | Insight into Domain Dependency Behaviour                          | Ned Smith       |                        |                                       |
