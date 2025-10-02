@@ -18,7 +18,7 @@
 | 485                 | No hidden interoperability constraints                            | Steven Ballock  |                        |                                       |
 | 442                 | Improve description for reference values triples                  | Ned Smith       |                        |                                       |
 | 456                 | intrep relation multiplicity is inconsistent → Issue linked to Staging Area work | Thomas F        |                        |                                       |
-| 424                 | Convention for Comparison Section                                 | Unassigned      |                        | We need this important PR             |
+| 424                 | Convention for Comparison Section                                 | Henk Birkholz  |                        | We need this important PR             |
 | 455                 | ARS is extraneous                                                 | Yogesh Deshpande|                        |                                       |
 | 431                 | Thumbprint types can be ambiguous                                 | Ned Smith       |                        | Check we already addressed this?      |
 | 414                 | Uncertainty on the authority of an unsigned CoRIM                 | Yogesh Deshpande|                        |                                       |
