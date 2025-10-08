@@ -18,11 +18,11 @@
 | 485                 | No hidden interoperability constraints                            | Steven Ballock  |                        |                                       |
 | 442                 | Improve description for reference values triples                  | Ned Smith       |                        |                                       |
 | 456                 | intrep relation multiplicity is inconsistent → Issue linked to Staging Area work | Thomas F        |                        |                                       |
-| 424                 | Convention for Comparison Section                                 | Henk Birkholz  |                        | We need this important PR             |
+| 424                 | Convention for Comparison Section                                 | Henk Birkholz  |     Oct 8th, 2025 (maybe fixed via 317 & 414?)       | We need this important PR             |
 | 455                 | ARS is extraneous                                                 | Yogesh Deshpande|                        |                                       |
 | 431                 | Thumbprint types can be ambiguous                                 | Ned Smith       |                        | Check we already addressed this?      |
-| 414                 | Uncertainty on the authority of an unsigned CoRIM                 | Yogesh Deshpande|                        |                                       |
+| 414                 | Uncertainty on the authority of an unsigned CoRIM                 | Yogesh Deshpande|    Oct 8th, 2025 (Henk)  |                                       |
 | 344                 | TN function CBOR tags                                             | Ned Smith       |                        |                                       |
-| 317                 | Remove key lookup normative text around key digests               | Henk B    |                        |                                       |
+| 317                 | Remove key lookup normative text around key digests               | Henk B    |    (see if fixed above)                    |                                       |
 | 406                 | Normative statements in section                                   | Steven Ballock  |                        |                                       |
 | 111                 | Insight into Domain Dependency Behaviour                          | Ned Smith       |                        |                                       |
