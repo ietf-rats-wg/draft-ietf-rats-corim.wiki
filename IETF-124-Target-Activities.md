@@ -1,19 +1,19 @@
 # SUMMARY ACTION ITEMS
 
-* Incorporating Jeremy Review Comments
-* Incorporating Giri M Review Comments
-* Incorporating Jag R Review Comments
+* Incorporating Jeremy Review Comments : COMPLETED
+* Incorporating Giri M Review Comments : COMPLETED
+* Incorporating Jag R Review Comments : COMPLETED
 * Incorporating MCR Review Comments
-* Incorporating Usama Review Comments
+* Incorporating Usama Review Comments : COMPLETED
 * Completing the Issue Item Table below
 
 ## Open Issues
 
 | Issue Number        | Issue Title                                                       | Assignee        | Target Completion Date | Comments                              |
 |---------------------|-------------------------------------------------------------------|-----------------|------------------------|---------------------------------------|
-| 457                 | Need to define Staging Area in the document                       | Thomas F        |                        |                                       |
+| 457                 | Need to define Staging Area in the document                       | Thomas F        |  DONE                  |                                       |
 | 451 (Duplicate of 457) | Need to distinguish ECT in ACS vs ECT in triple                  | Thomas F        |                        |                                       |
-| 492                 | Re-insert extraneous text                                         | Giri M          |                        |                                       |
+| 492                 | Re-insert extraneous text                                         | Giri M          | DONE                     |                                       |
 | 488                 | Consider carefully whether corim-meta is to be named as legacy or not | Ned Smith       |                        |                                       |
 | 485                 | No hidden interoperability constraints                            | Steven Ballock  |                        |                                       |
 | 442                 | Improve description for reference values triples                  | Ned Smith       |                        |                                       |
