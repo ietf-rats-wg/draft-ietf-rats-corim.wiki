@@ -19,7 +19,7 @@ Analysis is under progress. On the first look these section defines the Triples 
 
 # Plan of Action
 
-1. Get the Approval from RATS Chairs for the Document Split moving Section 8 and Section 9 to a separate document. 
+1. Evaluate Consensus via email to the RATs Mailing list and wait for notification from RATS Chairs for the Document Split moving Section 8 and Section 9 to a separate document. 
 Once accomplished, move to point 2 onwards below.
 
 2. Analyse github issues, how the issues are segregated based on the split, which one stays while which ones move.
