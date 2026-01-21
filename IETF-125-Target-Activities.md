@@ -15,8 +15,8 @@
 | 451 (Duplicate of 457) | Need to distinguish ECT in ACS vs ECT in triple                  | Thomas F        |                        |                                       |
 | 492                 | Re-insert extraneous text                                         | Giri M          | DONE                     |                                       |
 | 488                 | Consider carefully whether corim-meta is to be named as legacy or not | Ned Smith       | DONE                   |                                       |
-| 485                 | No hidden interoperability constraints                            | Steven Ballock  |                        |                                       |
-| 442                 | Improve description for reference values triples                  | Ned Smith       | DONE- Ned to check     |                                       |
+| 485                 | No hidden interoperability constraints                            | Steven Ballock  | CLOSED                     |                                       |
+| 442                 | Improve description for reference values triples                  | Ned Smith       | CLOSED |                                       |
 | 456                 | intrep relation multiplicity is inconsistent → Issue linked to Staging Area work | Thomas F        |                        |                                       |
 | 424                 | Convention for Comparison Section                                 | Henk Birkholz  |     Oct 8th, 2025 (maybe fixed via 317 & 414?)       | We need this important PR             |
 | 455                 | ARS is extraneous                                                 | Yogesh Deshpande|                        |                                       |
