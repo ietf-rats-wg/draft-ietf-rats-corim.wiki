@@ -25,4 +25,6 @@
 | 344                 | TN function CBOR tags                                             | Ned Smith       |                        |                                       |
 | 317                 | Remove key lookup normative text around key digests               | Henk B    |    (see if fixed above)                    |                                       |
 | 406                 | Normative statements in section                                   | Steven Ballock  |                        |                                       |
-| 111                 | Insight into Domain Dependency Behaviour                          | Ned Smith       |                        |                                       |
+| 111                 | Insight into Domain Dependency Behaviour                          | Ned Smith       |                        |                                       
+|
+| 408                 | Early IANA Review                                                 | Ned Smith       |                        |                                       |
