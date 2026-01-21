@@ -19,7 +19,7 @@
 | 442                 | Improve description for reference values triples                  | Ned Smith       | CLOSED |                                       |
 | 456                 | intrep relation multiplicity is inconsistent → Issue linked to Staging Area work | Thomas F        |                        |                                       |
 | 424                 | Convention for Comparison Section                                 | Henk Birkholz  |     Oct 8th, 2025 (maybe fixed via 317 & 414?)       | We need this important PR             |
-| 455                 | ARS is extraneous                                                 | Yogesh Deshpande|                        |                                       |
+| 455                 | ARS is extraneous                                                 | Yogesh Deshpande| Will work by 15th Feb                 |                                       |
 | 431                 | Thumbprint types can be ambiguous                                 | Ned Smith  ?    |                        | Check we already addressed this?      |
 | 414                 | Uncertainty on the authority of an unsigned CoRIM                 | Yogesh Deshpande|    Oct 8th, 2025 (Henk)  |                                       |
 | 344                 | TN function CBOR tags                                             | Ned Smith       |                        |                                       |
