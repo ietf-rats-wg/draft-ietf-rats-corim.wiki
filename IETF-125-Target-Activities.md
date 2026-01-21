@@ -14,7 +14,7 @@
 | 457                 | Need to define Staging Area in the document                       | Thomas F        |  DONE                  |                                       |
 | 451 (Duplicate of 457) | Need to distinguish ECT in ACS vs ECT in triple                  | Thomas F        |                        |                                       |
 | 492                 | Re-insert extraneous text                                         | Giri M          | DONE                     |                                       |
-| 488                 | Consider carefully whether corim-meta is to be named as legacy or not | Ned Smith       |                        |                                       |
+| 488                 | Consider carefully whether corim-meta is to be named as legacy or not | Ned Smith       | DONE                   |                                       |
 | 485                 | No hidden interoperability constraints                            | Steven Ballock  |                        |                                       |
 | 442                 | Improve description for reference values triples                  | Ned Smith       | DONE- Ned to check     |                                       |
 | 456                 | intrep relation multiplicity is inconsistent → Issue linked to Staging Area work | Thomas F        |                        |                                       |
