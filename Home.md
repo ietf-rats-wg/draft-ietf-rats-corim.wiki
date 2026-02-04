@@ -16,3 +16,4 @@
 * [Corim-henkgen](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/corim-henkgen) Ned's & Henk's ECT experiment for external representation (corim-henkgen.cddl)
 * [Core concepts](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/CoRIM-core-concepts-(opinion))
 * [CoRIM Document Split](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/wiki/CoRIM-Specification-Splitting-Activity)
+* [Trust Dependency Use Case](https://github.com/nedmsmith/nedmsmith.github.io/blob/main/Attestation/trust-dependency/DDT%20Design%202026-02-04.pdf)
